@@ -77,6 +77,12 @@ header.open nav [aria-current=page]{color:var(--cyan)}header.open nav .last{disp
 #wires .w{stroke:#2459b3;stroke-width:4;transition:stroke .2s}#wires .w.hot{stroke:var(--cyan)}
 #wires circle{stroke:#2459b3;stroke-width:4;fill:var(--navy);transition:stroke .2s}#wires circle.hot{stroke:var(--cyan)}
 .pulse{stroke:var(--cyan);stroke-linecap:butt}.halo{stroke:#1fb4ee;stroke-opacity:.22;stroke-linecap:butt}
+/* the wire down the front page: it follows the scroll, and every node lights up when the wire gets there */
+#pub{position:relative}#trail{position:absolute;inset:0;width:100%;height:100%;z-index:2;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;overflow:hidden}
+#trail .w,#trail .stub{stroke:#2459b3;stroke-width:4}#trail .w{stroke-linecap:butt}#trail .stub{stroke-dasharray:1 2;stroke-dashoffset:1.02;opacity:0;transition:stroke-dashoffset .22s linear}#trail .on .stub{stroke-dashoffset:0;opacity:1}
+#trail circle{fill:#fff;stroke:#c3cfe0;stroke-width:4;transition:fill .25s .16s,stroke .25s .16s}#trail .dark circle{fill:var(--navy);stroke:#2459b3}
+#trail .on circle{fill:var(--cyan);stroke:#2459b3}#trail circle.ring,#trail .on circle.ring{fill:var(--cyan);stroke:none;opacity:0;transform-box:fill-box;transform-origin:center;scale:.4;transition:scale .45s .16s cubic-bezier(.2,.8,.3,1),opacity .3s .16s}#trail .on circle.ring{opacity:.24;scale:1}
+.wired .pubmain{padding-left:84px}@media(max-width:760px){.wired .pubmain,.wired footer .wrap{padding-left:56px}}@media(max-width:360px){.wired .crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:20px 48px}
 .pitch{display:grid;gap:22px;justify-items:start}.pitch h1{font-size:clamp(34px,4.6vw,62px);max-width:13em}.pitch p{color:#d5deee;font-size:18px;max-width:46ch}
 .mark{justify-self:center;width:min(100%,46vh,400px);min-width:200px}.mark svg{display:block;width:100%;overflow:visible}
@@ -100,6 +106,13 @@ header.open nav [aria-current=page]{color:var(--cyan)}header.open nav .last{disp
 .one .about{font-size:19px;max-width:60ch;overflow-wrap:anywhere}.one aside{display:grid;gap:20px;background:var(--zone);padding:24px}
 .band h1{overflow-wrap:anywhere}.back{color:#8fc4ff}.wide{width:100%;height:auto;display:block}
 footer{background:var(--navy);color:#d5deee}footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;padding-block:36px}footer p{flex:1 1 260px}footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+/* small answers to a pointer or a press. The growing is only for a mouse: on a phone a tap would leave things stuck large */
+.btn,.seg button,.pick span{transition:background .15s,border-color .15s,color .15s,scale .12s}@media(hover:hover){.btn:not(.go):hover:not(:disabled){background:color-mix(in srgb,currentColor 10%,transparent)}}.btn:active:not(:disabled),.seg button:active,.rail a:active{scale:.96}
+.dots i,.rail svg,.logo img,.wall img{transition:scale .18s,height .25s,opacity .25s}.rail a{transition:scale .18s,background .15s,border-color .15s}#wires circle{transform-box:fill-box;transform-origin:center;transition:stroke .2s,fill .2s,scale .2s}
+#wires circle.hot{scale:1.4;fill:var(--cyan)}.rail a:focus-visible{scale:1.16}
+@media(hover:hover){.rail a:hover{scale:1.16}.rail a:hover svg{scale:1.12}.rail a:active{scale:1.04}.dots button:hover i{opacity:1;scale:1.5}.dots button:hover svg{opacity:1;scale:1.3}.dots svg{transition:scale .18s,opacity .2s}.logo:hover img{scale:1.07}.wall button:hover img{scale:1.035}.seg button:hover{border-color:var(--ink)}.drop:hover{border-color:var(--blue)}tbody tr:hover{background:var(--zone)}}
+@media(hover:none){.mouse{display:none}}
+.bill a:has(img){display:block;cursor:zoom-in}
 textarea{width:100%;min-height:120px;padding:12px 14px;border:1.5px solid var(--line);border-radius:4px;background:#fff;resize:vertical}
 #login .home{position:absolute;top:14px;left:20px;color:#fff;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}#login h1{font-size:30px}
 /* the box: it stays put while the page scrolls, and each stretch of scroll rolls it on by one face */
@@ -181,7 +194,7 @@ th.r,td.r{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}td
 td .hint{display:block}
 @media(max-width:700px){thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-top:1px solid var(--line)}td{border:0;padding:0}td:first-child{grid-column:1;color:var(--soft);font-size:15px}td.what{grid-column:1;grid-row:2}td.in,td.out{grid-column:2;grid-row:1}td.in:empty,td.out:empty{display:none}td.in::before{content:"+"}td.out::before{content:"−"}td.bal{grid-column:2;grid-row:2;font-size:15px;color:var(--soft)}}
 .qr{display:block;width:min(100%,300px);max-height:420px;object-fit:contain;background:#fff;border:1px solid var(--line)}
-.howto{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;border-top:1.5px solid var(--ink);padding-top:20px}.howto>div{flex:1 1 260px;display:grid;gap:12px;justify-items:start}
+.howto{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;border-top:1.5px solid var(--ink);padding-top:20px}.decide .howto{border:0;padding:0}.howto>div{flex:1 1 260px;display:grid;gap:12px;justify-items:start}
 
 /* team cards: cut corners and a circuit line with the contact points as its nodes */
 .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:28px}
@@ -254,6 +267,7 @@ dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;mar
   <header class="pubhead"><div class="wrap"><a class="logo" href="#"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQzMiA3MiA2NDAgNjQwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTQ5NCAxOTYgVjU2Mk01NjQuNyAxNzcuMyBMNTM2IDIwNiBWNjEyIFE1MzYgNjI0IDU0OCA2MjQgSDU2Mk01OTkgMjEyIEw1NzggMjM0IFY2MDhNNjUyIDE2MCBIMTAwMk02NzIgMTk4IEg5NTYgTDk3NyAyMTcgSDk5NE05NDYgMjM0IEg2OTIgUTY4NCAyMzQgNjc4IDI0MCBMNjYyIDI1NiBRNjU0IDI3MCA2NzIgMjcwIEg3ODggUTgwMCAyNzAgODAwIDI4MiBWNjEyIFE4MDAgNjI0IDgxMiA2MjQgSDgzNE05NTYgMjcwIEg4NjEgUTg0OSAyNzAgODQ5IDI4MiBWNTYyTTc1MCAzMzQgVjYwOCIvPjxjaXJjbGUgY3g9IjQ5NCIgY3k9IjE4MCIgcj0iMTgiLz48Y2lyY2xlIGN4PSI0OTQiIGN5PSI1NzgiIHI9IjE4Ii8+PGNpcmNsZSBjeD0iNTc2IiBjeT0iMTY2IiByPSIxOCIvPjxjaXJjbGUgY3g9IjU3OCIgY3k9IjYyNCIgcj0iMTgiLz48Y2lyY2xlIGN4PSIxMDE4IiBjeT0iMTYwIiByPSIxOCIvPjxjaXJjbGUgY3g9IjEwMTAiIGN5PSIyMTciIHI9IjE4Ii8+PGNpcmNsZSBjeD0iOTcyIiBjeT0iMjcwIiByPSIxOCIvPjxjaXJjbGUgY3g9Ijg0OSIgY3k9IjU3OCIgcj0iMTgiLz48Y2lyY2xlIGN4PSI3NTAiIGN5PSIzMTgiIHI9IjE4Ii8+PGNpcmNsZSBjeD0iNzUwIiBjeT0iNjI0IiByPSIxOCIvPjwvZz48L3N2Zz4=" alt=""><b>IT Committee</b></a><nav id="pnav" aria-label="Pages"></nav><a class="btn out" href="#members" data-enter></a><button class="btn out menu" aria-expanded="false">Menu</button></div></header>
   <main id="pmain"></main>
   <footer><div class="wrap"><p>IT Committee, Indian Institute of Management Rohtak</p><a href="mailto:it.committee@iimrohtak.ac.in">it.committee@iimrohtak.ac.in</a><a href="#members" data-enter></a></div></footer>
+  <svg id="trail" aria-hidden="true"></svg>
 </div>
 
 <div id="login" class="night" hidden>
@@ -317,7 +331,7 @@ const rs = n => (n < 0 ? '−₹' : '₹') + Math.abs(n).toLocaleString('en-IN',
 const day = s => { const [y, m, d] = String(s).slice(0, 10).split('-'); return +d + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + y; };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
 
-let books = null, oldBooks = true, qr = null, crew = null;
+let books = null, oldBooks = true, qrs = {}, crew = null;
 const tab = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch {} } };
 /* Stay logged in: kept on the device. Otherwise the login goes when the tab is closed, and after 12 hours at most. */
 const keep = (t, stay) => { token = t; store.set('itcom-token', stay ? t : null); tab.set('itcom-token', stay ? null : t); };
@@ -347,7 +361,7 @@ let toastTimer;
 function toast(t) { $('toast').textContent = t; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').textContent = '', 4500); }
 const show = id => ['wait', 'pub', 'login', 'app'].forEach(x => $(x).hidden = x !== id);
 function signOut() {
-  token = null; S = null; books = crew = null; oldBooks = true; bk.fund = bk.kind = bk.find = ''; qr = null; files = []; page = 'home'; filter = 'pending'; keep(null); store.set('itcom-draft', null); ticket = first = null; stay = false;
+  token = null; S = null; books = crew = null; oldBooks = true; bk.fund = bk.kind = bk.find = ''; qrs = {}; files = []; page = 'home'; filter = 'pending'; keep(null); store.set('itcom-draft', null); ticket = first = null; stay = false;
   closeMenu(); if ($('dlg').open) $('dlg').close();
   askFor('f-email'); address('members', true); show('login');
 }
@@ -387,6 +401,7 @@ function checkNew(a, b, who) {
 }
 
 function codeSent(r) {
+  tried = '';
   $('sent').textContent = (r.again ? 'A code was sent to ' + email + ' less than a minute ago.' : 'Code sent to ' + email + '.') + ' It comes from ' + r.from + '. Not in your inbox? Look in Spam and mark it "Not spam", so the next one arrives normally.';
   askFor('f-code', 'code'); window.demoCode?.();
 }
@@ -419,6 +434,11 @@ $('f-code').onsubmit = e => {
     $('np-say').textContent = forgot ? 'At least 8 characters. Your old password stops working, and other devices are logged out.' : 'At least 8 characters. Next time, log in with your email and this password. No code needed.';
     $('np-skip').hidden = forgot; askFor('f-new-pass', 'np1');
   }, errOf(e));
+};
+let tried = '';
+$('code').oninput = e => {                         // the sixth digit sends it. A code that just failed is not sent again by itself
+  const v = e.target.value.replace(/\D/g, ''), go = $('f-code').querySelector('.go');
+  if (v.length !== 6) tried = ''; else if (v !== tried && !go.disabled) { tried = v; $('f-code').requestSubmit?.(go); }
 };
 $('f-new-pass').onsubmit = e => {
   e.preventDefault();
@@ -502,7 +522,7 @@ function faces() {
     { word: 'Pay', art: ART.pay, t: owe ? rs(owe) + ' to pay' : 'Nothing to pay', p: owe ? 'Scan and pay, or even it out with your approved claims.' : 'When a fund is called, your share shows up here.', b: [['Open my payments', 'pay']] },
     { word: 'Team', art: ART.people, t: 'Reach anyone on the team', p: 'The number and email of every committee member.', b: [['Open team', 'team']] },
     { word: 'Legacy', art: ART.legacy, t: 'What we have built', p: 'Tournaments, quizzes and knowledge sessions from the year gone by.', b: [['See our legacy', 'legacy']] },
-    { word: 'You', art: ART.account, t: S.user.upi ? 'Your account' : 'Add your UPI ID', p: S.user.upi ? 'Your UPI ID, mobile number and login.' : 'So your money knows where to go.', b: [['Open account', 'account']] }];
+    { word: 'You', art: ART.account, t: S.user.upi || S.user.qr ? 'Your account' : 'Add your UPI ID or QR code', p: S.user.upi || S.user.qr ? 'Your UPI ID, QR code, mobile number and login.' : 'So your money knows where to go.', b: [['Open account', 'account']] }];
 }
 let F = [];
 function cube() {
@@ -550,7 +570,7 @@ addEventListener('scrollend', () => {
 });
 addEventListener('resize', () => { if (S && page === 'home') { readyCube(); } });
 const nick = n => S.nicks?.[n] || n;
-const upiNudge = () => S.user.upi ? '' : `<p>Add your UPI ID so ${boss() ? 'members know where to send fund money' : esc(S.payTo.name) + ' knows where to send your money'}. <button class="link" data-go="account" style="padding:0">Add UPI ID</button></p>`;
+const upiNudge = () => S.user.upi || S.user.qr ? '' : `<p>Add your UPI ID or QR code so ${boss() ? 'members know where to send fund money' : esc(S.payTo.name) + ' knows where to send your money'}. <button class="link" data-go="account" style="padding:0">Add it now</button></p>`;
 function pageHome() {
   const open = S.dues.filter(d => d.left > 0), recent = S.mine.slice(0, 3);
   return `${upiNudge()}<div class="cols"><section class="stack"><h2>My claims</h2>${recent.length ? list(recent) : '<div class="empty">No claims yet. Keep the bill when you buy something for the committee, then send it here.</div>'}
@@ -576,18 +596,20 @@ function pageClaims() {
 
 const dueState = d => d.excused ? 'Excused' : d.left === 0 ? (!d.cash ? 'Evened out with claims' : d.evened ? 'Paid, ' + rs(d.evened) + ' of it by evening out' : 'Paid')
   : d.sent ? 'Marked as paid on ' + day(d.sent.date) + ', waiting to be confirmed' : (d.evened ? rs(d.evened) + ' of ' + rs(d.amount) + ' evened out' : 'Not paid yet') + (d.dueBy ? ', last date ' + day(d.dueBy) : '');
-const payTo = () => `<section class="howto">${S.payTo.qr ? '<img class="qr" data-qr alt="Payment QR code">' : ''}<div><h2>Pay ${esc(S.payTo.name)}</h2>
+/* whose code it is (empty for the approver), and the id of the saved picture, so a replaced code is fetched again */
+const qrPic = (pid, id, alt) => id ? `<img class="qr" data-qr="${esc(pid)}" data-qrid="${esc(id)}" alt="${esc(alt)}">` : '';
+const payTo = () => `<section class="howto">${qrPic('', S.payTo.qr, 'Payment QR code')}<div><h2>Pay ${esc(S.payTo.name)}</h2>
   <p>${S.payTo.qr ? 'Scan this with any UPI app' + (S.payTo.upi ? ', or send it to' : '.') : S.payTo.upi ? 'Send it to' : 'Ask for the UPI ID.'}${S.payTo.upi ? ` <strong style="user-select:all;overflow-wrap:anywhere">${esc(S.payTo.upi)}</strong>.` : ''}${S.dues.some(d => d.left > 0 && !d.sent) && !boss() ? ' Then tap "I have paid" below.' : ''}</p>
   ${S.payTo.qr ? '<p class="hint">On your phone? Save the QR code, then open it from your gallery inside your UPI app.</p>' : ''}
   <div class="acts">${S.payTo.upi ? `<button class="btn" data-copy="${esc(S.payTo.upi)}">Copy UPI ID</button>` : ''}${S.payTo.qr ? '<a class="btn" data-qrsave download="IT Committee payment QR.jpg">Save QR code</a>' : ''}</div></div></section>`;
-async function showQr() {
-  if (!document.querySelector('[data-qr]')) return;
-  const id = S.payTo.qr;
-  try {
-    if (qr?.id !== id) { const p = await call('payQr'); qr = { id, url: 'data:' + p.mime + ';base64,' + p.data }; }
-    document.querySelectorAll('[data-qr]').forEach(i => i.src = qr.url);
-    document.querySelectorAll('[data-qrsave]').forEach(a => a.href = qr.url);
-  } catch (e) { document.querySelectorAll('[data-qr]').forEach(i => i.alt = e.message); }
+function showQr() {
+  document.querySelectorAll('[data-qr]:not([src])').forEach(async i => {
+    const { qr: pid, qrid: id } = i.dataset, save = i.closest('.howto')?.querySelector('[data-qrsave]');
+    try {
+      const url = await (qrs[id] ||= call('payQr', { pid }).then(p => 'data:' + p.mime + ';base64,' + p.data));
+      i.src = url; if (save) save.href = url;
+    } catch (e) { delete qrs[id]; i.alt = e.message; }
+  });
 }
 function pagePay() {
   const open = S.dues.filter(d => d.left > 0), done = S.dues.filter(d => !(d.left > 0)), waiting = S.mine.some(c => c.status === 'pending');
@@ -607,7 +629,7 @@ function pageNew() {
     <div><label for="n-amount">Amount (₹)</label><input id="n-amount" inputmode="decimal" autocomplete="off"></div>
     <div><label for="n-date">Date on the bill</label><input id="n-date" type="date" max="${S.today}" value="${S.today}"></div>
     <div class="full"><span class="lab">Bill or payment screenshot</span>
-      <div class="drop" id="drop"><strong>Add a photo or PDF</strong><br><span class="hint">Up to 3 files, 5 MB each</span><input type="file" id="n-files" accept="image/*,application/pdf" multiple aria-label="Add a photo or PDF of the bill"></div>
+      <div class="drop" id="drop"><strong>Add a photo or PDF</strong><br><span class="hint">Up to 3 files, 5 MB each<span class="mouse">. You can also drop or paste them here</span></span><input type="file" id="n-files" accept="image/*,application/pdf" multiple aria-label="Add a photo or PDF of the bill"></div>
       <div class="files" id="thumbs"></div></div>
     <p class="err full" role="alert"></p>
     <div class="full"><button class="btn go">Send claim</button></div></form>`;
@@ -817,13 +839,14 @@ function pagePeople() {
 function pageAccount() {
   return `<dl><dt>Name</dt><dd>${esc(nick(S.user.name))}</dd><dt>Email</dt><dd>${esc(S.user.email)}</dd></dl>
     <form id="f-upi" class="fields" novalidate><div class="full"><label for="upi">UPI ID for repayments</label><input id="upi" value="${esc(S.user.upi)}" placeholder="name@bank" autocomplete="off" autocapitalize="none"><p class="hint" style="margin-top:6px">${boss() ? 'Every member sees this under My payments, so they can pay you.' : 'Only ' + esc(S.payTo.name) + ' can see this.'}</p></div><div class="full"><label for="phone">Mobile number</label><input id="phone" value="${esc(S.user.phone)}" inputmode="tel" autocomplete="tel"><p class="hint" style="margin-top:6px">Everyone who can log in sees this and your email on the Team page.</p></div><p class="err full" role="alert"></p><div class="full acts"><button class="btn go">Save</button><button type="button" class="btn" data-act="logout">Log out</button></div></form>
+    <section class="stack" id="qr-box"><h2>Payment QR code</h2><p>${boss() ? 'Every member sees this under My payments, so they can scan it and pay you at any time.' : esc(S.payTo.name) + ' scans this to repay your claims. Nobody else can see it.'}</p>
+    ${qrPic(S.user.id, S.user.qr, 'Your payment QR code')}<div class="drop" style="max-width:420px"><strong>${S.user.qr ? 'Replace the QR code' : 'Add your QR code'}</strong><br><span class="hint">A screenshot from your UPI app works<span class="mouse">, and you can paste it here</span></span><input type="file" id="qr-file" accept="image/*" aria-label="Choose your QR code image"></div><p class="err" id="qr-err" role="alert"></p>
+    ${S.user.qr ? '<div><button class="link" style="color:var(--bad)" data-act="qrdel" data-ask="Tap again to remove it">Remove QR code</button></div>' : ''}</section>
     <section class="stack"><h2>${S.user.hasPass ? 'Change password' : 'Set a password'}</h2><p>${S.user.hasPass ? 'This logs out your other devices. Forgot the current one? Log out, enter your email and choose "Forgot password".' : 'Then you can log in without waiting for a code.'}</p>
     <form id="f-chg" class="fields" novalidate><input type="email" autocomplete="username" value="${esc(S.user.email)}" hidden>
       ${S.user.hasPass ? `<div class="full"><label for="c-old">Current password</label><div class="pw"><input id="c-old" type="password" autocomplete="current-password" maxlength="200" required><button type="button" class="link" data-show="c-old" aria-label="Show password">Show</button></div></div>` : ''}
       <div><label for="c-1">New password</label><div class="pw"><input id="c-1" type="password" autocomplete="new-password" maxlength="200" required><button type="button" class="link" data-show="c-1" aria-label="Show password">Show</button></div></div><div><label for="c-2">Type it again</label><div class="pw"><input id="c-2" type="password" autocomplete="new-password" maxlength="200" required><button type="button" class="link" data-show="c-2" aria-label="Show password">Show</button></div></div>
-      <p class="err full" role="alert"></p><div class="full"><button class="btn go">${S.user.hasPass ? 'Change password' : 'Save password'}</button></div></form></section>` + (boss() ? `<section class="stack"><h2>Payment QR code</h2><p>Every member sees this under My payments, so they can scan it and pay you at any time.</p>
-    ${S.payTo.qr ? '<img class="qr" data-qr alt="Your payment QR code">' : ''}<div class="drop" style="max-width:420px"><strong>${S.payTo.qr ? 'Replace the QR code' : 'Add your QR code'}</strong><br><span class="hint">A screenshot from your UPI app works</span><input type="file" id="qr-file" accept="image/*" aria-label="Choose your QR code image"></div><p class="err" id="qr-err" role="alert"></p>
-    ${S.payTo.qr ? '<div><button class="link" style="color:var(--bad)" data-act="qrdel" data-ask="Tap again to remove it">Remove QR code</button></div>' : ''}</section>` : '');
+      <p class="err full" role="alert"></p><div class="full"><button class="btn go">${S.user.hasPass ? 'Change password' : 'Save password'}</button></div></form></section>`;
 }
 
 /* Anything that is hard to take back needs a second tap. */
@@ -860,15 +883,30 @@ $('app').onclick = e => {
   else if (d.remind) act('Sending…', 'remind', { id: d.remind }, r => plural(r.count, 'reminder', 'reminders') + ' sent.');
   else if (d.cancel) act('Cancelling…', 'cancelFund', { id: d.cancel }, () => 'Collection cancelled.');
 };
-$('body').addEventListener('change', async e => {
-  if (e.target.id !== 'qr-file' || !e.target.files[0]) return;
-  const box = $('qr-err'), f = e.target.files[0]; box.textContent = '';
+$('body').addEventListener('change', e => { if (e.target.id === 'qr-file' && e.target.files[0]) newQr(e.target.files[0]); });
+/* Ctrl+V with a screenshot. Text pasted into a box is left alone. */
+addEventListener('paste', e => {
+  const got = [...(e.clipboardData?.files || [])].filter(f => f.type.startsWith('image/') || f.type === 'application/pdf');
+  if (!got.length || $('app').hidden || $('dlg').open || !['new', 'account'].includes(page)) return;
+  e.preventDefault();
+  if (page === 'new') addFiles(got); else newQr(got[0]);
+});
+async function newQr(f) {
+  const box = $('qr-err'); box.textContent = '';
   try {
     if (!f.type.startsWith('image/')) throw new Error('Choose a photo or screenshot of the QR code.');
     toast('Saving your QR code…');
     const url = await toUrl(await shrink(f, 1200, .92));
-    await call('saveQr', { data: url.split(',')[1] }); await load(); toast('QR code saved. Members can now scan it.');
+    await call('saveQr', { data: url.split(',')[1] }); await load(); toast('QR code saved. ' + (boss() ? 'Members' : S.payTo.name) + ' can now scan it.');
   } catch (err) { if (box.isConnected) box.textContent = err.message; }
+}
+/* Back on this tab after a minute or more: fetch what changed, unless something is open or half typed. */
+let away = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { away = Date.now(); return; }
+  if (!away || Date.now() - away < 60e3 || !S || !token || $('app').hidden || $('dlg').open || !['home', 'claims', 'pay', 'review', 'funds'].includes(page)) return;
+  if ([...$('body').querySelectorAll('input')].some(i => i.value !== i.defaultValue) || $('app').querySelector('button:disabled')) return;
+  load().catch(() => {});
 });
 $('body').onsubmit = e => {
   const f = e.target;
@@ -896,7 +934,7 @@ const CALL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const dial = p => p.length === 10 ? '+91' + p : p, spaced = p => p.length === 10 ? '+91 ' + p.slice(0, 5) + ' ' + p.slice(5) : p;
 function card(p) {
   const n = +p.id.slice(1), who = esc(nick(p.name));
-  return `<li class="card"><div class="in"><div class="rail">${p.phone ? `<a href="tel:${esc(dial(p.phone))}" aria-label="Call ${who}">${CALL}</a>` : ''}${p.email ? `<a href="mailto:${esc(p.email)}" aria-label="Email ${who}">${MAIL}</a>` : ''}</div>
+  return `<li class="card"><div class="in"><div class="rail">${p.phone ? `<a href="tel:${esc(dial(p.phone))}" aria-label="Call ${who}" title="Call ${who}">${CALL}</a>` : ''}${p.email ? `<a href="mailto:${esc(p.email)}" aria-label="Email ${who}" title="Email ${who}">${MAIL}</a>` : ''}</div>
     <div class="shot"><b aria-hidden="true">${esc(p.name.split(' ').map(x => x[0]).slice(0, 2).join(''))}</b>${n <= PHOTO && IMG ? `<img src="${IMG}team-${n}.webp?2" width="480" height="640" loading="lazy" alt="" onerror="this.remove()">` : ''}</div>
     <p class="post">${esc(p.post)}</p>
     <div class="who"><h3>${who}</h3>${p.phone ? `<a href="tel:${esc(dial(p.phone))}">${esc(spaced(p.phone))}</a>` : '<span>No number yet</span>'}${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : '<span>No email yet</span>'}</div></div></li>`;
@@ -934,6 +972,7 @@ function openPoster(k) {
 function openClaim(id) {
   const review = page === 'review', c = (review ? S.all : S.mine).find(x => x.id === id), dlg = $('dlg');
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
+  const toPay = review && c.status === 'approved', bills = `<div id="bills">${c.proofs.map((m, i) => `<div class="bill" data-i="${i}"><span class="hint">Loading bill…</span></div>`).join('')}</div>`;      // when repaying, the QR code comes before the bill
   const fund = c.fund && (S.funds?.find(f => f.name === c.fund)?.label || c.fund);
   dlg.innerHTML = `<div class="sheet"><div class="head"><div><h2>${esc(c.what)}</h2><p class="big">${rs(cost(c))}</p></div><button class="btn" data-do="close">Close</button></div>
     ${trace(c)}
@@ -941,16 +980,15 @@ function openClaim(id) {
       ${c.approvedAmount !== '' && c.approvedAmount !== c.amount ? row('Claimed', rs(c.amount)) : ''}${review ? row('Paid from', esc(fund) + (c.fundCategory ? ', ' + esc(c.fundCategory) : '')) : ''}
       ${row(c.status === 'rejected' ? 'Reason' : 'Note', esc(c.message))}</dl>
     ${review && c.flag && c.status === 'pending' ? `<p class="flag">${esc(c.flag)}. Same bill, or same person, date and amount.</p>` : ''}
-    <div id="bills">${c.proofs.map((m, i) => `<div class="bill" data-i="${i}"><span class="hint">Loading bill…</span></div>`).join('')}</div>
-    <div id="act">${review ? decide(c) : c.status === 'pending' ? '<div class="acts"><button class="btn no" data-do="withdraw">Withdraw claim</button></div>' : ''}</div><p class="err" role="alert"></p></div>`;
-  dlg.showModal(); dlg.scrollTop = 0;
+    ${toPay ? '' : bills}<div id="act">${review ? decide(c) : c.status === 'pending' ? '<div class="acts"><button class="btn no" data-do="withdraw">Withdraw claim</button></div>' : ''}</div><p class="err" role="alert"></p>${toPay ? bills : ''}</div>`;
+  dlg.showModal(); dlg.scrollTop = 0; showQr();
   c.proofs.forEach(async (mime, i) => {
     const box = dlg.querySelector(`.bill[data-i="${i}"]`);
     try {
       const p = await call('proof', { id, index: i });
       if (!box.isConnected) return;
       const bin = atob(p.data), url = URL.createObjectURL(new Blob([Uint8Array.from(bin, x => x.charCodeAt(0))], { type: p.mime }));
-      box.innerHTML = p.mime === 'application/pdf' ? `<a class="btn" target="_blank" rel="noopener" href="${review ? 'https://drive.google.com/file/d/' + esc(c.driveIds[i]) + '/view' : url}">Open PDF bill</a>` : `<img src="${url}" alt="Bill ${i + 1} for ${esc(c.id)}">`;
+      box.innerHTML = p.mime === 'application/pdf' ? `<a class="btn" target="_blank" rel="noopener" href="${review ? 'https://drive.google.com/file/d/' + esc(c.driveIds[i]) + '/view' : url}">Open PDF bill</a>` : `<a href="${url}" target="_blank" rel="noopener" title="Open full size"><img src="${url}" alt="Bill ${i + 1} for ${esc(c.id)}, opens full size"></a>`;
     } catch (e) { box.textContent = e.message; }
   });
   const fsel = dlg.querySelector('#d-fund');
@@ -978,7 +1016,9 @@ function decide(c) {
       <div class="acts"><button class="btn no" data-do="reject">Reject</button><button class="btn go" data-do="approve">Approve</button></div></div>`;
   const who = esc(c.name.split(' ')[0]);
   if (c.status === 'approved') return `<div class="decide">${c.canOffset ? `<p>${who} owes the fund. You can use approved claims to cover ${rs(c.canOffset)} of it instead of sending money.</p><div class="acts"><button class="btn go" data-do="even">Even out ${rs(c.canOffset)}</button></div>` : ''}
-    <p>${c.upi ? `${c.canOffset ? 'Or send' : 'Send'} ${rs(c.left)} to <strong style="user-select:all">${esc(c.upi)}</strong>, then mark it as repaid.` : `${who} has not saved a UPI ID yet. ${rs(c.left)} is left to send.${c.phone ? ' Mobile: <strong style="user-select:all">' + esc(c.phone) + '</strong>.' : ''}`}</p><div class="acts">${c.upi ? '<button class="btn" data-do="copy">Copy UPI ID</button>' : ''}<button class="btn${c.canOffset ? '' : ' go'}" data-do="paid">Mark as repaid</button></div><button class="link" data-do="undo">Undo approval</button></div>`;
+    <div class="howto">${qrPic(c.pid, c.qr, 'Payment QR code of ' + c.name)}<div><p>${c.qr ? `${c.canOffset ? 'Or scan' : 'Scan'} this with your UPI app and send ${who} <strong>${rs(c.left)}</strong>${c.upi ? `. You can also send it to <strong style="user-select:all;overflow-wrap:anywhere">${esc(c.upi)}</strong>` : ''}. Then mark it as repaid.`
+      : c.upi ? `${c.canOffset ? 'Or send' : 'Send'} ${rs(c.left)} to <strong style="user-select:all;overflow-wrap:anywhere">${esc(c.upi)}</strong>, then mark it as repaid.` : `${who} has not saved a UPI ID or QR code yet. ${rs(c.left)} is left to send.${c.phone ? ' Mobile: <strong style="user-select:all">' + esc(c.phone) + '</strong>.' : ''}`}</p>
+      ${c.qr ? '<p class="hint">On your phone? Save the QR code, then open it from your gallery inside your UPI app.</p>' : ''}${c.upi || c.qr ? `<div class="acts">${c.upi ? '<button class="btn" data-do="copy">Copy UPI ID</button>' : ''}${c.qr ? `<a class="btn" data-qrsave download="QR code ${who}.jpg">Save QR code</a>` : ''}</div>` : ''}</div></div><div class="acts"><button class="btn${c.canOffset ? '' : ' go'}" data-do="paid">Mark as repaid</button></div><button class="link" data-do="undo">Undo approval</button></div>`;
   return `<button class="link" data-do="undo">${c.status === 'repaid' ? 'Undo, not repaid yet' : 'Undo rejection'}</button>`;
 }
 function cats(c) {
@@ -1049,22 +1089,61 @@ function drawPub() {
   $('pnav').innerHTML = Object.entries(PUB).map(([k, t]) => `<a href="#${k}"${k === key ? ' aria-current="page"' : ''}>${t}</a>`).join('') + '<a class="last" href="#members" data-enter></a>';
   document.querySelectorAll('[data-enter]').forEach(x => x.textContent = token ? 'Members\' area' : 'Member login');
   $('pmain').innerHTML = a === 'event' ? pubEvent(b) : key === 'events' ? pubEvents(b) : pubHome();
+  $('pub').classList.toggle('wired', !key); drawn = 0;
   getEvents();
   fit(); wires();
 }
 
 /* The logo's own circuit runs out of the logo and down to the four things the committee does. */
 let runs = [];
+const bend = pts => pts.flatMap((p, i) => {                     // corners cut at 45 degrees, as in the logo
+  if (!i || i === pts.length - 1) return [p];
+  const cut = q => { const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, c = Math.min(16, l / 2); return [p[0] + dx / l * c, p[1] + dy / l * c]; };
+  return [cut(pts[i - 1]), cut(pts[i + 1])];
+});
+const line = pts => 'M' + bend(pts).join('L');
+
+/* The wire down the front page. It leaves the hero, passes "Coming up" and the five teams and ends at the email in the footer. */
+let way = null, drawn = 0, ticking = 0, then = 0;
+function trail() {
+  const pub = $('pub'), svg = $('trail'), kinds = pub.querySelectorAll('.kinds li'), box = pub.getBoundingClientRect();
+  if (!kinds.length || !box.width) { svg.innerHTML = ''; way = null; return; }
+  const at = el => { const r = el.getBoundingClientRect(), h = Math.min(r.height, parseFloat(getComputedStyle(el).lineHeight) || r.height); return { l: r.left - box.left, t: r.top - box.top, b: r.bottom - box.top, y: r.top - box.top + h / 2, m: (r.top + r.bottom) / 2 - box.top }; };
+  const wide = innerWidth > 760, first = at(kinds[0]), last = at(kinds[3]), mail = at(pub.querySelector('footer a[href^=mailto]')), x = first.l + (wide ? 9 : 8), y = first.t + 2, hero = at(pub.querySelector('.hero')).b, foot = at(pub.querySelector('footer')).t;
+  const end = wide ? [mail.l - 22, mail.m] : [x, mail.m];
+  const pts = wide ? [...bend([[x - 10, y], [x - 25, y], [x - 25, hero - 38]]), ...bend([[x, hero - 13], [x, foot + 20], [end[0], foot + 20], [end[0], end[1] - 9]])] : [[x, last.m - 14], [x, end[1] - 9]];
+  let len = 0; const legs = pts.slice(1).map((p, i) => { const q = pts[i], l = Math.hypot(p[0] - q[0], p[1] - q[1]), leg = { y0: q[1], y1: p[1], from: len, to: len + l }; len += l; return leg; });
+  const reach = Y => { let d = 0; for (const g of legs) { if (g.y1 <= Y) d = g.to; else { if (g.y0 < Y) d = g.from + (Y - g.y0) / (g.y1 - g.y0) * (g.to - g.from); break; } } return d; };
+  const side = wide ? 32 : 0, nodes = [pub.querySelector('.pubmain h2'), ...pub.querySelectorAll('.doms h3')].map(el => { const Y = at(el).y; return { at: reach(Y - (side && 12)), x: x + side, y: Y, d: side ? `M${x} ${Y - 12}L${x + 12} ${Y}H${x + side - 9}` : '' }; });
+  nodes.push({ at: len, x: end[0], y: end[1], dark: 1 });
+  const d = 'M' + pts.join('L');
+  svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+  svg.innerHTML = `<path class="w" d="${d}"/>${still.matches ? '' : `<path class="pulse" stroke-width="4" d="${d}"/>`}` + nodes.map(n => `<g${n.dark ? ' class="dark"' : ''}>${n.d ? `<path class="stub" pathLength="1" d="${n.d}"/>` : ''}<circle class="ring" cx="${n.x}" cy="${n.y}" r="17"/><circle cx="${n.x}" cy="${n.y}" r="9"/></g>`).join('');
+  way = { len, reach, nodes, g: svg.querySelectorAll('g'), wire: svg.children[0], tip: svg.querySelector('.pulse') };
+  drawn = still.matches ? len : Math.min(drawn, len); follow();
+}
+/* The end of the wire stays a little below the middle of the screen, and reaches the bottom when the page does. */
+function follow() {
+  ticking = 0;
+  if (!way || $('pub').hidden) return;
+  const h = innerHeight, max = document.documentElement.scrollHeight - h, p = max > 1 ? Math.min(1, Math.max(0, scrollY / max)) : 1, goal = still.matches ? way.len : way.reach(scrollY + h * (.62 + .38 * p) + (p > .995 ? 99 : 0));
+  const now = performance.now(), dt = Math.min(60, now - then); then = now;      // by the clock, so it moves the same on a 60 or 120 Hz screen
+  drawn += (goal - drawn) * (1 - Math.exp(-dt / 95)); if (Math.abs(goal - drawn) < .6) drawn = goal;
+  way.wire.style.strokeDasharray = `${drawn} 99999`; way.wire.style.opacity = +(drawn > 1);
+  if (way.tip) { way.tip.style.strokeDasharray = `${Math.min(46, drawn)} 99999`; way.tip.style.strokeDashoffset = Math.min(0, 46 - drawn); way.tip.style.opacity = +(drawn > 1); }
+  way.nodes.forEach((n, i) => way.g[i].classList.toggle('on', drawn > 1 && drawn >= n.at - .5));
+  if (drawn !== goal) ticking = requestAnimationFrame(follow);
+}
+addEventListener('scroll', () => { if (way && !ticking) ticking = requestAnimationFrame(follow); }, { passive: true });
+if (window.ResizeObserver) new ResizeObserver(() => trail()).observe($('pmain'));      // events arriving or a font loading moves everything below
+
 function wires() {
+  trail();
   const svg = $('wires'); if (!svg) return;
   runs.forEach(r => r.cancel()); runs = [];
   const box = svg.getBoundingClientRect(), m = document.querySelector('.mark svg').getBoundingClientRect(), k = m.width / 640, wide = innerWidth > 760;
   if (!box.width || !m.width) return;
   const at = (x, y) => [m.left - box.left + (x - 432) * k, m.top - box.top + (y - 72) * k], r = 16 * k;
-  const line = pts => pts.map((p, i) => {                       // corners cut at 45 degrees, as in the logo
-    if (!i) return `M${p}`; if (i === pts.length - 1) return `L${p}`;
-    const cut = q => { const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, c = Math.min(16, l / 2); return [p[0] + dx / l * c, p[1] + dy / l * c]; };
-    return `L${cut(pts[i - 1])}L${cut(pts[i + 1])}`; }).join('');
   const li = [...document.querySelectorAll('.kinds li')].map(x => x.getBoundingClientRect());
   const from = [[494, 578], [578, 624], [750, 624], [849, 578]].map(([x, y]) => at(x, y)), low = Math.max(...from.map(p => p[1] + r), wide ? document.querySelector('.pitch').getBoundingClientRect().bottom - box.top : 0) + 12, top = li[0].top - box.top, room = top - low;
   const out = from.map(([x, y], i) => {
@@ -1125,7 +1204,7 @@ function route() {
   const [a, b] = where.split('/');
   if (a !== 'members') { show('pub'); drawPub(); return; }
   page = b && Object.hasOwn(PAGES, b) ? b : 'home'; editing = ''; rest = 0;
-  if (!token) { askFor('f-email'); show('login'); }
+  if (!token) { show('login'); askFor('f-email', matchMedia('(hover:hover)').matches && 'email'); }
   else if (S) { show('app'); draw(); }
   else { show('wait'); load().catch(e => { if (token && where.startsWith('members')) { show('wait'); $('wait').innerHTML = `<p>${esc(e.message)}</p><p><button class="btn" id="retry">Try again</button></p>`; $('retry').onclick = () => location.reload(); } }); }
 }
