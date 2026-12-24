@@ -247,7 +247,7 @@ $('f-email').onsubmit = e => {
   e.preventDefault(); email = $('email').value.trim();
   busy(e.submitter, 'Sending…', async () => {
     const r = await call('requestCode', { email });
-    $('sent').textContent = r.again ? 'A code was asked for less than a minute ago. Use that one, or wait 45 seconds to get a new one.' : 'If ' + email + ' is on the list, a code is on its way. No email after a minute? Check spam, or ask Jaival to add you.';
+    $('sent').textContent = (r.again ? 'A code was sent to ' + email + ' less than a minute ago.' : 'Code sent to ' + email + '.') + ' It comes from ' + r.from + '. Not in your inbox? Look in Spam and mark it "Not spam", so the next one arrives normally.';
     $('f-email').hidden = true; $('f-code').hidden = false; $('code').value = ''; $('code').focus();
   }, e.target.querySelector('.err'));
 };
