@@ -45,7 +45,7 @@ h1,h2,h3{overflow-wrap:anywhere}
 #login img{width:min(100%,330px);margin:8px auto 4px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #login p{color:#d5deee}#login form{display:grid;gap:16px;text-align:start;margin-top:8px}
 #login input{background:#0a1a36;border-color:#3b5379;color:#fff}
-#login .link{color:#8fc4ff;text-align:center}#login .err{color:#ff9aa6}
+#login .link{color:#8fc4ff;text-align:center}.pw{position:relative}.pw input{padding-right:76px!important}.pw .link{position:absolute;right:0;top:0;bottom:0;padding:0 14px;min-width:64px}.stay{display:flex;align-items:center;gap:10px;margin:0;min-height:44px;cursor:pointer}#login .ways{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px}#login h2{font-size:26px}#login strong{overflow-wrap:anywhere}#login .err{color:#ff9aa6}
 #code{font-size:28px;letter-spacing:.35em;font-variant-numeric:tabular-nums;text-align:center}
 #wait{min-height:100vh;display:grid;place-content:center;gap:16px;text-align:center;padding:20px}
 
@@ -195,16 +195,35 @@ dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;mar
     <h1 class="sr">Log in</h1>
     <p>The official website of the IT Committee, IIM Rohtak.</p>
     <form id="f-email" novalidate>
-      <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email" required></div>
+      <div><label for="email">Email</label><input id="email" type="email" autocomplete="username" inputmode="email" required></div>
       <p class="err" role="alert"></p>
-      <button class="btn go">Email me a login code</button>
+      <button class="btn go">Continue</button>
+    </form>
+    <form id="f-pass" hidden novalidate>
+      <p>Logging in as <strong data-who></strong></p>
+      <input type="email" autocomplete="username" data-user hidden>
+      <div><label for="pass">Password</label><div class="pw"><input id="pass" type="password" autocomplete="current-password" maxlength="200" required><button type="button" class="link" data-show="pass" aria-label="Show password">Show</button></div></div>
+      <label class="stay"><input type="checkbox" data-stay> Stay logged in on this device</label>
+      <p class="err" role="alert"></p>
+      <button class="btn go">Log in</button>
+      <div class="ways"><button type="button" class="link" id="forgot">Forgot password?</button><button type="button" class="link" data-back>Use another email</button></div>
     </form>
     <form id="f-code" hidden novalidate>
       <p id="sent"></p>
       <div><label for="code">6-digit code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></div>
+      <label class="stay"><input type="checkbox" data-stay> Stay logged in on this device</label>
       <p class="err" role="alert"></p>
-      <button class="btn go">Log in</button>
-      <button type="button" class="link" id="again">Use another email or get a new code</button>
+      <button class="btn go">Continue</button>
+      <div class="ways"><button type="button" class="link" id="resend">Send a new code</button><button type="button" class="link" id="again" data-back>Use another email</button></div>
+    </form>
+    <form id="f-new-pass" hidden novalidate>
+      <h2 id="np-title"></h2><p id="np-say"></p>
+      <input type="email" autocomplete="username" data-user hidden>
+      <div><label for="np1">New password</label><div class="pw"><input id="np1" type="password" autocomplete="new-password" maxlength="200" required><button type="button" class="link" data-show="np1" aria-label="Show password">Show</button></div></div>
+      <div><label for="np2">Type it again</label><div class="pw"><input id="np2" type="password" autocomplete="new-password" maxlength="200" required><button type="button" class="link" data-show="np2" aria-label="Show password">Show</button></div></div>
+      <p class="err" role="alert"></p>
+      <button class="btn go">Save password and log in</button>
+      <button type="button" class="link" id="np-skip">Not now, just log in</button>
     </form>
   </div>
 </div>
@@ -230,7 +249,10 @@ const day = s => { const [y, m, d] = String(s).slice(0, 10).split('-'); return +
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
 
 let books = null, qr = null;
-let token = store.get('itcom-token'), S = null, page = 'home', filter = 'pending', files = [], editing = '', email = '';
+const tab = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch {} } };
+/* Stay logged in: kept on the device. Otherwise the login goes when the tab is closed, and after 12 hours at most. */
+const keep = (t, stay) => { token = t; store.set('itcom-token', stay ? t : null); tab.set('itcom-token', stay ? null : t); };
+let token = tab.get('itcom-token') || store.get('itcom-token'), S = null, page = 'home', filter = 'pending', files = [], editing = '', email = '';
 
 /* ---------- talking to the server ---------- */
 const call = (action, body = {}) => new Promise((yes, no) => {
@@ -256,28 +278,88 @@ let toastTimer;
 function toast(t) { $('toast').textContent = t; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').textContent = '', 4500); }
 const show = id => ['wait', 'login', 'app'].forEach(x => $(x).hidden = x !== id);
 function signOut() {
-  token = null; S = null; books = null; qr = null; files = []; page = 'home'; filter = 'pending'; store.set('itcom-token', null); store.set('itcom-draft', null);
+  token = null; S = null; books = null; qr = null; files = []; page = 'home'; filter = 'pending'; keep(null); store.set('itcom-draft', null); ticket = first = null; stay = false;
   if ($('dlg').open) $('dlg').close();
-  $('f-email').hidden = false; $('f-code').hidden = true; $('code').value = ''; show('login');
+  askFor('f-email'); show('login');
 }
 
 /* ---------- login ---------- */
+const STEPS = ['f-email', 'f-pass', 'f-code', 'f-new-pass'];
+let ticket = null, first = null, stay = false, forgot = false;
+/* Shows one step of the login and never leaves a password or code behind in the others. */
+function askFor(id, focus) {
+  STEPS.forEach(f => { $(f).hidden = f !== id; $(f).querySelector('.err').textContent = ''; });
+  ['pass', 'code', 'np1', 'np2'].forEach(f => { $(f).value = ''; hide($(f)); });
+  document.querySelectorAll('[data-stay]').forEach(c => c.checked = stay);
+  document.querySelectorAll('[data-user]').forEach(c => c.value = email);
+  document.querySelector('[data-who]').textContent = email;
+  if (focus) $(focus).focus();
+}
+function hide(input) { if (input.type === 'text' && input.parentNode.className === 'pw') flip(input.nextElementSibling); }
+function flip(b) {
+  const input = $(b.dataset.show), on = input.type === 'password';
+  input.type = on ? 'text' : 'password'; b.textContent = on ? 'Hide' : 'Show'; b.setAttribute('aria-label', b.textContent + ' password');
+}
+addEventListener('click', e => { const b = e.target.closest?.('[data-show]'); if (b) flip(b); });
+addEventListener('change', e => { if (e.target.matches?.('[data-stay]')) stay = e.target.checked; });
+
+/* The password is stretched here and only the result is sent, so nobody but its owner ever has it. */
+async function stretch(pw, who = email) {
+  if (!window.crypto?.subtle) throw new Error('This browser is too old for passwords. Update it, or use another one.');
+  const b = new TextEncoder(), key = await crypto.subtle.importKey('raw', b.encode(pw.normalize('NFKC')), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b.encode('iimr-it-committee|' + who), iterations: 600000 }, key, 256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+const EASY = /^(.)\1+$|^(0?1234567890?|123456789|87654321|987654321|0987654321)$|^(password|passw0rd|p@ssw0rd|qwerty|qwertyuiop|iloveyou|welcome|admin|iimrohtak|iimr|itcommittee|itcom)[\d@!#$.]*$/i;
+function checkNew(a, b, who) {
+  if (a.length < 8) throw new Error('Use at least 8 characters.');
+  if (EASY.test(a) || a.toLowerCase() === who || a.toLowerCase() === who.split('@')[0]) throw new Error('That password is too easy to guess. Try a few words together.');
+  if (a !== b) throw new Error('The two passwords do not match.');
+}
+
+function codeSent(r) {
+  $('sent').textContent = (r.again ? 'A code was sent to ' + email + ' less than a minute ago.' : 'Code sent to ' + email + '.') + ' It comes from ' + r.from + '. Not in your inbox? Look in Spam and mark it "Not spam", so the next one arrives normally.';
+  askFor('f-code', 'code'); window.demoCode?.();
+}
+const enter = async () => { page = 'home'; await load(); ticket = first = null; askFor('f-email'); };
+const errOf = e => e.target.closest('form').querySelector('.err');
+
 $('f-email').onsubmit = e => {
-  e.preventDefault(); email = $('email').value.trim();
-  busy(e.submitter, 'Sending…', async () => {
-    const r = await call('requestCode', { email });
-    $('sent').textContent = (r.again ? 'A code was sent to ' + email + ' less than a minute ago.' : 'Code sent to ' + email + '.') + ' It comes from ' + r.from + '. Not in your inbox? Look in Spam and mark it "Not spam", so the next one arrives normally.';
-    $('f-email').hidden = true; $('f-code').hidden = false; $('code').value = ''; $('code').focus();
-  }, e.target.querySelector('.err'));
+  e.preventDefault(); email = $('email').value.trim().toLowerCase(); forgot = false;
+  busy(e.submitter, 'Checking…', async () => {
+    const r = await call('start', { email });
+    if (r.password) askFor('f-pass', 'pass'); else codeSent(r);
+  }, errOf(e));
 };
+$('f-pass').onsubmit = e => {
+  e.preventDefault();
+  busy(e.submitter, 'Logging in…', async () => {
+    if (!$('pass').value) throw new Error('Enter your password.');
+    keep((await call('login', { email, key: await stretch($('pass').value), stay })).token, stay); await enter();
+  }, errOf(e));
+};
+$('forgot').onclick = e => busy(e.target, 'Sending a code…', async () => { const r = await call('requestCode', { email }); forgot = true; codeSent(r); }, errOf(e));
+$('resend').onclick = e => busy(e.target, 'Sending…', async () => codeSent(await call('requestCode', { email })), errOf(e));
 $('f-code').onsubmit = e => {
   e.preventDefault();
   busy(e.submitter, 'Checking…', async () => {
-    token = (await call('verifyCode', { email, code: $('code').value })).token;
-    store.set('itcom-token', token); page = 'home'; await load();
-  }, e.target.querySelector('.err'));
+    const r = await call('verifyCode', { email, code: $('code').value, stay });
+    if (r.hasPass && !forgot) { keep(r.token, stay); return enter(); }
+    ticket = r.ticket; first = r.token;
+    $('np-title').textContent = forgot ? 'Set a new password' : 'Set a password';
+    $('np-say').textContent = forgot ? 'At least 8 characters. Your old password stops working, and other devices are logged out.' : 'At least 8 characters. Next time, log in with your email and this password. No code needed.';
+    $('np-skip').hidden = forgot; askFor('f-new-pass', 'np1');
+  }, errOf(e));
 };
-$('again').onclick = () => { $('f-code').hidden = true; $('f-email').hidden = false; $('email').focus(); };
+$('f-new-pass').onsubmit = e => {
+  e.preventDefault();
+  busy(e.submitter, 'Saving…', async () => {
+    checkNew($('np1').value, $('np2').value, email);
+    keep((await call('setPassword', { ticket, key: await stretch($('np1').value), stay })).token, stay); await enter(); toast('Password saved.');
+  }, errOf(e));
+};
+$('np-skip').onclick = e => busy(e.target, 'Logging in…', async () => { keep(first, stay); await enter(); }, errOf(e));
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => askFor('f-email', 'email'));
 
 let loads = 0;
 async function load() {
@@ -422,7 +504,7 @@ function pageClaims() {
 const dueState = d => d.excused ? 'Excused' : d.left === 0 ? (!d.cash ? 'Evened out with claims' : d.evened ? 'Paid, ' + rs(d.evened) + ' of it by evening out' : 'Paid')
   : d.sent ? 'Marked as paid on ' + day(d.sent.date) + ', waiting to be confirmed' : (d.evened ? rs(d.evened) + ' of ' + rs(d.amount) + ' evened out' : 'Not paid yet') + (d.dueBy ? ', last date ' + day(d.dueBy) : '');
 const payTo = () => `<section class="howto">${S.payTo.qr ? '<img class="qr" data-qr alt="Payment QR code">' : ''}<div><h2>Pay ${esc(S.payTo.name)}</h2>
-  <p>${S.payTo.qr ? 'Scan this with any UPI app' + (S.payTo.upi ? ', or send it to' : '.') : S.payTo.upi ? 'Send it to' : 'Ask for the UPI ID.'}${S.payTo.upi ? ` <strong style="user-select:all;overflow-wrap:anywhere">${esc(S.payTo.upi)}</strong>.` : ''} Then tap "I have paid" below.</p>
+  <p>${S.payTo.qr ? 'Scan this with any UPI app' + (S.payTo.upi ? ', or send it to' : '.') : S.payTo.upi ? 'Send it to' : 'Ask for the UPI ID.'}${S.payTo.upi ? ` <strong style="user-select:all;overflow-wrap:anywhere">${esc(S.payTo.upi)}</strong>.` : ''}${S.dues.some(d => d.left > 0 && !d.sent) && !boss() ? ' Then tap "I have paid" below.' : ''}</p>
   ${S.payTo.qr ? '<p class="hint">On your phone? Save the QR code, then open it from your gallery inside your UPI app.</p>' : ''}
   <div class="acts">${S.payTo.upi ? `<button class="btn" data-copy="${esc(S.payTo.upi)}">Copy UPI ID</button>` : ''}${S.payTo.qr ? '<a class="btn" data-qrsave download="IT Committee payment QR.jpg">Save QR code</a>' : ''}</div></div></section>`;
 async function showQr() {
@@ -437,7 +519,7 @@ async function showQr() {
 function pagePay() {
   const open = S.dues.filter(d => d.left > 0), done = S.dues.filter(d => !(d.left > 0)), waiting = S.mine.some(c => c.status === 'pending');
   return (S.canOffset ? `<div class="offset"><p><strong>${rs(S.canOffset)} of your approved claims can cover this.</strong><br>Even it out and you only pay what is left.</p><button class="btn go" data-act="even">Even out ${rs(S.canOffset)}</button></div>` : '') +
-    (open.some(d => !d.sent) && !boss() ? payTo() : '') +
+    (S.payTo.qr || S.payTo.upi || open.length ? payTo() : '') +
     (open.length ? `<div class="stack">${open.map(d => `<section class="due"><div><h3>${esc(d.title)}</h3><p class="hint">${dueState(d)}</p></div><p class="big">${rs(d.left)}</p>${d.sent ? '' :
       boss() ? '<p>Confirm your own payment under Funds.</p>' : `<div class="payrow"><div><label for="ref-${d.id}">UPI reference (optional)</label><input id="ref-${d.id}" maxlength="40" autocomplete="off"></div><button class="btn go" data-sent="${d.id}">I have paid ${rs(d.left)}</button></div>`}</section>`).join('')}</div>` : '<div class="empty">Nothing to pay right now.</div>') +
     (open.length && waiting ? '<p class="hint">Claims still waiting for approval cannot be evened out yet.</p>' : '') +
@@ -629,7 +711,12 @@ function pagePeople() {
 
 function pageAccount() {
   return `<dl><dt>Name</dt><dd>${esc(S.user.name)}</dd><dt>Email</dt><dd>${esc(S.user.email)}</dd></dl>
-    <form id="f-upi" class="fields" novalidate><div class="full"><label for="upi">UPI ID for repayments</label><input id="upi" value="${esc(S.user.upi)}" placeholder="name@bank" autocomplete="off" autocapitalize="none"><p class="hint" style="margin-top:6px">${boss() ? 'Members see this when they have to pay the fund.' : 'Only ' + esc(S.payTo.name) + ' can see this.'}</p></div><div class="full"><label for="phone">Mobile number</label><input id="phone" value="${esc(S.user.phone)}" inputmode="tel" autocomplete="tel"></div><p class="err full" role="alert"></p><div class="full acts"><button class="btn go">Save</button><button type="button" class="btn" data-act="logout">Log out</button></div></form>` + (boss() ? `<section class="stack"><h2>Payment QR code</h2><p>Members see this on My payments when they owe the fund, so they can scan it and pay you.</p>
+    <form id="f-upi" class="fields" novalidate><div class="full"><label for="upi">UPI ID for repayments</label><input id="upi" value="${esc(S.user.upi)}" placeholder="name@bank" autocomplete="off" autocapitalize="none"><p class="hint" style="margin-top:6px">${boss() ? 'Every member sees this under My payments, so they can pay you.' : 'Only ' + esc(S.payTo.name) + ' can see this.'}</p></div><div class="full"><label for="phone">Mobile number</label><input id="phone" value="${esc(S.user.phone)}" inputmode="tel" autocomplete="tel"></div><p class="err full" role="alert"></p><div class="full acts"><button class="btn go">Save</button><button type="button" class="btn" data-act="logout">Log out</button></div></form>
+    <section class="stack"><h2>${S.user.hasPass ? 'Change password' : 'Set a password'}</h2><p>${S.user.hasPass ? 'This logs out your other devices. Forgot the current one? Log out, enter your email and choose "Forgot password".' : 'Then you can log in without waiting for a code.'}</p>
+    <form id="f-chg" class="fields" novalidate><input type="email" autocomplete="username" value="${esc(S.user.email)}" hidden>
+      ${S.user.hasPass ? `<div class="full"><label for="c-old">Current password</label><div class="pw"><input id="c-old" type="password" autocomplete="current-password" maxlength="200" required><button type="button" class="link" data-show="c-old" aria-label="Show password">Show</button></div></div>` : ''}
+      <div><label for="c-1">New password</label><div class="pw"><input id="c-1" type="password" autocomplete="new-password" maxlength="200" required><button type="button" class="link" data-show="c-1" aria-label="Show password">Show</button></div></div><div><label for="c-2">Type it again</label><div class="pw"><input id="c-2" type="password" autocomplete="new-password" maxlength="200" required><button type="button" class="link" data-show="c-2" aria-label="Show password">Show</button></div></div>
+      <p class="err full" role="alert"></p><div class="full"><button class="btn go">${S.user.hasPass ? 'Change password' : 'Save password'}</button></div></form></section>` + (boss() ? `<section class="stack"><h2>Payment QR code</h2><p>Every member sees this under My payments, so they can scan it and pay you at any time.</p>
     ${S.payTo.qr ? '<img class="qr" data-qr alt="Your payment QR code">' : ''}<div class="drop" style="max-width:420px"><strong>${S.payTo.qr ? 'Replace the QR code' : 'Add your QR code'}</strong><br><span class="hint">A screenshot from your UPI app works</span><input type="file" id="qr-file" accept="image/*" aria-label="Choose your QR code image"></div><p class="err" id="qr-err" role="alert"></p>
     ${S.payTo.qr ? '<div><button class="link" style="color:var(--bad)" data-act="qrdel" data-ask="Tap again to remove it">Remove QR code</button></div>' : ''}</section>` : '');
 }
@@ -679,6 +766,13 @@ $('body').addEventListener('change', async e => {
 $('body').onsubmit = e => {
   const f = e.target;
   if (f.id === 'f-upi') { e.preventDefault(); busy(e.submitter, 'Saving…', async () => { await call('saveUpi', { upi: $('upi').value, phone: $('phone').value }); await load(); toast('Saved.'); }, f.querySelector('.err')); }
+  if (f.id === 'f-chg') { e.preventDefault(); busy(e.submitter, 'Saving…', async () => {
+    const who = S.user.email, had = S.user.hasPass, long = !!store.get('itcom-token');
+    if (had && !$('c-old').value) throw new Error('Enter your current password.');
+    checkNew($('c-1').value, $('c-2').value, who);
+    keep((await call('changePassword', { old: had ? await stretch($('c-old').value, who) : '', key: await stretch($('c-1').value, who) })).token, long);
+    await load(); toast(had ? 'Password changed.' : 'Password saved.');
+  }, f.querySelector('.err')); }
   if (f.dataset.pid !== undefined) { e.preventDefault(); busy(e.submitter, 'Saving…', async () => { await call('savePerson', { id: f.dataset.pid, name: f.elements.name.value, email: f.elements.email.value, phone: f.elements.phone.value }); editing = ''; await load(); toast('Saved.'); }, f.querySelector('.err')); }
 };
 
