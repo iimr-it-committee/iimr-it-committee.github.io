@@ -314,7 +314,7 @@ function draw() {
   $('top').className = 'wrap ' + (home ? 'track' : 'band');
   $('top').innerHTML = home ? cube() : `<h1>${P.tab || P.title}</h1>${P.btn || ''}`;
   $('body').innerHTML = P.body();
-  if (home) readyCube();
+  if (home) readyCube(); else $('top').style.height = '';       // the tall scroll area belongs to Home only
   if (page === 'new') readyNew();
   if (page === 'call') readyCall();
   if (page === 'books') readyBooks();
