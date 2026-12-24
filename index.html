@@ -172,7 +172,8 @@ details.coll>summary::-webkit-details-marker{display:none}
 .rows form{flex:1 1 100%;display:grid;grid-template-columns:1fr 1.3fr 1fr 1.1fr auto auto;gap:10px;padding:8px 0}
 @media(max-width:900px){.rows form{grid-template-columns:1fr 1fr}.rows form input{grid-column:1/-1}}
 
-/* books */
+/* entries under Funds */
+.head2{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:700px){.tools{grid-template-columns:1fr 1fr}.tools .srch{grid-column:1/-1}}
 table{width:100%;border-collapse:collapse;border-top:1.5px solid var(--ink)}
 th{font-weight:500;color:var(--soft);text-align:start;padding:10px 12px 10px 0;font-size:15px}td{padding:12px 12px 12px 0;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
@@ -316,7 +317,7 @@ const rs = n => (n < 0 ? '−₹' : '₹') + Math.abs(n).toLocaleString('en-IN',
 const day = s => { const [y, m, d] = String(s).slice(0, 10).split('-'); return +d + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + y; };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
 
-let books = null, qr = null, crew = null;
+let books = null, oldBooks = true, qr = null, crew = null;
 const tab = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch {} } };
 /* Stay logged in: kept on the device. Otherwise the login goes when the tab is closed, and after 12 hours at most. */
 const keep = (t, stay) => { token = t; store.set('itcom-token', stay ? t : null); tab.set('itcom-token', stay ? null : t); };
@@ -346,7 +347,7 @@ let toastTimer;
 function toast(t) { $('toast').textContent = t; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').textContent = '', 4500); }
 const show = id => ['wait', 'pub', 'login', 'app'].forEach(x => $(x).hidden = x !== id);
 function signOut() {
-  token = null; S = null; books = crew = null; qr = null; files = []; page = 'home'; filter = 'pending'; keep(null); store.set('itcom-draft', null); ticket = first = null; stay = false;
+  token = null; S = null; books = crew = null; oldBooks = true; bk.fund = bk.kind = bk.find = ''; qr = null; files = []; page = 'home'; filter = 'pending'; keep(null); store.set('itcom-draft', null); ticket = first = null; stay = false;
   closeMenu(); if ($('dlg').open) $('dlg').close();
   askFor('f-email'); address('members', true); show('login');
 }
@@ -433,7 +434,7 @@ let loads = 0;
 async function load() {
   const n = ++loads, fresh = await call('boot');
   if (n !== loads || !token) return;              // a newer load has started, or they logged out meanwhile
-  S = fresh; books = crew = null;
+  S = fresh; crew = null; oldBooks = true;
   if (where.startsWith('members')) { show('app'); draw(); }     // they may have gone back to the public pages meanwhile
 }
 
@@ -448,7 +449,6 @@ const PAGES = {
   review: { tab: 'Approvals', word: 'Approve', body: pageReview, boss: 1, btn: '<button class="btn" data-act="refresh">Refresh</button>' },
   funds: { tab: 'Funds', word: 'Funds', body: pageFunds, boss: 1, btn: '<button class="btn go" data-go="call">Collect money</button>' },
   call: { title: 'Collect money', word: 'Collect', body: pageCall, boss: 1, under: 'funds' },
-  books: { tab: 'Books', word: 'Books', body: pageBooks, boss: 1, btn: '<button class="btn go" data-act="csv">Download for Excel</button>' },
   team: { tab: 'Team', word: 'Team', body: pageTeam },
   events: { tab: 'Events', word: 'Events', body: pageEvents, boss: 1 },
   people: { tab: 'People', word: 'People', body: pagePeople, boss: 1 },
@@ -470,7 +470,7 @@ function draw() {
   if (home) readyCube(); else $('top').style.height = '';       // the tall scroll area belongs to Home only
   if (page === 'new') readyNew();
   if (page === 'call') readyCall();
-  if (page === 'books') readyBooks();
+  if (page === 'funds') readyBooks();
   showQr(); showPics(); showTeam(); fit();
 }
 const go = p => { closeMenu(); address('members/' + p); page = p; editing = ''; rest = 0; draw(); scrollTo(0, 0); };
@@ -481,7 +481,6 @@ const ART = {
   events: art('M78 34h84v84H78zM78 56h84M98 24v18M142 24v18M100 76h12M128 76h12M100 96h12M78 88H52V62M162 72h30v26', [[52, 57], [192, 103]]),
   review: art('M82 32h60M82 32v86h76V70M100 72l18 20 48-58M82 56H52V35M82 98H40M158 100h32v18', [[52, 30], [35, 98], [190, 123]]),
   funds: art('M80 118V84h22v34zM109 118V56h22v62zM138 118V30h22v88zM60 118h120M91 84V55H60M160 48h34V70', [[55, 55], [194, 75]]),
-  books: art('M120 42c-14-12-34-14-56-12v80c22-2 42 0 56 12 14-12 34-14 56-12V30c-22-2-42 0-56 12zM120 42v80M80 52h22M80 70h22M138 52h22M138 70h22M64 88H40V68M176 52h24', [[40, 63], [205, 52]]),
   people: art('M120 74c-17 0-29 12-29 32v14h58v-14c0-20-12-32-29-32zM76 104c0-14-7-22-20-22s-21 8-21 22v10h32M164 104c0-14 7-22 20-22s21 8 21 22v10h-32M120 28V12', [[120, 7]], '<circle cx="120" cy="50" r="17"/><circle cx="56" cy="64" r="12"/><circle cx="184" cy="64" r="12"/>'),
   claims: art('M86 18h68v114l-11.3-10-11.3 10-11.4-10-11.3 10-11.4-10L86 132zM102 44h36M102 64h36M102 84h18M86 48H56V30M154 72h34v24M86 100H46', [[56, 25], [188, 101], [41, 100]]),
   pay: art('M104 50h34M104 66h34M106 50c30-2 30 32 0 32h-2l28 28M74 78H44V58M166 60h30M120 124v18', [[44, 53], [201, 60]], '<circle cx="120" cy="78" r="46"/>'),
@@ -496,8 +495,7 @@ function faces() {
     { word: 'IT Com', art: `<img src="${document.querySelector('#login img').src}" alt="">`, t: 'Hi ' + (S.nicks?.[S.user.name] || S.user.name.split(' ')[0]), p: lines.join(' ') || 'You are all settled. Nothing to pay and nothing pending.', b: [['New claim', 'new']] },
     ...(B ? [
       { word: 'Approve', art: ART.review, t: n ? plural(n, 'claim', 'claims') + ' to approve' : 'Nothing to approve', p: 'See the bill, pick the fund, then approve or reject.', b: [['Open approvals', 'review']] },
-      { word: 'Funds', art: ART.funds, t: live.length ? rs(live.reduce((t, f) => t + f.balance, 0)) + ' in ' + plural(live.length, 'fund', 'funds') : 'Funds', p: k ? plural(k, 'payment needs', 'payments need') + ' confirming.' : 'Collect money from everyone and see who has paid.', b: [['Open funds', 'funds']] },
-      { word: 'Books', art: ART.books, t: 'Every rupee, in and out', p: 'The full record of all your funds, ready to search or download.', b: [['Open books', 'books']] },
+      { word: 'Funds', art: ART.funds, t: live.length ? rs(live.reduce((t, f) => t + f.balance, 0)) + ' in ' + plural(live.length, 'fund', 'funds') : 'Funds', p: k ? plural(k, 'payment needs', 'payments need') + ' confirming.' : 'Collect money, see who has paid and check every rupee in and out.', b: [['Open funds', 'funds']] },
       { word: 'Events', art: ART.events, t: 'What is coming up', p: 'Add an event and it shows on the public website.', b: [['Open events', 'events']] },
       { word: 'People', art: ART.people, t: plural(S.people.length - noMail, 'person', 'people') + ' can log in', p: noMail ? plural(noMail, 'person still needs', 'people still need') + ' an email.' : 'Add someone, change an email or remove access.', b: [['Open people', 'people']] }] : []),
     { word: 'Claims', art: ART.claims, t: waiting ? plural(waiting, 'claim', 'claims') + ' waiting' : 'Claim back what you spent', p: 'Send the bill and follow it until the money reaches you.', b: [['Open my claims', 'claims']] },
@@ -681,10 +679,10 @@ function pageReview() {
 
 const trouble = () => S.trackerError ? `<p class="err">${esc(S.trackerError)}</p>` : '';
 function pageFunds() {
-  return trouble() + `<div class="funds">${S.funds.filter(f => f.balance !== null).map(f => `<div class="${f.balance < 0 ? 'low' : ''}">${esc(f.label)}<strong>${rs(f.balance)}</strong></div>`).join('')}</div>` +
-    (S.collections.length ? S.collections.map(c => {
+  return trouble() + `<div class="funds" id="fu-sum">${S.funds.filter(f => f.balance !== null).map(f => `<div class="${f.balance < 0 ? 'low' : ''}">${esc(f.label)}<strong>${rs(f.balance)}</strong></div>`).join('')}</div>` +
+    `<section class="stack"><h2>Collections</h2>` + (S.collections.length ? S.collections.map(c => {
       const live = c.dues.filter(d => !d.excused), want = live.reduce((t, d) => t + d.amount, 0), got = live.reduce((t, d) => t + d.amount - d.left, 0), paid = live.filter(d => d.left === 0).length;
-      return `<details class="coll" data-coll="${c.id}"${opened.has(c.id) || (S.collections.length === 1 && !shut.has(c.id)) ? ' open' : ''}><summary><h3>${esc(c.title)}</h3><span class="num">${rs(got)} of ${rs(want)}</span>
+      return `<details class="coll" data-coll="${c.id}"${opened.has(c.id) || (c.dues.some(d => d.sent) && !shut.has(c.id)) ? ' open' : ''}><summary><h3>${esc(c.title)}</h3><span class="num">${rs(got)} of ${rs(want)}</span>
         <span class="hint">${rs(c.each)} each, ${paid} of ${live.length} paid${c.dueBy ? ', last date ' + day(c.dueBy) : ''}</span><span class="link" style="padding:0">Show or hide people</span><span class="bar"><i style="width:${want ? got / want * 100 : 0}%"></i></span></summary>
         <ul class="rows">${c.dues.map(d => `<li><div><strong>${esc(nick(d.name))}</strong><br><span class="${d.sent ? 'flag' : 'hint'}">${d.sent ? 'Says paid on ' + day(d.sent.date) + (d.sent.ref ? ', ref ' + esc(d.sent.ref) : '') : dueState({ ...d, dueBy: '' })}</span></div>
           ${d.left > 0 ? `<span class="num">${rs(d.left)}</span><button class="btn sm go" data-do="receive" data-due="${d.id}">Received</button>` : ''}
@@ -693,7 +691,7 @@ function pageFunds() {
           ${d.left === d.amount && !d.sent ? `<button class="link" data-do="excuse" data-due="${d.id}">Excuse</button>` : ''}
           ${d.excused || d.left < d.amount ? `<button class="link" data-do="resetDue" data-due="${d.id}" data-ask="Tap again to undo">Undo</button>` : ''}</li>`).join('')}</ul>
         <div class="acts" style="padding-top:12px">${paid < live.length ? `<button class="btn sm" data-remind="${c.id}" data-ask="Tap again to email them">Remind who has not paid</button>` : ''}${got === 0 && !c.dues.some(d => d.sent) ? `<button class="link" style="color:var(--bad)" data-cancel="${c.id}" data-ask="Tap again to cancel it">Cancel collection</button>` : ''}</div></details>`;
-    }).join('') : '<div class="empty">No collections yet. Collect money to ask everyone for a contribution and track who has paid.</div>');
+    }).join('') : '<div class="empty">No collections yet. Collect money to ask everyone for a contribution and track who has paid.</div>') + '</section>' + entries();
 }
 const opened = new Set(), shut = new Set();
 document.addEventListener('toggle', e => { const id = e.target.dataset?.coll; if (id && e.target.isConnected) { (e.target.open ? opened : shut).add(id); (e.target.open ? shut : opened).delete(id); } }, true);
@@ -740,31 +738,42 @@ function bookRows() {
   const q = bk.find.trim().toLowerCase();
   return rows.filter(r => (!bk.kind || r[bk.kind] > 0) && (!q || [r.what, r.who, r.forWhat, r.category, r.note, r.fund].join(' ').toLowerCase().includes(q)));
 }
-function pageBooks() {
-  if (!books) return '<div class="empty" id="bk-wait">Reading every fund from the tracker…</div>';
-  return `<div class="funds" id="bk-sum"></div>
+/* The entries sit at the bottom of Funds. After any change the old rows stay on screen until the new ones arrive. */
+function entries() {
+  if (S.trackerError) return '';
+  return `<section class="stack" id="bk"><div class="head2"><h2>Money in and out</h2><button class="btn sm" data-act="csv">Download for Excel</button></div>` + (books ? `
     <div class="tools"><div><label for="bk-fund">Fund</label><select id="bk-fund"><option value="">All funds</option>${[...new Set(books.map(r => r.fund))].map(f => `<option${f === bk.fund ? ' selected' : ''}>${esc(f)}</option>`).join('')}</select></div>
       <div><label for="bk-kind">Show</label><select id="bk-kind">${[['', 'Everything'], ['in', 'Money in'], ['out', 'Money out']].map(([v, t]) => `<option value="${v}"${v === bk.kind ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
       <div class="srch"><label for="bk-find">Find</label><input id="bk-find" type="search" value="${esc(bk.find)}" placeholder="Name, item or note"></div></div>
-    <div id="bk-list"></div>`;
+    <p id="bk-sum" class="hint" aria-live="polite"></p><div id="bk-list"></div>` : '<div class="empty" id="bk-wait">Reading every entry from the tracker…</div>') + '</section>';
 }
-async function readyBooks() {
-  if (!books) {
-    try { books = (await call('books')).rows; } catch (e) { if ($('bk-wait')) $('bk-wait').textContent = e.message; return; }
-    if (page === 'books' && S) draw();
-    return;
-  }
-  const show = () => {
-    const rows = bookRows(), tot = k => rows.reduce((t, r) => t + r[k], 0), i = tot('in'), o = tot('out');
-    $('bk-sum').innerHTML = `<div>Money in<strong>${rs(i)}</strong></div><div>Money out<strong>${rs(o)}</strong></div>${bk.kind || bk.find.trim() ? '' : `<div class="${i < o ? 'low' : ''}">Balance<strong>${rs(Math.round((i - o) * 100) / 100)}</strong></div>`}<div>Entries<strong>${rows.length}</strong></div>`;
-    $('bk-list').innerHTML = rows.length ? `<table><thead><tr><th>Date</th><th>Details</th><th class="r">In</th><th class="r">Out</th><th class="r">Balance</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(when(r.date))}</td>
+function showBooks() {
+  const rows = bookRows(), tot = k => rows.reduce((t, r) => t + r[k], 0), i = tot('in'), o = tot('out');
+  $('bk-sum').textContent = plural(rows.length, 'entry', 'entries') + ': ' + rs(i) + ' in, ' + rs(o) + ' out' + (bk.kind || bk.find.trim() ? '.' : ', ' + rs(Math.round((i - o) * 100) / 100) + ' left.');
+  $('bk-list').innerHTML = rows.length ? `<table><thead><tr><th>Date</th><th>Details</th><th class="r">In</th><th class="r">Out</th><th class="r">Balance</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(when(r.date))}</td>
       <td class="what"><strong>${esc(r.what)}</strong><span class="hint">${esc([r.who, r.category && r.forWhat ? r.category + ' for ' + r.forWhat : r.category || r.forWhat, bk.fund ? '' : r.fund, r.note].filter(Boolean).join(', '))}</span></td>
       <td class="r in">${r.in ? rs(r.in) : ''}</td><td class="r out">${r.out ? rs(r.out) : ''}</td><td class="r bal${r.bal < 0 ? ' neg' : ''}">${rs(r.bal)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nothing matches.</div>';
-  };
-  $('bk-fund').onchange = e => { bk.fund = e.target.value; show(); };
-  $('bk-kind').onchange = e => { bk.kind = e.target.value; show(); };
-  $('bk-find').oninput = e => { bk.find = e.target.value; show(); };
-  show();
+}
+function wireBooks() {
+  $('bk-fund').onchange = e => { bk.fund = e.target.value; showBooks(); };
+  $('bk-kind').onchange = e => { bk.kind = e.target.value; showBooks(); };
+  $('bk-find').oninput = e => { bk.find = e.target.value; showBooks(); };
+  showBooks();
+}
+async function readyBooks() {
+  if (!$('bk')) return;
+  if (books) wireBooks();
+  if (!oldBooks) return;
+  const mine = S;
+  try {
+    const rows = (await call('books')).rows;
+    if (S !== mine) return;                        // something changed meanwhile, and that redraw asks again
+    const first = !books; books = rows; oldBooks = false;
+    if (bk.fund && !books.some(r => r.fund === bk.fund)) bk.fund = '';
+    if (page !== 'funds' || !$('bk')) return;
+    if (!first && $('bk').contains(document.activeElement)) showBooks();       // do not pull the search box away while typing
+    else { $('bk').outerHTML = entries(); wireBooks(); }
+  } catch (e) { if ($('bk-wait')) $('bk-wait').innerHTML = esc(e.message) + ' <button class="link" data-go="funds">Try again</button>'; }
 }
 function saveCsv() {
   if (!books) return toast('Still reading the tracker. Try again in a moment.');
@@ -1112,6 +1121,7 @@ function title() { const a = where.split('/')[0]; document.title = (a === 'membe
 function route() {
   closeMenu(); title();
   if ($('dlg').open) $('dlg').close();
+  if (where === 'members/books') address('members/funds', true);     // Books is now part of Funds
   const [a, b] = where.split('/');
   if (a !== 'members') { show('pub'); drawPub(); return; }
   page = b && Object.hasOwn(PAGES, b) ? b : 'home'; editing = ''; rest = 0;
