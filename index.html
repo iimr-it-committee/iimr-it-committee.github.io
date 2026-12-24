@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IT Committee, IIM Rohtak</title>
+<meta name="description" content="Expense claims and fund payments for the IT Committee, IIM Rohtak.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#000f28;--ink:#000f28;--soft:#4c5a70;--line:#cfd7e3;--zone:#eef3fa;--blue:#0a4fe0;--cyan:#1fb4ee;--violet:#5a1fd6;--bg:#fff;--wait:#8a4b00;--bad:#b3152b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:500;line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,52px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:21px;letter-spacing:-.01em}p{margin:0}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.btn{min-height:46px;padding:0 22px;border:1.5px solid currentColor;border-radius:100px;background:none;font-weight:700;cursor:pointer;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.go{background:var(--blue);border-color:var(--blue);color:#fff}.btn.go:hover{background:#063aa8}
+.btn.no{color:var(--bad)}.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.btn:disabled{opacity:.55;cursor:default}
+.link{background:none;border:0;padding:10px 0;color:var(--blue);font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:start}
+label,.lab{display:block;font-weight:500;margin-bottom:6px}
+.hint{color:var(--soft);font-size:15px}
+input:not([type=radio],[type=file],[type=checkbox]),select{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:4px;background:#fff}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue);flex:none;margin:0}
+.err{color:var(--bad);font-weight:500}.err:empty{display:none}
+.flag{color:var(--wait);font-weight:500;font-size:15px}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+h1,h2,h3{overflow-wrap:anywhere}
+.sheet,.sheet .head>div,.stack,.decide,.due,#body{grid-template-columns:minmax(0,1fr)}
+
+/* night ground, lit slab and the big word behind it */
+.night{background:var(--navy);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.ghost{position:absolute;z-index:-1;left:50%;bottom:-.24em;translate:-50% 0;font:700 clamp(90px,23vw,330px)/1 "Red Hat Display",sans-serif;letter-spacing:-.05em;white-space:nowrap;color:#07357a;opacity:.62;pointer-events:none;user-select:none}
+.slab{background:linear-gradient(#000,#010b1f);box-shadow:-26px 24px 90px -6px #1fb4eecc,26px -22px 90px -6px #5a1fd6dd,0 0 50px #2a63e8aa}
+
+#login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:56px 20px}
+#login .slab{width:min(100%,520px);padding:28px clamp(20px,6vw,52px) 40px;display:grid;gap:16px;text-align:center}
+#login img{width:min(100%,330px);margin:8px auto 4px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#login p{color:#d5deee}#login form{display:grid;gap:16px;text-align:start;margin-top:8px}
+#login input{background:#0a1a36;border-color:#3b5379;color:#fff}
+#login .link{color:#8fc4ff;text-align:center}#login .err{color:#ff9aa6}
+#code{font-size:28px;letter-spacing:.35em;font-variant-numeric:tabular-nums;text-align:center}
+#wait{min-height:100vh;display:grid;place-content:center;gap:16px;text-align:center;padding:20px}
+
+header .wrap{display:flex;align-items:center;gap:4px 28px;flex-wrap:wrap;padding-block:12px}
+header img{width:46px;height:46px;margin-right:-16px}
+header b{font:700 20px/1 "Red Hat Display",sans-serif;letter-spacing:-.02em}
+nav{display:flex;gap:4px 22px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;min-height:44px;padding:0;background:none;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;color:#d5deee;font-weight:500;cursor:pointer}
+nav button[aria-current=page]{color:#fff;border-bottom-color:var(--cyan)}
+nav :focus-visible{outline-offset:-3px}
+@media(max-width:860px){nav{width:100%}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:48px;padding-block:64px 88px}
+.hero>div:first-child{display:grid;gap:18px;justify-items:start}.hero p{font-size:18px;color:#d5deee;max-width:52ch}
+.hero .slab{width:290px;height:290px;display:grid;place-items:center}.hero .slab img{width:236px}
+.band{padding-block:40px 48px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-block:36px 64px}.hero .slab{display:none}.band{padding-block:28px 34px}}
+#body{padding-block:40px 80px;display:grid;gap:40px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px;align-items:start}@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.stack{display:grid;gap:18px;justify-items:stretch}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* claims */
+.claims,.rows{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.claims li,.rows>li{border-bottom:1px solid var(--line)}
+.claim{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;width:100%;padding:18px 0;text-align:start;background:none;border:0;cursor:pointer}
+.claim:hover .t{text-decoration:underline;text-underline-offset:3px}
+.claim .t{font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.num,.claim .num+.meta,summary>.link,.claim .meta:nth-of-type(4){text-align:end}.num{font-weight:700;font-variant-numeric:tabular-nums}.claim .num{font-size:20px}
+.claim .meta{color:var(--soft);font-size:15px;overflow-wrap:anywhere}
+.claim .trace,.claim .flag{grid-column:1/-1}.claim .trace{margin-top:10px}
+/* a circuit trace, like the logo's, shows how far a claim has got */
+.trace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px;color:var(--soft)}
+.trace span{position:relative;padding:20px 8px 0 0}
+.trace span::before{content:"";position:absolute;top:0;left:0;width:12px;height:12px;border-radius:50%;border:2px solid var(--soft)}
+.trace span:not(:last-child)::after{content:"";position:absolute;top:5px;left:12px;right:0;border-top:2px dashed var(--line)}
+.trace .on{color:var(--ink);font-weight:500}
+.trace .on::before{background:var(--blue);border-color:var(--blue)}
+.trace .on:has(+.on)::after{border-top:2px solid var(--blue)}
+.trace .on.bad{color:var(--bad)}.trace .bad::before{background:var(--bad);border-color:var(--bad)}
+.trace .none{visibility:hidden}
+.empty{background:var(--zone);padding:28px 24px}
+.funds{display:flex;flex-wrap:wrap;gap:16px 44px}
+.funds div{font-size:15px;color:var(--soft)}.funds strong{display:block;font:500 30px/1.2 "Red Hat Display",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.funds .low strong{color:var(--bad)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 18px;border:1.5px solid var(--line);border-radius:100px;background:none;font-weight:500;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* money owed */
+.due{background:var(--zone);padding:24px;display:grid;gap:16px}
+.due .big,.sheet .big{font:500 40px/1.05 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.offset{background:var(--navy);color:#fff;padding:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.offset p{flex:1 1 280px}
+.payrow{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.payrow>div{flex:1 1 200px}
+details.coll{border-top:1.5px solid var(--ink);padding-top:16px}
+details.coll>summary{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;list-style:none;padding-bottom:16px}
+details.coll>summary::-webkit-details-marker{display:none}
+.bar{grid-column:1/-1;height:8px;background:var(--line);margin-top:8px}.bar i{display:block;height:100%;background:var(--blue)}
+.rows>li{padding:10px 0;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.rows>li>div:first-child{flex:1 1 220px;overflow-wrap:anywhere}
+.rows form{flex:1 1 100%;display:grid;grid-template-columns:1fr 1.4fr 1fr auto auto;gap:10px;padding:8px 0}
+@media(max-width:640px){.rows form{grid-template-columns:1fr 1fr}.rows form input{grid-column:1/-1}}
+
+/* books */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:700px){.tools{grid-template-columns:1fr 1fr}.tools .srch{grid-column:1/-1}}
+table{width:100%;border-collapse:collapse;border-top:1.5px solid var(--ink)}
+th{font-weight:500;color:var(--soft);text-align:start;padding:10px 12px 10px 0;font-size:15px}td{padding:12px 12px 12px 0;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th.r,td.r{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}td.in{color:var(--blue);font-weight:700}td.out{font-weight:700}td:last-child,th:last-child{padding-right:0}td.neg{color:var(--bad)}
+td .hint{display:block}
+@media(max-width:700px){thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-top:1px solid var(--line)}td{border:0;padding:0}td:first-child{grid-column:1;color:var(--soft);font-size:15px}td.what{grid-column:1;grid-row:2}td.in,td.out{grid-column:2;grid-row:1}td.in:empty,td.out:empty{display:none}td.in::before{content:"+"}td.out::before{content:"−"}td.bal{grid-column:2;grid-row:2;font-size:15px;color:var(--soft)}}
+.qr{display:block;width:min(100%,300px);max-height:420px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.howto{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;border-top:1.5px solid var(--ink);padding-top:20px}.howto>div{flex:1 1 260px;display:grid;gap:12px;justify-items:start}
+
+/* legacy */
+[data-pic]{display:block;width:100%;height:auto;background:var(--zone);object-fit:cover}
+.vert{border-top:1.5px solid var(--ink);gap:0;grid-template-columns:minmax(150px,300px) minmax(0,1fr)}.vert dt,.vert dd{padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}.vert dt{color:var(--ink);font-weight:700}
+@media(max-width:560px){.vert{grid-template-columns:1fr}.vert dt{border:0;padding-bottom:0}.vert dd{padding-top:2px}}
+.year{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:56px}@media(max-width:760px){.year{columns:1}}
+.year li{position:relative;display:grid;padding:0 0 22px 30px;break-inside:avoid}
+.year li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;border:3px solid var(--blue)}
+.year li::after{content:"";position:absolute;left:5px;top:20px;bottom:-4px;border-left:2px solid var(--blue)}.year li:last-child::after{display:none}
+.wall span{font-size:15px;color:var(--soft);padding-top:8px;display:block}
+.wall{columns:4 150px;column-gap:20px}.wall button{display:block;width:100%;margin:0 0 24px;padding:0;border:0;background:none;text-align:start;cursor:pointer;break-inside:avoid}
+
+/* forms */
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:680px}
+.fields .full{grid-column:1/-1}
+@media(max-width:560px){.fields{grid-template-columns:1fr}}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:500;margin-bottom:6px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{margin:0;position:relative}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:grid;place-items:center;min-height:46px;padding:0 20px;border:1.5px solid var(--line);border-radius:100px;font-weight:500}
+.pick input:checked+span{border-color:var(--blue);background:var(--blue);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--cyan);outline-offset:2px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 16px}
+.checks label{display:flex;gap:10px;align-items:center;min-height:44px;margin:0;font-weight:400}
+.drop{position:relative;border:2px dashed #93a5be;border-radius:4px;padding:24px;text-align:center;background:var(--zone)}
+.drop.over{border-color:var(--blue)}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop:has(:focus-visible){outline:3px solid var(--cyan);outline-offset:2px}
+.files{display:flex;flex-wrap:wrap;gap:12px}.files:not(:empty){margin-top:12px}
+.files figure{margin:0;width:112px}
+.files img,.files .pdf{width:112px;height:112px;object-fit:cover;border:1px solid var(--line);display:grid;place-items:center;background:var(--zone);font-weight:700}
+
+dialog{border:0;padding:0;width:min(680px,100vw);max-width:none;max-height:100dvh;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgb(0 15 40/.78)}
+@media(max-width:600px){dialog{margin:auto 0 0;width:100vw;max-height:94dvh}}
+.sheet{padding:24px;display:grid;gap:20px}
+.sheet .head{display:flex;justify-content:space-between;gap:16px;align-items:start}.sheet .head>div{display:grid;gap:8px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:0}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.bill{background:var(--zone);min-height:120px;display:grid;place-items:center;overflow:hidden}
+.bill+.bill{margin-top:8px}.bill img{max-width:100%;max-height:60vh;display:block}
+.acts{display:flex;gap:12px;flex-wrap:wrap}.sheet .acts .btn{flex:1 1 150px}
+.decide{display:grid;gap:16px;border-top:1.5px solid var(--ink);padding-top:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:480px){.two{grid-template-columns:1fr}}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--navy);color:#fff;padding:12px 22px;border-radius:100px;font-weight:500;width:max-content;max-width:calc(100vw - 32px);z-index:9;box-shadow:0 0 0 2px var(--cyan)}
+#toast:empty{display:none}
+</style>
+</head>
+<body>
+<div id="wait" class="night"><p>Opening IT Committee…</p></div>
+
+<div id="login" class="night" hidden>
+  <div class="ghost" aria-hidden="true">IT Com</div>
+  <div class="slab">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjExMCAxMTAgMTIwNCA4NTAiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNDk0IDE5NiBWNTYyTTU2NC43IDE3Ny4zIEw1MzYgMjA2IFY2MTIgUTUzNiA2MjQgNTQ4IDYyNCBINTYyTTU5OSAyMTIgTDU3OCAyMzQgVjYwOE02NTIgMTYwIEgxMDAyTTY3MiAxOTggSDk1NiBMOTc3IDIxNyBIOTk0TTk0NiAyMzQgSDY5MiBRNjg0IDIzNCA2NzggMjQwIEw2NjIgMjU2IFE2NTQgMjcwIDY3MiAyNzAgSDc4OCBRODAwIDI3MCA4MDAgMjgyIFY2MTIgUTgwMCA2MjQgODEyIDYyNCBIODM0TTk1NiAyNzAgSDg2MSBRODQ5IDI3MCA4NDkgMjgyIFY1NjJNNzUwIDMzNCBWNjA4Ii8+PGNpcmNsZSBjeD0iNDk0IiBjeT0iMTgwIiByPSIxNiIvPjxjaXJjbGUgY3g9IjQ5NCIgY3k9IjU3OCIgcj0iMTYiLz48Y2lyY2xlIGN4PSI1NzYiIGN5PSIxNjYiIHI9IjE2Ii8+PGNpcmNsZSBjeD0iNTc4IiBjeT0iNjI0IiByPSIxNiIvPjxjaXJjbGUgY3g9IjEwMTgiIGN5PSIxNjAiIHI9IjE2Ii8+PGNpcmNsZSBjeD0iMTAxMCIgY3k9IjIxNyIgcj0iMTYiLz48Y2lyY2xlIGN4PSI5NzIiIGN5PSIyNzAiIHI9IjE2Ii8+PGNpcmNsZSBjeD0iODQ5IiBjeT0iNTc4IiByPSIxNiIvPjxjaXJjbGUgY3g9Ijc1MCIgY3k9IjMxOCIgcj0iMTYiLz48Y2lyY2xlIGN4PSI3NTAiIGN5PSI2MjQiIHI9IjE2Ii8+PC9nPjxwYXRoIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTYwLjMgODA1UTE2MC4zIDgwOCAxNTguMSA4MTBRMTU1LjkgODEyIDE1My4xIDgxMlExNDkuOSA4MTIgMTQ3LjkgODEwUTE0NiA4MDggMTQ2IDgwNVY3MzlRMTQ2IDczNiAxNDguMSA3MzRRMTUwLjEgNzMyIDE1My4zIDczMlExNTYuMSA3MzIgMTU4LjIgNzM0UTE2MC4zIDczNiAxNjAuMyA3MzlaTTIzNy43IDgxMlEyMzQuNSA4MTIgMjMyLjQgODEwUTIzMC40IDgwOCAyMzAuNCA4MDVWNzM4LjdIMjQ1LjJWODA1UTI0NS4yIDgwOCAyNDMuMSA4MTBRMjQxIDgxMiAyMzcuNyA4MTJaTTIxMi40IDc0NS4xUTIwOS41IDc0NS4xIDIwNy41IDc0My4zUTIwNS41IDc0MS41IDIwNS41IDczOC41UTIwNS41IDczNS41IDIwNy41IDczMy44UTIwOS41IDczMiAyMTIuNCA3MzJIMjYzLjJRMjY2LjIgNzMyIDI2OC4yIDczMy44UTI3MC4yIDczNS43IDI3MC4yIDczOC42UTI3MC4yIDc0MS42IDI2OC4yIDc0My40UTI2Ni4yIDc0NS4xIDI2My4yIDc0NS4xWk00MzQuMSA3MzUuOVE0MzcuMSA3MzcuNCA0MzcuNiA3NDAuNlE0MzguMSA3NDMuOCA0MzUuOSA3NDYuNFE0MzQuNCA3NDguNSA0MzIuMSA3NDguN1E0MjkuOCA3NDguOSA0MjcuNCA3NDcuOFE0MjQuNiA3NDYuNSA0MjEuNiA3NDUuOFE0MTguNiA3NDUuMSA0MTUuMiA3NDUuMVE0MDkuMSA3NDUuMSA0MDQuMiA3NDcuMVEzOTkuNCA3NDkgMzk1LjkgNzUyLjZRMzkyLjUgNzU2LjIgMzkwLjcgNzYxLjFRMzg5IDc2Ni4xIDM4OSA3NzJRMzg5IDc3OSAzOTEgNzg0LjFRMzkzIDc4OS4zIDM5Ni41IDc5Mi43UTQwMCA3OTYuMSA0MDQuOCA3OTcuOFE0MDkuNiA3OTkuNCA0MTUuMiA3OTkuNFE0MTguMyA3OTkuNCA0MjEuNCA3OTguOVE0MjQuNSA3OTguMyA0MjcuNCA3OTYuOFE0MjkuOCA3OTUuNyA0MzIuMSA3OTZRNDM0LjQgNzk2LjMgNDM2IDc5OC40UTQzOC4zIDgwMS4zIDQzNy43IDgwNC4zUTQzNy4xIDgwNy4zIDQzNC4yIDgwOC43UTQzMS4yIDgxMC4yIDQyOC4xIDgxMS4xUTQyNSA4MTIuMSA0MjEuOCA4MTIuNlE0MTguNiA4MTMuMSA0MTUuMiA4MTMuMVE0MDcgODEzLjEgMzk5LjYgODEwLjVRMzkyLjMgODA3LjkgMzg2LjUgODAyLjdRMzgwLjcgNzk3LjYgMzc3LjQgNzg5LjlRMzc0LjEgNzgyLjIgMzc0LjEgNzcyUTM3NC4xIDc2My4yIDM3Ny4xIDc1NS44UTM4MC4yIDc0OC4zIDM4NS43IDc0Mi45UTM5MS4yIDczNy41IDM5OC44IDczNC41UTQwNi4zIDczMS40IDQxNS4yIDczMS40UTQyMC4zIDczMS40IDQyNS4xIDczMi42UTQyOS45IDczMy43IDQzNC4xIDczNS45Wk01NjAuNiA3NzJRNTYwLjYgNzgwLjYgNTU3LjggNzg4UTU1NC45IDc5NS40IDU0OS43IDgwMS4xUTU0NC41IDgwNi43IDUzNy40IDgwOS45UTUzMC4yIDgxMy4xIDUyMS44IDgxMy4xUTUxMy4zIDgxMy4xIDUwNi4yIDgwOS45UTQ5OS4xIDgwNi43IDQ5My45IDgwMS4xUTQ4OC43IDc5NS40IDQ4NS45IDc4OFE0ODMgNzgwLjYgNDgzIDc3MlE0ODMgNzYzLjQgNDg1LjkgNzU2UTQ4OC43IDc0OC42IDQ5My45IDc0Mi45UTQ5OS4xIDczNy4zIDUwNi4yIDczNC4xUTUxMy4zIDczMC45IDUyMS44IDczMC45UTUzMC4yIDczMC45IDUzNy40IDczNC4xUTU0NC41IDczNy4zIDU0OS43IDc0Mi45UTU1NC45IDc0OC42IDU1Ny44IDc1NlE1NjAuNiA3NjMuNCA1NjAuNiA3NzJaTTU0NS44IDc3MlE1NDUuOCA3NjQuMyA1NDIuNyA3NTguMVE1MzkuNiA3NTEuOSA1MzQuMiA3NDguMlE1MjguOSA3NDQuNiA1MjEuOCA3NDQuNlE1MTQuNyA3NDQuNiA1MDkuMyA3NDguMlE1MDMuOSA3NTEuOSA1MDAuOSA3NTguMVE0OTcuOSA3NjQuMiA0OTcuOSA3NzJRNDk3LjkgNzc5LjcgNTAwLjkgNzg1LjlRNTAzLjkgNzkyLjEgNTA5LjMgNzk1LjhRNTE0LjcgNzk5LjQgNTIxLjggNzk5LjRRNTI4LjkgNzk5LjQgNTM0LjIgNzk1LjhRNTM5LjYgNzkyLjEgNTQyLjcgNzg1LjlRNTQ1LjggNzc5LjcgNTQ1LjggNzcyWk02MTMgNzMxLjlRNjE0LjYgNzMxLjkgNjE2LjQgNzMyLjdRNjE4LjIgNzMzLjYgNjE5LjEgNzM1TDY0Ni45IDc3Ny43TDY0MS4xIDc3Ny41TDY2OS42IDczNVE2NzEuOCA3MzEuOSA2NzUuMiA3MzEuOVE2NzcuOSA3MzEuOSA2ODAuMSA3MzMuOFE2ODIuMyA3MzUuOCA2ODIuMyA3MzguOVY4MDVRNjgyLjMgODA4IDY4MC4zIDgxMFE2NzguNCA4MTIgNjc1LjIgODEyUTY3MiA4MTIgNjcwIDgxMFE2NjggODA4IDY2OCA4MDVWNzUxLjJMNjcyLjUgNzUyLjJMNjQ5LjEgNzg3LjhRNjQ4LjEgNzg5IDY0Ni42IDc4OS45UTY0NSA3OTAuOSA2NDMuNCA3OTAuN1E2NDEuOSA3OTAuOSA2NDAuNCA3ODkuOVE2MzguOSA3ODkgNjM3LjggNzg3LjhMNjE2IDc1My4zTDYxOSA3NDcuMlY4MDVRNjE5IDgwOCA2MTcuMSA4MTBRNjE1LjMgODEyIDYxMi4zIDgxMlE2MDkuNSA4MTIgNjA3LjcgODEwUTYwNS44IDgwOCA2MDUuOCA4MDVWNzM4LjlRNjA1LjggNzM2IDYwNy45IDczMy45UTYxMC4xIDczMS45IDYxMyA3MzEuOVpNNzM0LjcgNzMxLjlRNzM2LjMgNzMxLjkgNzM4IDczMi43UTczOS44IDczMy42IDc0MC43IDczNUw3NjguNSA3NzcuN0w3NjIuOCA3NzcuNUw3OTEuMiA3MzVRNzkzLjQgNzMxLjkgNzk2LjggNzMxLjlRNzk5LjYgNzMxLjkgODAxLjggNzMzLjhRODAzLjkgNzM1LjggODAzLjkgNzM4LjlWODA1UTgwMy45IDgwOCA4MDIgODEwUTgwMCA4MTIgNzk2LjggODEyUTc5My42IDgxMiA3OTEuNiA4MTBRNzg5LjYgODA4IDc4OS42IDgwNVY3NTEuMkw3OTQuMSA3NTIuMkw3NzAuOCA3ODcuOFE3NjkuOCA3ODkgNzY4LjIgNzg5LjlRNzY2LjcgNzkwLjkgNzY1LjEgNzkwLjdRNzYzLjYgNzkwLjkgNzYyIDc4OS45UTc2MC41IDc4OSA3NTkuNSA3ODcuOEw3MzcuNiA3NTMuM0w3NDAuNiA3NDcuMlY4MDVRNzQwLjYgODA4IDczOC44IDgxMFE3MzcgODEyIDczNCA4MTJRNzMxLjEgODEyIDcyOS4zIDgxMFE3MjcuNSA4MDggNzI3LjUgODA1VjczOC45UTcyNy41IDczNiA3MjkuNiA3MzMuOVE3MzEuNyA3MzEuOSA3MzQuNyA3MzEuOVpNODYzLjQgODA1UTg2My40IDgwOCA4NjEuMiA4MTBRODU5LjEgODEyIDg1Ni4yIDgxMlE4NTMgODEyIDg1MS4xIDgxMFE4NDkuMSA4MDggODQ5LjEgODA1VjczOVE4NDkuMSA3MzYgODUxLjIgNzM0UTg1My4yIDczMiA4NTYuNCA3MzJRODU5LjIgNzMyIDg2MS4zIDczNFE4NjMuNCA3MzYgODYzLjQgNzM5Wk05NDAuOCA4MTJROTM3LjYgODEyIDkzNS42IDgxMFE5MzMuNSA4MDggOTMzLjUgODA1VjczOC43SDk0OC40VjgwNVE5NDguNCA4MDggOTQ2LjMgODEwUTk0NC4xIDgxMiA5NDAuOCA4MTJaTTkxNS42IDc0NS4xUTkxMi42IDc0NS4xIDkxMC42IDc0My4zUTkwOC42IDc0MS41IDkwOC42IDczOC41UTkwOC42IDczNS41IDkxMC42IDczMy44UTkxMi42IDczMiA5MTUuNiA3MzJIOTY2LjNROTY5LjMgNzMyIDk3MS4zIDczMy44UTk3My4zIDczNS43IDk3My4zIDczOC42UTk3My4zIDc0MS42IDk3MS4zIDc0My40UTk2OS4zIDc0NS4xIDk2Ni4zIDc0NS4xWk0xMDUwLjcgODEyUTEwNDcuNSA4MTIgMTA0NS40IDgxMFExMDQzLjQgODA4IDEwNDMuNCA4MDVWNzM4LjdIMTA1OC4yVjgwNVExMDU4LjIgODA4IDEwNTYuMSA4MTBRMTA1NCA4MTIgMTA1MC43IDgxMlpNMTAyNS40IDc0NS4xUTEwMjIuNSA3NDUuMSAxMDIwLjUgNzQzLjNRMTAxOC41IDc0MS41IDEwMTguNSA3MzguNVExMDE4LjUgNzM1LjUgMTAyMC41IDczMy44UTEwMjIuNSA3MzIgMTAyNS40IDczMkgxMDc2LjJRMTA3OS4yIDczMiAxMDgxLjIgNzMzLjhRMTA4My4yIDczNS43IDEwODMuMiA3MzguNlExMDgzLjIgNzQxLjYgMTA4MS4yIDc0My40UTEwNzkuMiA3NDUuMSAxMDc2LjIgNzQ1LjFaTTExMzUuMyA3MzJIMTE3My42UTExNzYuNiA3MzIgMTE3OC42IDczMy45UTExODAuNiA3MzUuOCAxMTgwLjYgNzM4LjdRMTE4MC42IDc0MS42IDExNzguNiA3NDMuNFExMTc2LjYgNzQ1LjEgMTE3My42IDc0NS4xSDExNDEuNkwxMTQyLjYgNzQzLjJWNzY1LjVMMTE0MS43IDc2NC42SDExNjguNVExMTcxLjQgNzY0LjYgMTE3My40IDc2Ni41UTExNzUuNCA3NjguMyAxMTc1LjQgNzcxLjNRMTE3NS40IDc3NC4yIDExNzMuNCA3NzUuOVExMTcxLjQgNzc3LjcgMTE2OC41IDc3Ny43SDExNDIuMUwxMTQyLjYgNzc2LjhWNzk5LjlMMTE0MS43IDc5OC45SDExNzMuNlExMTc2LjYgNzk4LjkgMTE3OC42IDgwMC45UTExODAuNiA4MDIuOSAxMTgwLjYgODA1LjVRMTE4MC42IDgwOC4zIDExNzguNiA4MTAuMlExMTc2LjYgODEyIDExNzMuNiA4MTJIMTEzNS4zUTExMzIuNCA4MTIgMTEzMC40IDgxMFExMTI4LjQgODA4IDExMjguNCA4MDVWNzM5UTExMjguNCA3MzYgMTEzMC40IDczNFExMTMyLjQgNzMyIDExMzUuMyA3MzJaTTEyMzIuNyA3MzJIMTI3MVExMjc0IDczMiAxMjc2IDczMy45UTEyNzggNzM1LjggMTI3OCA3MzguN1ExMjc4IDc0MS42IDEyNzYgNzQzLjRRMTI3NCA3NDUuMSAxMjcxIDc0NS4xSDEyMzlMMTI0MC4xIDc0My4yVjc2NS41TDEyMzkuMSA3NjQuNkgxMjY1LjlRMTI2OC45IDc2NC42IDEyNzAuOSA3NjYuNVExMjcyLjkgNzY4LjMgMTI3Mi45IDc3MS4zUTEyNzIuOSA3NzQuMiAxMjcwLjkgNzc1LjlRMTI2OC45IDc3Ny43IDEyNjUuOSA3NzcuN0gxMjM5LjVMMTI0MC4xIDc3Ni44Vjc5OS45TDEyMzkuMSA3OTguOUgxMjcxUTEyNzQgNzk4LjkgMTI3NiA4MDAuOVExMjc4IDgwMi45IDEyNzggODA1LjVRMTI3OCA4MDguMyAxMjc2IDgxMC4yUTEyNzQgODEyIDEyNzEgODEySDEyMzIuN1ExMjI5LjggODEyIDEyMjcuOCA4MTBRMTIyNS44IDgwOCAxMjI1LjggODA1VjczOVExMjI1LjggNzM2IDEyMjcuOCA3MzRRMTIyOS44IDczMiAxMjMyLjcgNzMyWiIvPjxwYXRoIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNDEzLjkgOTIwLjJRNDEzLjkgOTIxLjggNDEyLjcgOTIyLjlRNDExLjUgOTI0IDQwOS45IDkyNFE0MDguMSA5MjQgNDA3LjEgOTIyLjlRNDA2IDkyMS44IDQwNiA5MjAuMlY4ODMuOFE0MDYgODgyLjIgNDA3LjEgODgxLjFRNDA4LjMgODgwIDQxMCA4ODBRNDExLjUgODgwIDQxMi43IDg4MS4xUTQxMy45IDg4Mi4yIDQxMy45IDg4My44Wk00NTcuOSA5MjAuMlE0NTcuOSA5MjEuOCA0NTYuNyA5MjIuOVE0NTUuNSA5MjQgNDUzLjkgOTI0UTQ1Mi4yIDkyNCA0NTEuMSA5MjIuOVE0NTAgOTIxLjggNDUwIDkyMC4yVjg4My44UTQ1MCA4ODIuMiA0NTEuMiA4ODEuMVE0NTIuMyA4ODAgNDU0LjEgODgwUTQ1NS42IDg4MCA0NTYuNyA4ODEuMVE0NTcuOSA4ODIuMiA0NTcuOSA4ODMuOFpNNDk4IDg3OS45UTQ5OC45IDg3OS45IDQ5OS45IDg4MC40UTUwMC44IDg4MC45IDUwMS40IDg4MS42TDUxNi42IDkwNS4xTDUxMy41IDkwNUw1MjkuMSA4ODEuNlE1MzAuMyA4NzkuOSA1MzIuMiA4NzkuOVE1MzMuNyA4NzkuOSA1MzQuOSA4ODFRNTM2LjEgODgyLjEgNTM2LjEgODgzLjhWOTIwLjJRNTM2LjEgOTIxLjggNTM1IDkyMi45UTUzNCA5MjQgNTMyLjIgOTI0UTUzMC41IDkyNCA1MjkuNCA5MjIuOVE1MjguMyA5MjEuOCA1MjguMyA5MjAuMlY4OTAuNkw1MzAuNyA4OTEuMUw1MTcuOSA5MTAuN1E1MTcuMyA5MTEuNCA1MTYuNSA5MTEuOVE1MTUuNiA5MTIuNCA1MTQuNyA5MTIuM1E1MTMuOSA5MTIuNCA1MTMuMSA5MTEuOVE1MTIuMiA5MTEuNCA1MTEuNyA5MTAuN0w0OTkuNyA4OTEuN0w1MDEuMyA4ODguNFY5MjAuMlE1MDEuMyA5MjEuOCA1MDAuMyA5MjIuOVE0OTkuMyA5MjQgNDk3LjYgOTI0UTQ5Ni4xIDkyNCA0OTUuMSA5MjIuOVE0OTQuMSA5MjEuOCA0OTQuMSA5MjAuMlY4ODMuOFE0OTQuMSA4ODIuMiA0OTUuMiA4ODEuMVE0OTYuNCA4NzkuOSA0OTggODc5LjlaTTYyMy44IDkyNFE2MjIuMSA5MjQgNjIwLjcgOTIyLjlRNjE5LjMgOTIxLjggNjE5LjMgOTIwLjJWODgzLjhRNjE5LjMgODgyLjIgNjIwLjQgODgxLjFRNjIxLjUgODgwIDYyMy4xIDg4MEg2NDEuMlE2NDQuNSA4ODAgNjQ3LjQgODgxLjdRNjUwLjIgODgzLjUgNjUyIDg4Ni41UTY1My44IDg4OS42IDY1My44IDg5My41UTY1My44IDg5NS45IDY1Mi44IDg5OC4yUTY1MS44IDkwMC40IDY1MC4xIDkwMi4zUTY0OC41IDkwNC4xIDY0Ni40IDkwNS4xTDY0Ni41IDkwMy42UTY0OC4yIDkwNC42IDY0OS40IDkwNS45UTY1MC42IDkwNy4yIDY1MS4yIDkwOC42UTY1MS45IDkxMC4xIDY1MiA5MTEuOFE2NTIuMiA5MTMuNCA2NTIuMyA5MTQuNlE2NTIuNCA5MTUuOCA2NTIuNyA5MTYuNlE2NTMgOTE3LjQgNjUzLjggOTE3LjhRNjU1LjIgOTE4LjcgNjU1LjUgOTIwLjJRNjU1LjkgOTIxLjcgNjU0LjggOTIyLjlRNjU0LjEgOTIzLjcgNjUzLjEgOTI0UTY1MiA5MjQuMiA2NTAuOSA5MjRRNjQ5LjkgOTIzLjcgNjQ5LjIgOTIzLjRRNjQ4LjEgOTIyLjcgNjQ3IDkyMS41UTY0NiA5MjAuMyA2NDUuMyA5MTguMlE2NDQuNiA5MTYuMSA2NDQuNiA5MTIuOVE2NDQuNiA5MTEuOCA2NDQuMyA5MTAuOVE2NDMuOSA5MTAgNjQzLjIgOTA5LjNRNjQyLjUgOTA4LjcgNjQxLjQgOTA4LjNRNjQwLjQgOTA4IDYzOC45IDkwOEg2MjYuMkw2MjcuMiA5MDYuNVY5MjAuMlE2MjcuMiA5MjEuOCA2MjYuMyA5MjIuOVE2MjUuNCA5MjQgNjIzLjggOTI0Wk02MjYuMyA5MDEuNUg2NDAuOVE2NDIuMSA5MDEuNSA2NDMuMSA5MDAuNVE2NDQuMiA4OTkuNCA2NDQuOSA4OTcuNlE2NDUuNiA4OTUuOCA2NDUuNiA4OTMuN1E2NDUuNiA4OTAuOSA2NDQuMSA4ODkuMVE2NDIuNiA4ODcuMiA2NDAuOSA4ODcuMkg2MjYuNEw2MjcuMiA4ODUuMlY5MDNaTTczNC41IDkwMlE3MzQuNSA5MDYuNyA3MzIuOSA5MTAuOFE3MzEuMyA5MTQuOSA3MjguNSA5MThRNzI1LjYgOTIxLjEgNzIxLjcgOTIyLjlRNzE3LjggOTI0LjYgNzEzLjEgOTI0LjZRNzA4LjUgOTI0LjYgNzA0LjYgOTIyLjlRNzAwLjcgOTIxLjEgNjk3LjggOTE4UTY5NC45IDkxNC45IDY5My40IDkxMC44UTY5MS44IDkwNi43IDY5MS44IDkwMlE2OTEuOCA4OTcuMyA2OTMuNCA4OTMuMlE2OTQuOSA4ODkuMSA2OTcuOCA4ODZRNzAwLjcgODgyLjkgNzA0LjYgODgxLjFRNzA4LjUgODc5LjQgNzEzLjEgODc5LjRRNzE3LjggODc5LjQgNzIxLjcgODgxLjFRNzI1LjYgODgyLjkgNzI4LjUgODg2UTczMS4zIDg4OS4xIDczMi45IDg5My4yUTczNC41IDg5Ny4zIDczNC41IDkwMlpNNzI2LjMgOTAyUTcyNi4zIDg5Ny44IDcyNC42IDg5NC40UTcyMi45IDg5MC45IDcyMCA4ODguOVE3MTcgODg2LjkgNzEzLjEgODg2LjlRNzA5LjIgODg2LjkgNzA2LjMgODg4LjlRNzAzLjMgODkwLjkgNzAxLjYgODk0LjNRNzAwIDg5Ny43IDcwMCA5MDJRNzAwIDkwNi4yIDcwMS42IDkwOS42UTcwMy4zIDkxMy4xIDcwNi4zIDkxNS4xUTcwOS4yIDkxNy4xIDcxMy4xIDkxNy4xUTcxNyA5MTcuMSA3MjAgOTE1LjFRNzIyLjkgOTEzLjEgNzI0LjYgOTA5LjZRNzI2LjMgOTA2LjIgNzI2LjMgOTAyWk03NzQuNyA4ODBRNzc2LjIgODgwIDc3Ny40IDg4MS4xUTc3OC41IDg4Mi4yIDc3OC41IDg4My44VjkyMC4yUTc3OC41IDkyMS44IDc3Ny4zIDkyMi45UTc3Ni4xIDkyNCA3NzQuNiA5MjRRNzcyLjggOTI0IDc3MS43IDkyMi45UTc3MC43IDkyMS44IDc3MC43IDkyMC4yVjg4My44UTc3MC43IDg4Mi4yIDc3MS44IDg4MS4xUTc3Mi45IDg4MCA3NzQuNyA4ODBaTTgwMi41IDg4MFE4MDQuMyA4ODAgODA1LjQgODgxLjFRODA2LjQgODgyLjIgODA2LjQgODgzLjhWOTIwLjJRODA2LjQgOTIxLjggODA1LjMgOTIyLjlRODA0LjIgOTI0IDgwMi40IDkyNFE4MDAuOSA5MjQgNzk5LjcgOTIyLjlRNzk4LjYgOTIxLjggNzk4LjYgOTIwLjJWODgzLjhRNzk4LjYgODgyLjIgNzk5LjggODgxLjFRODAxIDg4MCA4MDIuNSA4ODBaTTc3NC41IDg5OC4zSDgwMi41VjkwNS41SDc3NC41Wk04NjAuMyA5MjRRODU4LjYgOTI0IDg1Ny40IDkyMi45UTg1Ni4zIDkyMS44IDg1Ni4zIDkyMC4yVjg4My43SDg2NC41VjkyMC4yUTg2NC41IDkyMS44IDg2My4zIDkyMi45UTg2Mi4xIDkyNCA4NjAuMyA5MjRaTTg0Ni40IDg4Ny4yUTg0NC44IDg4Ny4yIDg0My43IDg4Ni4yUTg0Mi42IDg4NS4yIDg0Mi42IDg4My42UTg0Mi42IDg4MS45IDg0My43IDg4MVE4NDQuOCA4ODAgODQ2LjQgODgwSDg3NC4zUTg3NiA4ODAgODc3LjEgODgxUTg3OC4yIDg4MiA4NzguMiA4ODMuNlE4NzguMiA4ODUuMyA4NzcuMSA4ODYuM1E4NzYgODg3LjIgODc0LjMgODg3LjJaTTkzNC42IDg4OS45IDkyMSA5MjEuOFE5MjAuNiA5MjMgOTE5LjcgOTIzLjdROTE4LjcgOTI0LjMgOTE3LjcgOTI0LjNROTE2IDkyNC4zIDkxNS4yIDkyMy40UTkxNC4zIDkyMi40IDkxNC4zIDkyMVE5MTQuMyA5MjAuNSA5MTQuNSA5MTkuOUw5MzAuMiA4ODIuM1E5MzAuNyA4ODEgOTMxLjcgODgwLjNROTMyLjggODc5LjYgOTM0IDg3OS43UTkzNS4xIDg3OS43IDkzNi4xIDg4MC40UTkzNyA4ODEuMSA5MzcuNSA4ODIuM0w5NTIuOSA5MTkuMVE5NTMuMyA5MTkuOSA5NTMuMyA5MjAuNlE5NTMuMyA5MjIuMyA5NTIuMiA5MjMuM1E5NTEuMSA5MjQuMyA5NDkuNyA5MjQuM1E5NDguNiA5MjQuMyA5NDcuNyA5MjMuNlE5NDYuOCA5MjIuOSA5NDYuMyA5MjEuN0w5MzIuOCA4OTAuMlpNOTIzIDkxNC4xIDkyNi40IDkwNi45SDk0My40TDk0NC42IDkxNC4xWk0xMDE5LjcgOTI0UTEwMTggOTI0IDEwMTYuOSA5MjIuNkwxMDAyLjQgOTAzLjRMMTAwOC4xIDg5Ny42TDEwMjMuMSA5MTcuNVExMDI0IDkxOC43IDEwMjQgOTIwUTEwMjQgOTIxLjggMTAyMi43IDkyMi45UTEwMjEuNCA5MjQgMTAxOS43IDkyNFpNMTAyMC41IDg3OS43UTEwMjIgODc5LjcgMTAyMyA4ODAuOVExMDIzLjkgODgyLjEgMTAyMy45IDg4My40UTEwMjMuOSA4ODQuNyAxMDIyLjggODg1LjhMOTk2LjUgOTExLjFMOTk2LjIgOTAyLjFMMTAxNy40IDg4MS4xUTEwMTguOCA4NzkuNyAxMDIwLjUgODc5LjdaTTk5My4zIDkyNFE5OTEuNiA5MjQgOTkwLjUgOTIyLjlROTg5LjQgOTIxLjggOTg5LjQgOTIwLjJWODgzLjhROTg5LjQgODgyLjIgOTkwLjYgODgxLjFROTkxLjcgODgwIDk5My41IDg4MFE5OTUuMiA4ODAgOTk2LjIgODgxLjFROTk3LjMgODgyLjIgOTk3LjMgODgzLjhWOTIwLjJROTk3LjMgOTIxLjggOTk2LjIgOTIyLjlROTk1LjEgOTI0IDk5My4zIDkyNFoiLz48cGF0aCBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTE1MiA5MDJIMjk4TTExMjIgOTAySDEyNzAiLz48L3N2Zz4=" alt="IT Committee, IIM Rohtak">
+    <h1 class="sr">Log in</h1>
+    <p>Claim back what you spent, and see what you owe the fund.</p>
+    <form id="f-email" novalidate>
+      <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email" required></div>
+      <p class="err" role="alert"></p>
+      <button class="btn go">Email me a login code</button>
+    </form>
+    <form id="f-code" hidden novalidate>
+      <p id="sent"></p>
+      <div><label for="code">6-digit code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></div>
+      <p class="err" role="alert"></p>
+      <button class="btn go">Log in</button>
+      <button type="button" class="link" id="again">Use another email or get a new code</button>
+    </form>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <div class="night">
+    <header><div class="wrap"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQzMiA3MiA2NDAgNjQwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTQ5NCAxOTYgVjU2Mk01NjQuNyAxNzcuMyBMNTM2IDIwNiBWNjEyIFE1MzYgNjI0IDU0OCA2MjQgSDU2Mk01OTkgMjEyIEw1NzggMjM0IFY2MDhNNjUyIDE2MCBIMTAwMk02NzIgMTk4IEg5NTYgTDk3NyAyMTcgSDk5NE05NDYgMjM0IEg2OTIgUTY4NCAyMzQgNjc4IDI0MCBMNjYyIDI1NiBRNjU0IDI3MCA2NzIgMjcwIEg3ODggUTgwMCAyNzAgODAwIDI4MiBWNjEyIFE4MDAgNjI0IDgxMiA2MjQgSDgzNE05NTYgMjcwIEg4NjEgUTg0OSAyNzAgODQ5IDI4MiBWNTYyTTc1MCAzMzQgVjYwOCIvPjxjaXJjbGUgY3g9IjQ5NCIgY3k9IjE4MCIgcj0iMTgiLz48Y2lyY2xlIGN4PSI0OTQiIGN5PSI1NzgiIHI9IjE4Ii8+PGNpcmNsZSBjeD0iNTc2IiBjeT0iMTY2IiByPSIxOCIvPjxjaXJjbGUgY3g9IjU3OCIgY3k9IjYyNCIgcj0iMTgiLz48Y2lyY2xlIGN4PSIxMDE4IiBjeT0iMTYwIiByPSIxOCIvPjxjaXJjbGUgY3g9IjEwMTAiIGN5PSIyMTciIHI9IjE4Ii8+PGNpcmNsZSBjeD0iOTcyIiBjeT0iMjcwIiByPSIxOCIvPjxjaXJjbGUgY3g9Ijg0OSIgY3k9IjU3OCIgcj0iMTgiLz48Y2lyY2xlIGN4PSI3NTAiIGN5PSIzMTgiIHI9IjE4Ii8+PGNpcmNsZSBjeD0iNzUwIiBjeT0iNjI0IiByPSIxOCIvPjwvZz48L3N2Zz4=" alt=""><b>IT Committee</b><nav id="nav" aria-label="Pages"></nav></div></header>
+    <div class="ghost" id="word" aria-hidden="true"></div>
+    <div class="wrap" id="top"></div>
+  </div>
+  <main class="wrap" id="body"></main>
+</div>
+<dialog id="dlg" aria-label="Claim details"></dialog>
+<div id="toast" role="status"></div>
+
+<script>window.API_URL = "https://script.google.com/macros/s/AKfycbxix_b_58kPicttsez-lVfEyw4AQIyTCQqBXjcVmE8iaV2RdklSGO5oDYjRXRWcmJ68OQ/exec";</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const rs = n => (n < 0 ? '−₹' : '₹') + Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const day = s => { const [y, m, d] = String(s).slice(0, 10).split('-'); return +d + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + y; };
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+
+let books = null, qr = null;
+let token = store.get('itcom-token'), S = null, page = 'home', filter = 'pending', files = [], editing = '', email = '';
+
+/* ---------- talking to the server ---------- */
+const call = (action, body = {}) => new Promise((yes, no) => {
+  const down = () => no(new Error('Could not reach the server. Check your internet and try again.'));
+  const got = r => {
+    if (r?.ok) return yes(r.data);
+    if (r?.code === 'login') { signOut(); }
+    no(new Error(r?.error || 'Something went wrong. Try again.'));
+  };
+  const req = { action, token, ...body };
+  if (window.google?.script?.run) google.script.run.withFailureHandler(down).withSuccessHandler(got).api(req);
+  else if (window.API_URL) fetch(API_URL, { method: 'POST', body: JSON.stringify(req) }).then(r => r.json()).then(got, down);   // plain text body, so the browser needs no extra permission check
+  else down();
+});
+async function busy(btn, label, fn, errBox) {
+  const old = btn.textContent;
+  btn.disabled = true; btn.textContent = label; if (errBox) errBox.textContent = '';
+  try { return await fn(); }
+  catch (e) { if (errBox?.isConnected) errBox.textContent = e.message; else toast(e.message); }
+  finally { btn.disabled = false; btn.textContent = old; }
+}
+let toastTimer;
+function toast(t) { $('toast').textContent = t; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').textContent = '', 4500); }
+const show = id => ['wait', 'login', 'app'].forEach(x => $(x).hidden = x !== id);
+function signOut() {
+  token = null; S = null; books = null; qr = null; files = []; page = 'home'; filter = 'pending'; store.set('itcom-token', null); store.set('itcom-draft', null);
+  if ($('dlg').open) $('dlg').close();
+  $('f-email').hidden = false; $('f-code').hidden = true; $('code').value = ''; show('login');
+}
+
+/* ---------- login ---------- */
+$('f-email').onsubmit = e => {
+  e.preventDefault(); email = $('email').value.trim();
+  busy(e.submitter, 'Sending…', async () => {
+    const r = await call('requestCode', { email });
+    $('sent').textContent = r.again ? 'A code was asked for less than a minute ago. Use that one, or wait 45 seconds to get a new one.' : 'If ' + email + ' is on the list, a code is on its way. No email after a minute? Check spam, or ask Jaival to add you.';
+    $('f-email').hidden = true; $('f-code').hidden = false; $('code').value = ''; $('code').focus();
+  }, e.target.querySelector('.err'));
+};
+$('f-code').onsubmit = e => {
+  e.preventDefault();
+  busy(e.submitter, 'Checking…', async () => {
+    token = (await call('verifyCode', { email, code: $('code').value })).token;
+    store.set('itcom-token', token); page = 'home'; await load();
+  }, e.target.querySelector('.err'));
+};
+$('again').onclick = () => { $('f-code').hidden = true; $('f-email').hidden = false; $('email').focus(); };
+
+let loads = 0;
+async function load() {
+  const n = ++loads, fresh = await call('boot');
+  if (n !== loads || !token) return;              // a newer load has started, or they logged out meanwhile
+  S = fresh; books = null; draw(); show('app');
+}
+
+/* ---------- pages ---------- */
+const boss = () => S.user.role === 'approver';
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+const PAGES = {
+  home: { tab: 'Home', word: 'IT Com', body: pageHome },
+  claims: { tab: 'My claims', word: 'Claims', body: pageClaims, btn: '<button class="btn go" data-go="new">New claim</button>' },
+  new: { title: 'New claim', word: 'Claim', body: pageNew, under: 'claims' },
+  pay: { tab: 'My payments', word: 'Pay', body: pagePay },
+  review: { tab: 'Approvals', word: 'Approve', body: pageReview, boss: 1, btn: '<button class="btn" data-act="refresh">Refresh</button>' },
+  funds: { tab: 'Funds', word: 'Funds', body: pageFunds, boss: 1, btn: '<button class="btn go" data-go="call">Collect money</button>' },
+  call: { title: 'Collect money', word: 'Collect', body: pageCall, boss: 1, under: 'funds' },
+  books: { tab: 'Books', word: 'Books', body: pageBooks, boss: 1, btn: '<button class="btn go" data-act="csv">Download for Excel</button>' },
+  people: { tab: 'People', word: 'People', body: pagePeople, boss: 1 },
+  legacy: { tab: 'Legacy', word: 'Legacy', body: pageLegacy },
+  account: { tab: 'Account', word: 'Account', body: pageAccount }
+};
+const toConfirm = () => S.collections.flatMap(c => c.dues).filter(d => d.sent).length;
+function draw() {
+  if (!PAGES[page] || (PAGES[page].boss && !boss())) page = 'home';
+  const P = PAGES[page], badge = !boss() ? {} : { review: S.all.filter(c => c.status === 'pending').length, funds: toConfirm() };
+  $('nav').innerHTML = Object.entries(PAGES).filter(([, p]) => p.tab && (!p.boss || boss())).map(([k, p]) =>
+    `<button data-go="${k}"${k === (P.under || page) ? ' aria-current="page"' : ''}>${p.tab}${badge[k] ? ' (' + badge[k] + ')' : ''}</button>`).join('');
+  $('word').textContent = P.word;
+  $('top').className = 'wrap ' + (page === 'home' ? 'hero' : 'band');
+  $('top').innerHTML = page === 'home' ? hero() : `<h1>${P.tab || P.title}</h1>${P.btn || ''}`;
+  $('body').innerHTML = P.body();
+  if (page === 'new') readyNew();
+  if (page === 'call') readyCall();
+  if (page === 'books') readyBooks();
+  showQr(); showPics();
+}
+const go = p => { page = p; editing = ''; draw(); scrollTo(0, 0); $('nav').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' }); };
+
+const owed = () => S.dues.filter(d => d.left > 0 && !d.sent).reduce((t, d) => t + d.left, 0);
+function hero() {
+  const n = boss() ? S.all.filter(c => c.status === 'pending').length : 0, k = boss() ? toConfirm() : 0, coming = S.mine.reduce((t, c) => t + c.left, 0);
+  const lines = [n ? plural(n, 'claim is', 'claims are') + ' waiting for your approval.' : '', k ? plural(k, 'payment needs', 'payments need') + ' confirming.' : '',
+    owed() ? 'You owe the fund ' + rs(owed()) + '.' : '', coming ? rs(coming) + ' is approved and coming to you.' : ''].filter(Boolean);
+  return `<div><h1>Hi ${esc(S.user.name.split(' ')[0])}</h1><p>${lines.join(' ') || 'You are all settled. Nothing to pay and nothing pending.'}</p>
+    <div class="acts">${n ? '<button class="btn go" data-go="review">Review claims</button>' : k ? '<button class="btn go" data-go="funds">Confirm payments</button>' : '<button class="btn go" data-go="new">New claim</button>'}${n || k ? '<button class="btn" data-go="new">New claim</button>' : ''}${owed() ? '<button class="btn" data-go="pay">Pay what I owe</button>' : ''}</div></div>
+    <div class="slab"><img src="${document.querySelector('#login img').src}" alt=""></div>`;
+}
+const upiNudge = () => S.user.upi ? '' : `<p>Add your UPI ID so ${boss() ? 'members know where to send fund money' : esc(S.payTo.name) + ' knows where to send your money'}. <button class="link" data-go="account" style="padding:0">Add UPI ID</button></p>`;
+function pageHome() {
+  const open = S.dues.filter(d => d.left > 0), recent = S.mine.slice(0, 3);
+  return `${upiNudge()}<div class="cols"><section class="stack"><h2>My claims</h2>${recent.length ? list(recent) : '<div class="empty">No claims yet. Keep the bill when you buy something for the committee, then send it here.</div>'}
+    ${S.mine.length > 3 ? '<button class="link" data-go="claims">See all my claims</button>' : ''}</section>
+    <section class="stack"><h2>To pay</h2>${open.length ? `<ul class="rows">${open.map(d => `<li><div><strong>${esc(d.title)}</strong><br><span class="hint">${dueState(d)}</span></div><span class="num">${rs(d.left)}</span></li>`).join('')}</ul><div><button class="btn go" data-go="pay">Open my payments</button></div>` : '<div class="empty">Nothing to pay right now.</div>'}</section></div>`;
+}
+
+function trace(c) {
+  const no = c.status === 'rejected', gone = c.status === 'withdrawn', yes = ['approved', 'repaid'].includes(c.status), paid = c.status === 'repaid';
+  return `<span class="trace"><span class="on">Sent ${day(c.created)}</span>` +
+    `<span class="${no || gone ? 'on bad' : yes ? 'on' : ''}">${no ? 'Not approved' : gone ? 'Withdrawn' : yes ? 'Approved ' + day(c.decided) : 'Waiting for approval'}</span>` +
+    `<span class="${paid ? 'on' : no || gone ? 'none' : ''}">${paid ? (c.cash ? 'Repaid ' : 'Evened out ') + day(c.paid) : 'Repaid'}</span></span>`;
+}
+const cost = c => c.approvedAmount !== '' && c.approvedAmount !== c.amount ? c.approvedAmount : c.amount;
+const list = (cs, who) => '<ul class="claims">' + cs.map(c => `<li><button class="claim" data-id="${esc(c.id)}">
+  <span class="t">${esc(c.what)}</span><span class="num">${rs(cost(c))}</span>
+  <span class="meta">${who ? esc(c.name) + ', ' : ''}${esc(c.type)} for ${esc(c.forWhat)}</span><span class="meta">${esc(c.id)}</span>
+  ${who && c.flag && c.status === 'pending' ? `<span class="flag">${esc(c.flag)}, check for a duplicate</span>` : ''}${trace(c)}${c.evened && c.left ? `<span class="flag">${rs(c.evened)} evened out, ${rs(c.left)} still to be sent</span>` : ''}</button></li>`).join('') + '</ul>';
+
+function pageClaims() {
+  return `<div class="stack">${upiNudge()}${S.mine.length ? list(S.mine) : '<div class="empty">No claims yet. Keep the bill when you buy something for the committee, then send it here.</div>'}</div>`;
+}
+
+const dueState = d => d.excused ? 'Excused' : d.left === 0 ? (!d.cash ? 'Evened out with claims' : d.evened ? 'Paid, ' + rs(d.evened) + ' of it by evening out' : 'Paid')
+  : d.sent ? 'Marked as paid on ' + day(d.sent.date) + ', waiting to be confirmed' : (d.evened ? rs(d.evened) + ' of ' + rs(d.amount) + ' evened out' : 'Not paid yet') + (d.dueBy ? ', last date ' + day(d.dueBy) : '');
+const payTo = () => `<section class="howto">${S.payTo.qr ? '<img class="qr" data-qr alt="Payment QR code">' : ''}<div><h2>Pay ${esc(S.payTo.name)}</h2>
+  <p>${S.payTo.qr ? 'Scan this with any UPI app' + (S.payTo.upi ? ', or send it to' : '.') : S.payTo.upi ? 'Send it to' : 'Ask for the UPI ID.'}${S.payTo.upi ? ` <strong style="user-select:all;overflow-wrap:anywhere">${esc(S.payTo.upi)}</strong>.` : ''} Then tap "I have paid" below.</p>
+  ${S.payTo.qr ? '<p class="hint">On your phone? Save the QR code, then open it from your gallery inside your UPI app.</p>' : ''}
+  <div class="acts">${S.payTo.upi ? `<button class="btn" data-copy="${esc(S.payTo.upi)}">Copy UPI ID</button>` : ''}${S.payTo.qr ? '<a class="btn" data-qrsave download="IT Committee payment QR.jpg">Save QR code</a>' : ''}</div></div></section>`;
+async function showQr() {
+  if (!document.querySelector('[data-qr]')) return;
+  const id = S.payTo.qr;
+  try {
+    if (qr?.id !== id) { const p = await call('payQr'); qr = { id, url: 'data:' + p.mime + ';base64,' + p.data }; }
+    document.querySelectorAll('[data-qr]').forEach(i => i.src = qr.url);
+    document.querySelectorAll('[data-qrsave]').forEach(a => a.href = qr.url);
+  } catch (e) { document.querySelectorAll('[data-qr]').forEach(i => i.alt = e.message); }
+}
+function pagePay() {
+  const open = S.dues.filter(d => d.left > 0), done = S.dues.filter(d => !(d.left > 0)), waiting = S.mine.some(c => c.status === 'pending');
+  return (S.canOffset ? `<div class="offset"><p><strong>${rs(S.canOffset)} of your approved claims can cover this.</strong><br>Even it out and you only pay what is left.</p><button class="btn go" data-act="even">Even out ${rs(S.canOffset)}</button></div>` : '') +
+    (open.some(d => !d.sent) && !boss() ? payTo() : '') +
+    (open.length ? `<div class="stack">${open.map(d => `<section class="due"><div><h3>${esc(d.title)}</h3><p class="hint">${dueState(d)}</p></div><p class="big">${rs(d.left)}</p>${d.sent ? '' :
+      boss() ? '<p>Confirm your own payment under Funds.</p>' : `<div class="payrow"><div><label for="ref-${d.id}">UPI reference (optional)</label><input id="ref-${d.id}" maxlength="40" autocomplete="off"></div><button class="btn go" data-sent="${d.id}">I have paid ${rs(d.left)}</button></div>`}</section>`).join('')}</div>` : '<div class="empty">Nothing to pay right now.</div>') +
+    (open.length && waiting ? '<p class="hint">Claims still waiting for approval cannot be evened out yet.</p>' : '') +
+    (done.length ? `<section class="stack"><h2>Settled</h2><ul class="rows">${done.map(d => `<li><div><strong>${esc(d.title)}</strong><br><span class="hint">${dueState(d)}</span></div><span class="num">${rs(d.amount)}</span></li>`).join('')}</ul></section>` : '');
+}
+
+function pageNew() {
+  return `<form id="f-new" class="fields" novalidate>
+    <div class="full"><label for="n-what">What did you buy?</label><input id="n-what" maxlength="80" placeholder="Cake"></div>
+    <fieldset class="full"><legend>Type of claim</legend><div class="pick">${S.types.map((t, i) => `<label><input type="radio" name="type" id="n-t${i}" value="${esc(t)}"><span>${esc(t)}</span></label>`).join('')}</div></fieldset>
+    <div class="full"><label for="n-for">What was it for?</label><input id="n-for" maxlength="80" placeholder="Whose birthday, or which event"></div>
+    <div><label for="n-amount">Amount (₹)</label><input id="n-amount" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="n-date">Date on the bill</label><input id="n-date" type="date" max="${S.today}" value="${S.today}"></div>
+    <div class="full"><span class="lab">Bill or payment screenshot</span>
+      <div class="drop" id="drop"><strong>Add a photo or PDF</strong><br><span class="hint">Up to 3 files, 5 MB each</span><input type="file" id="n-files" accept="image/*,application/pdf" multiple aria-label="Add a photo or PDF of the bill"></div>
+      <div class="files" id="thumbs"></div></div>
+    <p class="err full" role="alert"></p>
+    <div class="full"><button class="btn go">Send claim</button></div></form>`;
+}
+function readyNew() {
+  const f = $('f-new'), ids = ['n-what', 'n-for', 'n-amount', 'n-date'];
+  let d = {}; try { d = JSON.parse(store.get('itcom-draft')) || {}; } catch {}
+  ids.forEach(i => { if (d[i]) $(i).value = d[i]; });
+  f.querySelectorAll('[name=type]').forEach(r => r.checked = r.value === d.type);
+  const nonce = d.nonce || Date.now().toString(36) + Math.random().toString(36).slice(2);
+  const keep = () => store.set('itcom-draft', JSON.stringify({ nonce, type: f.type.value, ...Object.fromEntries(ids.map(i => [i, $(i).value])) }));
+  keep(); f.oninput = keep;
+  $('n-files').onchange = e => { addFiles([...e.target.files]); e.target.value = ''; };
+  const drop = $('drop');
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+  drop.ondragleave = () => drop.classList.remove('over');
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); addFiles([...e.dataTransfer.files]); };
+  thumbs();
+  f.onsubmit = e => {
+    e.preventDefault();
+    const box = f.querySelector('.err'), claim = { what: $('n-what').value.trim(), type: f.type.value, forWhat: $('n-for').value.trim(),
+      amount: $('n-amount').value.replace(/[,₹\s]/g, ''), date: $('n-date').value, nonce };
+    const miss = !claim.what ? ['n-what', 'Write what you bought.'] : !claim.type ? ['n-t0', 'Pick the type of claim.'] : !claim.forWhat ? ['n-for', 'Write what it was for.']
+      : !(claim.amount > 0) ? ['n-amount', 'Enter the amount in rupees.'] : !claim.date ? ['n-date', 'Pick the date on the bill.'] : !files.length ? ['n-files', 'Add a photo or PDF of the bill.'] : null;
+    if (miss) { box.textContent = miss[1]; $(miss[0]).focus(); return; }
+    busy(e.submitter, 'Sending claim…', async () => {
+      const r = await call('submit', { claim: { ...claim, proofs: files.map(x => ({ data: x.data })) } });
+      f.oninput = null; files = []; store.set('itcom-draft', null);
+      await load(); go('claims'); toast(r.id + ' sent. You will get an email when it is decided.');
+    }, box);
+  };
+}
+/* Photos are shrunk in the browser. That also drops the location saved inside them. */
+async function shrink(f, size, quality) {
+  const img = await createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => { throw new Error(f.name + ' could not be opened. Use a JPG, PNG or PDF.'); });
+  const k = Math.min(1, size / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', quality));
+}
+const toUrl = blob => new Promise((y, n) => { const r = new FileReader(); r.onload = () => y(r.result); r.onerror = () => n(new Error('That file could not be opened.')); r.readAsDataURL(blob); });
+async function addFiles(picked) {
+  const box = document.querySelector('#f-new .err'); box.textContent = '';
+  for (const f of picked) {
+    if (files.length >= 3) { box.textContent = 'You can add up to 3 files.'; break; }
+    try {
+      let blob = f;
+      if (f.type === 'application/pdf') { if (f.size > 5 * 1024 * 1024) throw new Error(f.name + ' is over 5 MB. Try a photo of the bill instead.'); }
+      else {
+        blob = await shrink(f, 1800, .82);
+      }
+      const url = await toUrl(blob);
+      files.push({ name: f.name, data: url.split(',')[1], src: f.type === 'application/pdf' ? '' : url });
+    } catch (e) { box.textContent = e.message || 'That file could not be opened.'; }
+  }
+  if ($('thumbs')) thumbs();
+}
+function thumbs() {
+  $('thumbs').innerHTML = files.map((f, i) => `<figure>${f.src ? `<img src="${f.src}" alt="${esc(f.name)}">` : '<div class="pdf">PDF</div>'}<button type="button" class="link" data-drop="${i}" aria-label="Remove ${esc(f.name)}">Remove</button></figure>`).join('');
+}
+
+function pageReview() {
+  const sets = { pending: ['To approve', 'Nothing is waiting for you. New claims show up here and in your email.'], approved: ['To repay', 'Nobody is waiting for money.'], done: ['Done', 'Repaid and rejected claims will be listed here.'] };
+  const pick = k => S.all.filter(c => k === 'done' ? ['repaid', 'rejected'].includes(c.status) : c.status === k);
+  const cs = pick(filter);
+  return `<div class="stack"><div class="seg">${Object.entries(sets).map(([k, v]) => `<button data-filter="${k}" aria-pressed="${k === filter}">${v[0]} (${pick(k).length})</button>`).join('')}</div>` +
+    (cs.length ? list(filter === 'done' ? cs : [...cs].reverse(), true) : `<div class="empty">${sets[filter][1]}</div>`) + '</div>';
+}
+
+const trouble = () => S.trackerError ? `<p class="err">${esc(S.trackerError)}</p>` : '';
+function pageFunds() {
+  return trouble() + `<div class="funds">${S.funds.filter(f => f.balance !== null).map(f => `<div class="${f.balance < 0 ? 'low' : ''}">${esc(f.label)}<strong>${rs(f.balance)}</strong></div>`).join('')}</div>` +
+    (S.collections.length ? S.collections.map(c => {
+      const live = c.dues.filter(d => !d.excused), want = live.reduce((t, d) => t + d.amount, 0), got = live.reduce((t, d) => t + d.amount - d.left, 0), paid = live.filter(d => d.left === 0).length;
+      return `<details class="coll" data-coll="${c.id}"${opened.has(c.id) || (S.collections.length === 1 && !shut.has(c.id)) ? ' open' : ''}><summary><h3>${esc(c.title)}</h3><span class="num">${rs(got)} of ${rs(want)}</span>
+        <span class="hint">${rs(c.each)} each, ${paid} of ${live.length} paid${c.dueBy ? ', last date ' + day(c.dueBy) : ''}</span><span class="link" style="padding:0">Show or hide people</span><span class="bar"><i style="width:${want ? got / want * 100 : 0}%"></i></span></summary>
+        <ul class="rows">${c.dues.map(d => `<li><div><strong>${esc(d.name)}</strong><br><span class="${d.sent ? 'flag' : 'hint'}">${d.sent ? 'Says paid on ' + day(d.sent.date) + (d.sent.ref ? ', ref ' + esc(d.sent.ref) : '') : dueState({ ...d, dueBy: '' })}</span></div>
+          ${d.left > 0 ? `<span class="num">${rs(d.left)}</span><button class="btn sm go" data-do="receive" data-due="${d.id}">Received</button>` : ''}
+          ${d.sent ? `<button class="btn sm" data-do="notReceived" data-due="${d.id}">Not received</button>` : ''}
+          ${d.canOffset ? `<button class="btn sm" data-even="${esc(d.pid)}">Even out ${rs(d.canOffset)}</button>` : ''}
+          ${d.left === d.amount && !d.sent ? `<button class="link" data-do="excuse" data-due="${d.id}">Excuse</button>` : ''}
+          ${d.excused || d.left < d.amount ? `<button class="link" data-do="resetDue" data-due="${d.id}" data-ask="Tap again to undo">Undo</button>` : ''}</li>`).join('')}</ul>
+        <div class="acts" style="padding-top:12px">${paid < live.length ? `<button class="btn sm" data-remind="${c.id}" data-ask="Tap again to email them">Remind who has not paid</button>` : ''}${got === 0 && !c.dues.some(d => d.sent) ? `<button class="link" style="color:var(--bad)" data-cancel="${c.id}" data-ask="Tap again to cancel it">Cancel collection</button>` : ''}</div></details>`;
+    }).join('') : '<div class="empty">No collections yet. Collect money to ask everyone for a contribution and track who has paid.</div>');
+}
+const opened = new Set(), shut = new Set();
+document.addEventListener('toggle', e => { const id = e.target.dataset?.coll; if (id && e.target.isConnected) { (e.target.open ? opened : shut).add(id); (e.target.open ? shut : opened).delete(id); } }, true);
+
+function pageCall() {
+  const fs = S.funds.filter(f => f.collects);
+  return trouble() + `<form id="f-call" class="fields" novalidate>
+    <div class="full"><label for="k-title">What is it for?</label><input id="k-title" maxlength="50" placeholder="January fund"></div>
+    <div><label for="k-each">Amount from each person (₹)</label><input id="k-each" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="k-by">Last date to pay (optional)</label><input id="k-by" type="date" min="${S.today}"></div>
+    <div class="full"><label for="k-fund">Goes into</label><select id="k-fund">${fs.map(f => `<option value="${esc(f.name)}">${esc(f.label)}</option>`).join('')}</select></div>
+    <fieldset class="full"><legend>Who pays</legend><div class="checks">${S.people.map(p => `<label><input type="checkbox" name="who" value="${esc(p.id)}" checked>${esc(p.name)}</label>`).join('')}</div><button type="button" class="link" id="k-all">Untick everyone</button></fieldset>
+    <p class="full" id="k-sum"></p><p class="err full" role="alert"></p>
+    <div class="full acts"><button class="btn go">Ask for the money</button><button type="button" class="btn" data-go="funds">Cancel</button></div></form>`;
+}
+function readyCall() {
+  const f = $('f-call'), ticks = [...f.querySelectorAll('[name=who]')], amt = () => +$('k-each').value.replace(/[,₹\s]/g, '');
+  const tell = () => {
+    const n = ticks.filter(t => t.checked).length, no = ticks.filter(t => t.checked && !S.people.find(p => p.id === t.value).email).length;
+    $('k-sum').textContent = n && amt() > 0 ? plural(n, 'person', 'people') + ' × ' + rs(amt()) + ' = ' + rs(n * amt()) + '. Everyone with an email gets a message.' + (no ? ' ' + plural(no, 'person has', 'people have') + ' no email yet, so tell them yourself.' : '') : '';
+    $('k-all').textContent = n ? 'Untick everyone' : 'Tick everyone';
+  };
+  f.oninput = tell; tell();
+  $('k-all').onclick = () => { const on = !ticks.some(t => t.checked); ticks.forEach(t => t.checked = on); tell(); };
+  f.onsubmit = e => {
+    e.preventDefault(); e.stopPropagation();
+    const box = f.querySelector('.err'), who = ticks.filter(t => t.checked).map(t => t.value), title = $('k-title').value.trim();
+    const miss = !title ? ['k-title', 'Write what the money is for.'] : !(amt() > 0) ? ['k-each', 'Enter how much each person pays.'] : !who.length ? ['k-all', 'Pick at least one person.'] : null;
+    if (miss) { box.textContent = miss[1]; $(miss[0]).focus(); return; }
+    busy(e.submitter, 'Asking everyone…', async () => { await call('callFund', { title, each: amt(), dueBy: $('k-by').value, fund: $('k-fund').value, people: who }); await load(); go('funds'); toast('Done. Each person now sees ' + rs(amt0) + ' to pay.'); }, box);
+    const amt0 = amt();
+  };
+}
+
+
+/* ---------- books of account ---------- */
+const bk = { fund: '', kind: '', find: '' };
+const when = s => /^\d{4}-\d\d-\d\d$/.test(s) ? day(s) : s || 'No date';
+function bookRows() {
+  let bal = 0;
+  const rows = books.filter(r => !bk.fund || r.fund === bk.fund).map((r, i) => ({ ...r, i }))
+    .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) || (b.in > 0) - (a.in > 0) || a.i - b.i);
+  rows.forEach(r => { bal = Math.round((bal + r.in - r.out) * 100) / 100; r.bal = bal; });
+  const q = bk.find.trim().toLowerCase();
+  return rows.filter(r => (!bk.kind || r[bk.kind] > 0) && (!q || [r.what, r.who, r.forWhat, r.category, r.note, r.fund].join(' ').toLowerCase().includes(q)));
+}
+function pageBooks() {
+  if (!books) return '<div class="empty" id="bk-wait">Reading every fund from the tracker…</div>';
+  return `<div class="funds" id="bk-sum"></div>
+    <div class="tools"><div><label for="bk-fund">Fund</label><select id="bk-fund"><option value="">All funds</option>${[...new Set(books.map(r => r.fund))].map(f => `<option${f === bk.fund ? ' selected' : ''}>${esc(f)}</option>`).join('')}</select></div>
+      <div><label for="bk-kind">Show</label><select id="bk-kind">${[['', 'Everything'], ['in', 'Money in'], ['out', 'Money out']].map(([v, t]) => `<option value="${v}"${v === bk.kind ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+      <div class="srch"><label for="bk-find">Find</label><input id="bk-find" type="search" value="${esc(bk.find)}" placeholder="Name, item or note"></div></div>
+    <div id="bk-list"></div>`;
+}
+async function readyBooks() {
+  if (!books) {
+    try { books = (await call('books')).rows; } catch (e) { if ($('bk-wait')) $('bk-wait').textContent = e.message; return; }
+    if (page === 'books' && S) draw();
+    return;
+  }
+  const show = () => {
+    const rows = bookRows(), tot = k => rows.reduce((t, r) => t + r[k], 0), i = tot('in'), o = tot('out');
+    $('bk-sum').innerHTML = `<div>Money in<strong>${rs(i)}</strong></div><div>Money out<strong>${rs(o)}</strong></div>${bk.kind || bk.find.trim() ? '' : `<div class="${i < o ? 'low' : ''}">Balance<strong>${rs(Math.round((i - o) * 100) / 100)}</strong></div>`}<div>Entries<strong>${rows.length}</strong></div>`;
+    $('bk-list').innerHTML = rows.length ? `<table><thead><tr><th>Date</th><th>Details</th><th class="r">In</th><th class="r">Out</th><th class="r">Balance</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(when(r.date))}</td>
+      <td class="what"><strong>${esc(r.what)}</strong><span class="hint">${esc([r.who, r.category && r.forWhat ? r.category + ' for ' + r.forWhat : r.category || r.forWhat, bk.fund ? '' : r.fund, r.note].filter(Boolean).join(', '))}</span></td>
+      <td class="r in">${r.in ? rs(r.in) : ''}</td><td class="r out">${r.out ? rs(r.out) : ''}</td><td class="r bal${r.bal < 0 ? ' neg' : ''}">${rs(r.bal)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nothing matches.</div>';
+  };
+  $('bk-fund').onchange = e => { bk.fund = e.target.value; show(); };
+  $('bk-kind').onchange = e => { bk.kind = e.target.value; show(); };
+  $('bk-find').oninput = e => { bk.find = e.target.value; show(); };
+  show();
+}
+function saveCsv() {
+  if (!books) return toast('Still reading the tracker. Try again in a moment.');
+  const cell = v => { v = String(v ?? ''); if (/^[=+\-@\t]/.test(v) && isNaN(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const rows = [['Date', 'Fund', 'Details', 'Category', 'For', 'Person', 'Money in', 'Money out', 'Balance', 'Note'], ...bookRows().map(r => [r.date, r.fund, r.what, r.category, r.forWhat, r.who, r.in || '', r.out || '', r.bal, r.note])];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
+  a.download = 'IT Committee books ' + S.today + '.csv'; document.body.append(a); a.click(); a.remove();
+}
+
+function pagePeople() {
+  const no = S.people.filter(p => !p.email).length;
+  return `<div class="stack"><p>Only people listed here with an email can log in.${no ? ` <span class="flag">${no} still ${no === 1 ? 'needs' : 'need'} an email.</span>` : ''}</p>
+    <ul class="rows">${S.people.map(p => p.id === editing
+      ? `<li><form data-pid="${p.id}" novalidate><input name="name" value="${esc(p.name)}" aria-label="Name"><input name="email" type="email" value="${esc(p.email)}" aria-label="Email" placeholder="Email"><input name="phone" inputmode="tel" value="${esc(p.phone)}" aria-label="Mobile number" placeholder="Mobile number"><button class="btn go">Save</button><button type="button" class="btn" data-edit="-">Cancel</button><p class="err" style="grid-column:1/-1" role="alert"></p></form></li>`
+      : `<li><div><strong>${esc(p.name)}</strong>${p.role === 'approver' ? ' (approver)' : ''}<br><span class="${p.email ? 'hint' : 'flag'}">${esc(p.email || 'No email yet')}</span><br><span class="hint">${esc(p.phone || 'No mobile number')}</span></div><button class="link" data-edit="${p.id}" aria-label="Edit ${esc(p.name)}">${p.email ? 'Edit' : 'Add email'}</button>${p.role === 'approver' ? '' : `<button class="link" data-remove="${p.id}" data-ask="Tap again to remove" style="color:var(--bad)" aria-label="Remove ${esc(p.name)}">Remove</button>`}</li>`).join('')}</ul></div>
+    <section class="stack"><h2>Add someone</h2><form data-pid="" class="fields" novalidate><div><label for="p-name">Name</label><input id="p-name" name="name"></div><div><label for="p-email">Email</label><input id="p-email" name="email" type="email"></div><div><label for="p-phone">Mobile number (optional)</label><input id="p-phone" name="phone" inputmode="tel"></div><p class="err full" role="alert"></p><div class="full"><button class="btn go">Add person</button></div></form></section>`;
+}
+
+function pageAccount() {
+  return `<dl><dt>Name</dt><dd>${esc(S.user.name)}</dd><dt>Email</dt><dd>${esc(S.user.email)}</dd></dl>
+    <form id="f-upi" class="fields" novalidate><div class="full"><label for="upi">UPI ID for repayments</label><input id="upi" value="${esc(S.user.upi)}" placeholder="name@bank" autocomplete="off" autocapitalize="none"><p class="hint" style="margin-top:6px">${boss() ? 'Members see this when they have to pay the fund.' : 'Only ' + esc(S.payTo.name) + ' can see this.'}</p></div><div class="full"><label for="phone">Mobile number</label><input id="phone" value="${esc(S.user.phone)}" inputmode="tel" autocomplete="tel"></div><p class="err full" role="alert"></p><div class="full acts"><button class="btn go">Save</button><button type="button" class="btn" data-act="logout">Log out</button></div></form>` + (boss() ? `<section class="stack"><h2>Payment QR code</h2><p>Members see this on My payments when they owe the fund, so they can scan it and pay you.</p>
+    ${S.payTo.qr ? '<img class="qr" data-qr alt="Your payment QR code">' : ''}<div class="drop" style="max-width:420px"><strong>${S.payTo.qr ? 'Replace the QR code' : 'Add your QR code'}</strong><br><span class="hint">A screenshot from your UPI app works</span><input type="file" id="qr-file" accept="image/*" aria-label="Choose your QR code image"></div><p class="err" id="qr-err" role="alert"></p>
+    ${S.payTo.qr ? '<div><button class="link" style="color:var(--bad)" data-act="qrdel" data-ask="Tap again to remove it">Remove QR code</button></div>' : ''}</section>` : '');
+}
+
+/* Anything that is hard to take back needs a second tap. */
+function sure(b) {
+  if (!b.dataset.ask || b.dataset.sure) return true;
+  const old = b.textContent; b.dataset.sure = 1; b.textContent = b.dataset.ask;
+  setTimeout(() => { if (b.isConnected && !b.disabled) { delete b.dataset.sure; b.textContent = old; } }, 4000);
+  return false;
+}
+const copy = t => (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => toast('UPI ID copied.'), () => toast('Copy did not work. Press and hold the UPI ID to copy it.'));
+$('app').onclick = e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const d = b.dataset, act = (label, action, body, done) => busy(b, label, async () => { const r = await call(action, body); await load(); toast(done(r)); });
+  if (d.id) openClaim(d.id);
+  else if (d.go) go(d.go);
+  else if (d.poster) openPoster(d.poster);
+  else if (d.filter) { filter = d.filter; draw(); }
+  else if (d.drop) { files.splice(+d.drop, 1); thumbs(); }
+  else if (d.edit) { editing = d.edit; draw(); $('body').querySelector('.rows form input[type=email]')?.focus(); }
+  else if (d.copy) copy(d.copy);
+  else if (d.act === 'refresh') busy(b, 'Refreshing…', load);
+  else if (d.act === 'logout') signOut();
+  else if (d.act === 'csv') saveCsv();
+  else if (d.act === 'even') act('Evening out…', 'evenOut', {}, r => rs(r.amount) + ' evened out.');
+  else if (d.even) act('Evening out…', 'evenOut', { pid: d.even }, r => rs(r.amount) + ' evened out.');
+  else if (d.sent) act('Saving…', 'sentPayment', { due: d.sent, ref: $('ref-' + d.sent).value }, () => S.payTo.name + ' will confirm it once the money arrives.');
+  else if (!sure(b)) return;
+  else if (d.act === 'qrdel') act('Removing…', 'saveQr', { remove: true }, () => 'QR code removed.');
+  else if (d.remove) act('Removing…', 'removePerson', { id: d.remove }, () => 'Removed. They can no longer log in.');
+  else if (d.do) act('Saving…', d.do, { due: d.due }, () => ({ receive: 'Marked as received.', notReceived: 'They have been told it did not arrive.', excuse: 'Excused.', resetDue: 'Undone.' })[d.do]);
+  else if (d.remind) act('Sending…', 'remind', { id: d.remind }, r => plural(r.count, 'reminder', 'reminders') + ' sent.');
+  else if (d.cancel) act('Cancelling…', 'cancelFund', { id: d.cancel }, () => 'Collection cancelled.');
+};
+$('body').addEventListener('change', async e => {
+  if (e.target.id !== 'qr-file' || !e.target.files[0]) return;
+  const box = $('qr-err'), f = e.target.files[0]; box.textContent = '';
+  try {
+    if (!f.type.startsWith('image/')) throw new Error('Choose a photo or screenshot of the QR code.');
+    toast('Saving your QR code…');
+    const url = await toUrl(await shrink(f, 1200, .92));
+    await call('saveQr', { data: url.split(',')[1] }); await load(); toast('QR code saved. Members can now scan it.');
+  } catch (err) { if (box.isConnected) box.textContent = err.message; }
+});
+$('body').onsubmit = e => {
+  const f = e.target;
+  if (f.id === 'f-upi') { e.preventDefault(); busy(e.submitter, 'Saving…', async () => { await call('saveUpi', { upi: $('upi').value, phone: $('phone').value }); await load(); toast('Saved.'); }, f.querySelector('.err')); }
+  if (f.dataset.pid !== undefined) { e.preventDefault(); busy(e.submitter, 'Saving…', async () => { await call('savePerson', { id: f.dataset.pid, name: f.elements.name.value, email: f.elements.email.value, phone: f.elements.phone.value }); editing = ''; await load(); toast('Saved.'); }, f.querySelector('.err')); }
+};
+
+/* ---------- legacy ---------- */
+let pics = null;
+const YEAR = [
+  ['14 Aug 2025', 'Smash Karts', 'Gamicon tournament, prize pool ₹1,000'], ['11 Sep 2025', 'Clash Royale', 'Gamicon tournament, prize pool ₹1,000'],
+  ['14 Sep 2025', 'Business Computing', 'Knowledge session on Excel functions and data analysis'], ['30 Sep 2025', 'Tech-Edge', 'Digital tools and technology quiz on Unstop, prize pool ₹500'],
+  ['Oct 2025', 'QR Quest 4.0', 'Campus quiz in teams of two, one QR clue leading to the next, prize pool ₹1,000'], ['10 Nov 2025', 'Industry interaction', 'Online session with Mr. Sudheer Kumar N for PGP students'],
+  ['17 Nov 2025', 'Data Analytics', 'Knowledge session on Excel modelling, What-if Analysis and optimisation'], ['28 Nov 2025', 'F1 23', 'Gamicon tournament, prize pool ₹1,000'],
+  ['29 Nov 2025', 'Strategic Tech Sprint', 'Fast-paced online quiz on Unstop, prize pool ₹500'], ['25 Dec 2025', 'R Programming', 'Knowledge session before the end-terms'],
+  ['Jan 2026', 'Valorant and FIFA 23', 'Two Gamicon tournaments, Valorant with a prize pool of ₹1,000'], ['Early 2026', 'Case-A-Thon', 'Case competition for teams of up to three, prize pool ₹5,000'],
+  ['11 Feb 2026', 'MIS mid-term prep', 'Knowledge session with recording and slides shared for revision'], ['24 Mar 2026', 'MIS end-term prep', 'Knowledge session']];
+const WALL = [['smash', 'Smash Karts winners', '640/640'], ['clash', 'Clash Royale winners', '640/640'], ['f1', 'F1 23 winners', '640/800'], ['valorant', 'Valorant winners, Team Chhayy Saat', '640/800'],
+  ['fifa', 'FIFA 23', '640/734'], ['qr', 'QR Quest 4.0', '640/587'], ['edge', 'Tech-Edge winners', '640/640'], ['sprint', 'Strategic Tech Sprint winners', '640/640'], ['case', 'Case-A-Thon', '640/575'], ['mis', 'MIS knowledge session', '556/786']];
+function pageLegacy() {
+  return `<section class="cols"><div class="stack"><h2>The bridge between students and technology at IIM Rohtak</h2>
+      <p>The IT Committee works for a campus that is comfortable with technology. It supports academic learning, runs technology-led events and connects students with people outside the Institute.</p>
+      <p>That means gaming events, quizzes, case competitions, knowledge sessions, workshops, industry interactions, live projects and a newsletter.</p>
+      <h3>What we are here to build</h3><p>A student community that learns, experiments and applies technology in class, at work and in campus life.</p></div>
+      <img data-pic="campus" style="aspect-ratio:1200/456" alt="The IIM Rohtak main building"></section>
+    <section class="stack"><h2>Five verticals</h2><dl class="vert"><dt>Events</dt><dd>Competitions, quizzes, case competitions and gaming events</dd><dt>External Relations</dt><dd>Guest lectures and live projects with people outside the Institute</dd>
+      <dt>Knowledge Sessions and Workshops</dt><dd>Sessions and workshops, including with industry</dd><dt>Editorial</dt><dd>The newsletter, Bits &amp; Bytes, and articles on technology trends</dd><dt>Digital</dt><dd>Social media, posters and event content</dd></dl></section>
+    <section class="stack"><h2>2025-26, the year in brief</h2><div class="funds"><div>Gamicon tournaments<strong>5</strong></div><div>Knowledge sessions<strong>5</strong></div><div>Unstop competitions<strong>2</strong></div><div>Campus quiz and case competition<strong>2</strong></div><div>Prize money<strong>₹11,000</strong></div></div>
+      <ol class="year">${YEAR.map(([d, t, x]) => `<li><span class="hint">${d}</span><strong>${t}</strong><span>${x}</span></li>`).join('')}</ol></section>
+    <section class="stack"><h2>From the year</h2><div class="wall">${WALL.map(([k, t, r]) => `<button data-poster="${k}" aria-label="Enlarge: ${t}"><img data-pic="${k}" style="aspect-ratio:${r}" alt=""><span>${t}</span></button>`).join('')}</div></section>
+    <p class="hint">From the IT Committee's compiled report of events and activities, 2025-26.</p>`;
+}
+async function showPics() {
+  if (!document.querySelector('[data-pic]')) return;
+  try { pics ||= await call('legacy'); } catch (e) { toast(e.message); return; }
+  document.querySelectorAll('[data-pic]').forEach(i => { if (pics[i.dataset.pic]) i.src = pics[i.dataset.pic]; });
+}
+function openPoster(k) {
+  if (!pics) return;
+  const t = WALL.find(w => w[0] === k)[1], dlg = $('dlg');
+  dlg.innerHTML = `<div class="sheet"><div class="head"><h2>${t}</h2><button class="btn" data-do="close">Close</button></div><img src="${pics[k]}" alt="${t}" style="width:100%"></div>`;
+  dlg.onclick = e => { if (e.target === dlg || e.target.closest('[data-do]')) dlg.close(); };
+  dlg.showModal();
+}
+
+/* ---------- one claim ---------- */
+function openClaim(id) {
+  const review = page === 'review', c = (review ? S.all : S.mine).find(x => x.id === id), dlg = $('dlg');
+  const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
+  const fund = c.fund && (S.funds?.find(f => f.name === c.fund)?.label || c.fund);
+  dlg.innerHTML = `<div class="sheet"><div class="head"><div><h2>${esc(c.what)}</h2><p class="big">${rs(cost(c))}</p></div><button class="btn" data-do="close">Close</button></div>
+    ${trace(c)}
+    <dl>${review ? row('From', esc(c.name)) : ''}${row('Type', esc(c.type))}${row('For', esc(c.forWhat))}${row('Bill date', day(c.date))}${row('Claim', esc(c.id))}${c.evened ? row('Evened out', rs(c.evened)) : ''}
+      ${c.approvedAmount !== '' && c.approvedAmount !== c.amount ? row('Claimed', rs(c.amount)) : ''}${review ? row('Paid from', esc(fund) + (c.fundCategory ? ', ' + esc(c.fundCategory) : '')) : ''}
+      ${row(c.status === 'rejected' ? 'Reason' : 'Note', esc(c.message))}</dl>
+    ${review && c.flag && c.status === 'pending' ? `<p class="flag">${esc(c.flag)}. Same bill, or same person, date and amount.</p>` : ''}
+    <div id="bills">${c.proofs.map((m, i) => `<div class="bill" data-i="${i}"><span class="hint">Loading bill…</span></div>`).join('')}</div>
+    <div id="act">${review ? decide(c) : c.status === 'pending' ? '<div class="acts"><button class="btn no" data-do="withdraw">Withdraw claim</button></div>' : ''}</div><p class="err" role="alert"></p></div>`;
+  dlg.showModal(); dlg.scrollTop = 0;
+  c.proofs.forEach(async (mime, i) => {
+    const box = dlg.querySelector(`.bill[data-i="${i}"]`);
+    try {
+      const p = await call('proof', { id, index: i });
+      if (!box.isConnected) return;
+      const bin = atob(p.data), url = URL.createObjectURL(new Blob([Uint8Array.from(bin, x => x.charCodeAt(0))], { type: p.mime }));
+      box.innerHTML = p.mime === 'application/pdf' ? `<a class="btn" target="_blank" rel="noopener" href="${review ? 'https://drive.google.com/file/d/' + esc(c.driveIds[i]) + '/view' : url}">Open PDF bill</a>` : `<img src="${url}" alt="Bill ${i + 1} for ${esc(c.id)}">`;
+    } catch (e) { box.textContent = e.message; }
+  });
+  const fsel = dlg.querySelector('#d-fund');
+  if (fsel) { fsel.onchange = () => cats(c); cats(c); }
+  dlg.onclick = e => {
+    const what = e.target.closest('[data-do]')?.dataset.do, btn = e.target.closest('button');
+    if (e.target === dlg || what === 'close') return dlg.close();
+    if (!what) return;
+    if (what === 'copy') return copy(c.upi);
+    const v = i => dlg.querySelector(i)?.value || '';
+    const jobs = { withdraw: ['withdraw', {}, 'Withdrawn.'], approve: ['approve', { fund: v('#d-fund'), category: v('#d-cat'), amount: v('#d-amt'), message: v('#d-msg') }, 'Approved and added to the tracker.'],
+      reject: ['reject', { message: v('#d-msg') }, 'Rejected. They have been told why.'], paid: ['markPaid', {}, 'Marked as repaid.'], even: ['evenOut', { pid: c.pid }, 'Evened out.'], undo: ['reopen', {}, 'Undone.'] };
+    const [action, body, done] = jobs[what];
+    if (what === 'approve' && body.fund === 'Student Council') jobs.approve[2] = 'Approved. Not added to a fund.';
+    const errBox = dlg.querySelector('.sheet>.err');
+    if (what === 'reject' && !body.message.trim()) { errBox.textContent = 'Write a reason, so they know what to fix.'; dlg.querySelector('#d-msg').focus(); return; }
+    busy(btn, 'Saving…', async () => { await call(action, { id, ...body }); dlg.close(); await load(); toast(jobs[what][2]); }, errBox);
+  };
+}
+function decide(c) {
+  if (c.status === 'pending') return `<div class="decide">${trouble()}<div class="two"><div><label for="d-fund">Pay from</label><select id="d-fund">${S.funds.map(f => `<option value="${esc(f.name)}">${esc(f.label)}${f.balance === null ? '' : ', ' + rs(f.balance) + ' left'}</option>`).join('')}</select></div>
+      <div id="catbox"><label for="d-cat">Category in the tracker</label><select id="d-cat"></select></div></div>
+      <p class="flag" id="short"></p>
+      <div class="two"><div><label for="d-amt">Amount to approve (₹)</label><input id="d-amt" inputmode="decimal" value="${c.amount}"></div><div><label for="d-msg">Message to ${esc(c.name.split(' ')[0])}</label><input id="d-msg" maxlength="200" placeholder="Needed if you reject"></div></div>
+      <div class="acts"><button class="btn no" data-do="reject">Reject</button><button class="btn go" data-do="approve">Approve</button></div></div>`;
+  const who = esc(c.name.split(' ')[0]);
+  if (c.status === 'approved') return `<div class="decide">${c.canOffset ? `<p>${who} owes the fund. You can use approved claims to cover ${rs(c.canOffset)} of it instead of sending money.</p><div class="acts"><button class="btn go" data-do="even">Even out ${rs(c.canOffset)}</button></div>` : ''}
+    <p>${c.upi ? `${c.canOffset ? 'Or send' : 'Send'} ${rs(c.left)} to <strong style="user-select:all">${esc(c.upi)}</strong>, then mark it as repaid.` : `${who} has not saved a UPI ID yet. ${rs(c.left)} is left to send.${c.phone ? ' Mobile: <strong style="user-select:all">' + esc(c.phone) + '</strong>.' : ''}`}</p><div class="acts">${c.upi ? '<button class="btn" data-do="copy">Copy UPI ID</button>' : ''}<button class="btn${c.canOffset ? '' : ' go'}" data-do="paid">Mark as repaid</button></div><button class="link" data-do="undo">Undo approval</button></div>`;
+  return `<button class="link" data-do="undo">${c.status === 'repaid' ? 'Undo, not repaid yet' : 'Undo rejection'}</button>`;
+}
+function cats(c) {
+  const f = S.funds.find(x => x.name === $('d-fund').value);
+  $('catbox').hidden = !f.categories.length;
+  $('d-cat').innerHTML = f.categories.map(k => `<option${k === c.type ? ' selected' : ''}>${esc(k)}</option>`).join('');
+  if (!f.categories.includes(c.type) && f.categories.includes('Others')) $('d-cat').value = 'Others';
+  $('short').textContent = f.balance !== null && f.balance < c.amount ? `${f.label} has only ${rs(f.balance)} left. Approving the full amount will take it below zero.` : '';
+}
+
+/* ---------- start ---------- */
+if (token) load().catch(e => { if (token) { show('wait'); $('wait').innerHTML = `<p>${esc(e.message)}</p><p><button class="btn" id="retry">Try again</button></p>`; $('retry').onclick = () => location.reload(); } });
+else show('login');
+}
+</script>
+</body>
+</html>
