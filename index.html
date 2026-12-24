@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>IT Committee, IIM Rohtak</title>
-<meta name="description" content="Expense claims and fund payments for the IT Committee, IIM Rohtak.">
+<meta name="description" content="The official website of the IT Committee, IIM Rohtak.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,7 +36,7 @@ h1,h2,h3{overflow-wrap:anywhere}
 .sheet,.sheet .head>div,.stack,.decide,.due,#body{grid-template-columns:minmax(0,1fr)}
 
 /* night ground, lit slab and the big word behind it */
-.night{background:var(--navy);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.night{background:var(--navy);color:#fff;position:relative;overflow:clip;isolation:isolate}
 .ghost{position:absolute;z-index:-1;left:50%;bottom:-.24em;translate:-50% 0;font:700 clamp(90px,23vw,330px)/1 "Red Hat Display",sans-serif;letter-spacing:-.05em;white-space:nowrap;color:#07357a;opacity:.62;pointer-events:none;user-select:none}
 .slab{background:linear-gradient(#000,#010b1f);box-shadow:-26px 24px 90px -6px #1fb4eecc,26px -22px 90px -6px #5a1fd6dd,0 0 50px #2a63e8aa}
 
@@ -56,12 +56,31 @@ nav{display:flex;gap:4px 22px;overflow-x:auto;scrollbar-width:none}
 nav button{flex:none;min-height:44px;padding:0;background:none;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;color:#d5deee;font-weight:500;cursor:pointer}
 nav button[aria-current=page]{color:#fff;border-bottom-color:var(--cyan)}
 nav :focus-visible{outline-offset:-3px}
-@media(max-width:860px){nav{width:100%}}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:48px;padding-block:64px 88px}
-.hero>div:first-child{display:grid;gap:18px;justify-items:start}.hero p{font-size:18px;color:#d5deee;max-width:52ch}
-.hero .slab{width:290px;height:290px;display:grid;place-items:center}.hero .slab img{width:236px}
+nav{flex:1}header .wrap{max-width:1240px}nav{column-gap:20px}header .out{flex:none;min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:1180px){nav{order:3;flex:1 0 100%}header b{flex:1}}
+/* the box: it stays put while the page scrolls, and each stretch of scroll rolls it on by one face */
+.cubed header{position:sticky;top:0;z-index:5;background:linear-gradient(#000f28 55%,#000f2800)}
+.wrap.track{max-width:none;padding:0;margin-top:calc(-1*var(--head,72px));position:relative}
+.stage{--w:min(88vw,600px);--h:min(66vh,600px);--h:min(66svh,600px);position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;padding-top:calc(var(--head,72px)*.7);overflow:clip;perspective:1500px}
+.stop{position:absolute;left:0;width:1px;height:100vh;height:100svh}
+.stage .ghost{z-index:0;bottom:-.2em;will-change:transform,opacity}
+.glow,.box{grid-area:1/1;width:var(--w);height:var(--h)}
+.glow{z-index:1;pointer-events:none;box-shadow:-30px 34px 110px 26px #1fb4eed9,30px -30px 110px 26px #5a1fd6f2,0 0 60px 30px #2a63e8b3}
+.box{z-index:2;position:relative;transform-style:preserve-3d}
+.face{position:absolute;inset:0;background:linear-gradient(#000,#010b1f);backface-visibility:hidden;visibility:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:clamp(18px,4vh,40px) clamp(18px,5vw,52px) clamp(22px,5vh,48px);text-align:center;overflow:hidden}
+.face::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none}
+.face .art{display:grid;place-items:center;min-height:0}.face .art>*{max-width:100%;max-height:100%;width:min(300px,76%);height:auto;min-height:0}
+.face .art svg{height:100%;width:100%;max-height:230px}
+.face .say{display:grid;gap:12px;justify-items:center}.face h2,.face .h{font-size:clamp(25px,4.4vh,38px)}.face p{color:#d5deee;max-width:40ch;text-wrap:balance}
+.face .acts{justify-content:center;margin-top:8px}
+.dots{position:absolute;z-index:4;left:clamp(6px,3.4vw,52px);top:50%;translate:0 -50%;display:grid;justify-items:center}
+.dots button{width:32px;height:28px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.dots i{width:9px;height:9px;border-radius:9px;background:#fff;opacity:.4;transition:height .25s,opacity .25s}.dots [aria-current] i{height:24px;opacity:1}
+.dots svg{width:14px;opacity:.7}
+@media(max-width:760px){.dots{left:auto;right:0}.stage{--w:min(78vw,600px)}.dots button{width:30px}}
+@media(max-height:560px){.dots,.face .art{display:none}.face{align-content:center;grid-template-rows:auto}.stage{--h:78vh}}
 .band{padding-block:40px 48px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-block:36px 64px}.hero .slab{display:none}.band{padding-block:28px 34px}}
+@media(max-width:760px){.band{padding-block:28px 34px}}
 #body{padding-block:40px 80px;display:grid;gap:40px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px;align-items:start}@media(max-width:760px){.cols{grid-template-columns:1fr}}
 .stack{display:grid;gap:18px;justify-items:stretch}
@@ -174,7 +193,7 @@ dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;mar
   <div class="slab">
     <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjExMCAxMTAgMTIwNCA4NTAiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNDk0IDE5NiBWNTYyTTU2NC43IDE3Ny4zIEw1MzYgMjA2IFY2MTIgUTUzNiA2MjQgNTQ4IDYyNCBINTYyTTU5OSAyMTIgTDU3OCAyMzQgVjYwOE02NTIgMTYwIEgxMDAyTTY3MiAxOTggSDk1NiBMOTc3IDIxNyBIOTk0TTk0NiAyMzQgSDY5MiBRNjg0IDIzNCA2NzggMjQwIEw2NjIgMjU2IFE2NTQgMjcwIDY3MiAyNzAgSDc4OCBRODAwIDI3MCA4MDAgMjgyIFY2MTIgUTgwMCA2MjQgODEyIDYyNCBIODM0TTk1NiAyNzAgSDg2MSBRODQ5IDI3MCA4NDkgMjgyIFY1NjJNNzUwIDMzNCBWNjA4Ii8+PGNpcmNsZSBjeD0iNDk0IiBjeT0iMTgwIiByPSIxNiIvPjxjaXJjbGUgY3g9IjQ5NCIgY3k9IjU3OCIgcj0iMTYiLz48Y2lyY2xlIGN4PSI1NzYiIGN5PSIxNjYiIHI9IjE2Ii8+PGNpcmNsZSBjeD0iNTc4IiBjeT0iNjI0IiByPSIxNiIvPjxjaXJjbGUgY3g9IjEwMTgiIGN5PSIxNjAiIHI9IjE2Ii8+PGNpcmNsZSBjeD0iMTAxMCIgY3k9IjIxNyIgcj0iMTYiLz48Y2lyY2xlIGN4PSI5NzIiIGN5PSIyNzAiIHI9IjE2Ii8+PGNpcmNsZSBjeD0iODQ5IiBjeT0iNTc4IiByPSIxNiIvPjxjaXJjbGUgY3g9Ijc1MCIgY3k9IjMxOCIgcj0iMTYiLz48Y2lyY2xlIGN4PSI3NTAiIGN5PSI2MjQiIHI9IjE2Ii8+PC9nPjxwYXRoIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTYwLjMgODA1UTE2MC4zIDgwOCAxNTguMSA4MTBRMTU1LjkgODEyIDE1My4xIDgxMlExNDkuOSA4MTIgMTQ3LjkgODEwUTE0NiA4MDggMTQ2IDgwNVY3MzlRMTQ2IDczNiAxNDguMSA3MzRRMTUwLjEgNzMyIDE1My4zIDczMlExNTYuMSA3MzIgMTU4LjIgNzM0UTE2MC4zIDczNiAxNjAuMyA3MzlaTTIzNy43IDgxMlEyMzQuNSA4MTIgMjMyLjQgODEwUTIzMC40IDgwOCAyMzAuNCA4MDVWNzM4LjdIMjQ1LjJWODA1UTI0NS4yIDgwOCAyNDMuMSA4MTBRMjQxIDgxMiAyMzcuNyA4MTJaTTIxMi40IDc0NS4xUTIwOS41IDc0NS4xIDIwNy41IDc0My4zUTIwNS41IDc0MS41IDIwNS41IDczOC41UTIwNS41IDczNS41IDIwNy41IDczMy44UTIwOS41IDczMiAyMTIuNCA3MzJIMjYzLjJRMjY2LjIgNzMyIDI2OC4yIDczMy44UTI3MC4yIDczNS43IDI3MC4yIDczOC42UTI3MC4yIDc0MS42IDI2OC4yIDc0My40UTI2Ni4yIDc0NS4xIDI2My4yIDc0NS4xWk00MzQuMSA3MzUuOVE0MzcuMSA3MzcuNCA0MzcuNiA3NDAuNlE0MzguMSA3NDMuOCA0MzUuOSA3NDYuNFE0MzQuNCA3NDguNSA0MzIuMSA3NDguN1E0MjkuOCA3NDguOSA0MjcuNCA3NDcuOFE0MjQuNiA3NDYuNSA0MjEuNiA3NDUuOFE0MTguNiA3NDUuMSA0MTUuMiA3NDUuMVE0MDkuMSA3NDUuMSA0MDQuMiA3NDcuMVEzOTkuNCA3NDkgMzk1LjkgNzUyLjZRMzkyLjUgNzU2LjIgMzkwLjcgNzYxLjFRMzg5IDc2Ni4xIDM4OSA3NzJRMzg5IDc3OSAzOTEgNzg0LjFRMzkzIDc4OS4zIDM5Ni41IDc5Mi43UTQwMCA3OTYuMSA0MDQuOCA3OTcuOFE0MDkuNiA3OTkuNCA0MTUuMiA3OTkuNFE0MTguMyA3OTkuNCA0MjEuNCA3OTguOVE0MjQuNSA3OTguMyA0MjcuNCA3OTYuOFE0MjkuOCA3OTUuNyA0MzIuMSA3OTZRNDM0LjQgNzk2LjMgNDM2IDc5OC40UTQzOC4zIDgwMS4zIDQzNy43IDgwNC4zUTQzNy4xIDgwNy4zIDQzNC4yIDgwOC43UTQzMS4yIDgxMC4yIDQyOC4xIDgxMS4xUTQyNSA4MTIuMSA0MjEuOCA4MTIuNlE0MTguNiA4MTMuMSA0MTUuMiA4MTMuMVE0MDcgODEzLjEgMzk5LjYgODEwLjVRMzkyLjMgODA3LjkgMzg2LjUgODAyLjdRMzgwLjcgNzk3LjYgMzc3LjQgNzg5LjlRMzc0LjEgNzgyLjIgMzc0LjEgNzcyUTM3NC4xIDc2My4yIDM3Ny4xIDc1NS44UTM4MC4yIDc0OC4zIDM4NS43IDc0Mi45UTM5MS4yIDczNy41IDM5OC44IDczNC41UTQwNi4zIDczMS40IDQxNS4yIDczMS40UTQyMC4zIDczMS40IDQyNS4xIDczMi42UTQyOS45IDczMy43IDQzNC4xIDczNS45Wk01NjAuNiA3NzJRNTYwLjYgNzgwLjYgNTU3LjggNzg4UTU1NC45IDc5NS40IDU0OS43IDgwMS4xUTU0NC41IDgwNi43IDUzNy40IDgwOS45UTUzMC4yIDgxMy4xIDUyMS44IDgxMy4xUTUxMy4zIDgxMy4xIDUwNi4yIDgwOS45UTQ5OS4xIDgwNi43IDQ5My45IDgwMS4xUTQ4OC43IDc5NS40IDQ4NS45IDc4OFE0ODMgNzgwLjYgNDgzIDc3MlE0ODMgNzYzLjQgNDg1LjkgNzU2UTQ4OC43IDc0OC42IDQ5My45IDc0Mi45UTQ5OS4xIDczNy4zIDUwNi4yIDczNC4xUTUxMy4zIDczMC45IDUyMS44IDczMC45UTUzMC4yIDczMC45IDUzNy40IDczNC4xUTU0NC41IDczNy4zIDU0OS43IDc0Mi45UTU1NC45IDc0OC42IDU1Ny44IDc1NlE1NjAuNiA3NjMuNCA1NjAuNiA3NzJaTTU0NS44IDc3MlE1NDUuOCA3NjQuMyA1NDIuNyA3NTguMVE1MzkuNiA3NTEuOSA1MzQuMiA3NDguMlE1MjguOSA3NDQuNiA1MjEuOCA3NDQuNlE1MTQuNyA3NDQuNiA1MDkuMyA3NDguMlE1MDMuOSA3NTEuOSA1MDAuOSA3NTguMVE0OTcuOSA3NjQuMiA0OTcuOSA3NzJRNDk3LjkgNzc5LjcgNTAwLjkgNzg1LjlRNTAzLjkgNzkyLjEgNTA5LjMgNzk1LjhRNTE0LjcgNzk5LjQgNTIxLjggNzk5LjRRNTI4LjkgNzk5LjQgNTM0LjIgNzk1LjhRNTM5LjYgNzkyLjEgNTQyLjcgNzg1LjlRNTQ1LjggNzc5LjcgNTQ1LjggNzcyWk02MTMgNzMxLjlRNjE0LjYgNzMxLjkgNjE2LjQgNzMyLjdRNjE4LjIgNzMzLjYgNjE5LjEgNzM1TDY0Ni45IDc3Ny43TDY0MS4xIDc3Ny41TDY2OS42IDczNVE2NzEuOCA3MzEuOSA2NzUuMiA3MzEuOVE2NzcuOSA3MzEuOSA2ODAuMSA3MzMuOFE2ODIuMyA3MzUuOCA2ODIuMyA3MzguOVY4MDVRNjgyLjMgODA4IDY4MC4zIDgxMFE2NzguNCA4MTIgNjc1LjIgODEyUTY3MiA4MTIgNjcwIDgxMFE2NjggODA4IDY2OCA4MDVWNzUxLjJMNjcyLjUgNzUyLjJMNjQ5LjEgNzg3LjhRNjQ4LjEgNzg5IDY0Ni42IDc4OS45UTY0NSA3OTAuOSA2NDMuNCA3OTAuN1E2NDEuOSA3OTAuOSA2NDAuNCA3ODkuOVE2MzguOSA3ODkgNjM3LjggNzg3LjhMNjE2IDc1My4zTDYxOSA3NDcuMlY4MDVRNjE5IDgwOCA2MTcuMSA4MTBRNjE1LjMgODEyIDYxMi4zIDgxMlE2MDkuNSA4MTIgNjA3LjcgODEwUTYwNS44IDgwOCA2MDUuOCA4MDVWNzM4LjlRNjA1LjggNzM2IDYwNy45IDczMy45UTYxMC4xIDczMS45IDYxMyA3MzEuOVpNNzM0LjcgNzMxLjlRNzM2LjMgNzMxLjkgNzM4IDczMi43UTczOS44IDczMy42IDc0MC43IDczNUw3NjguNSA3NzcuN0w3NjIuOCA3NzcuNUw3OTEuMiA3MzVRNzkzLjQgNzMxLjkgNzk2LjggNzMxLjlRNzk5LjYgNzMxLjkgODAxLjggNzMzLjhRODAzLjkgNzM1LjggODAzLjkgNzM4LjlWODA1UTgwMy45IDgwOCA4MDIgODEwUTgwMCA4MTIgNzk2LjggODEyUTc5My42IDgxMiA3OTEuNiA4MTBRNzg5LjYgODA4IDc4OS42IDgwNVY3NTEuMkw3OTQuMSA3NTIuMkw3NzAuOCA3ODcuOFE3NjkuOCA3ODkgNzY4LjIgNzg5LjlRNzY2LjcgNzkwLjkgNzY1LjEgNzkwLjdRNzYzLjYgNzkwLjkgNzYyIDc4OS45UTc2MC41IDc4OSA3NTkuNSA3ODcuOEw3MzcuNiA3NTMuM0w3NDAuNiA3NDcuMlY4MDVRNzQwLjYgODA4IDczOC44IDgxMFE3MzcgODEyIDczNCA4MTJRNzMxLjEgODEyIDcyOS4zIDgxMFE3MjcuNSA4MDggNzI3LjUgODA1VjczOC45UTcyNy41IDczNiA3MjkuNiA3MzMuOVE3MzEuNyA3MzEuOSA3MzQuNyA3MzEuOVpNODYzLjQgODA1UTg2My40IDgwOCA4NjEuMiA4MTBRODU5LjEgODEyIDg1Ni4yIDgxMlE4NTMgODEyIDg1MS4xIDgxMFE4NDkuMSA4MDggODQ5LjEgODA1VjczOVE4NDkuMSA3MzYgODUxLjIgNzM0UTg1My4yIDczMiA4NTYuNCA3MzJRODU5LjIgNzMyIDg2MS4zIDczNFE4NjMuNCA3MzYgODYzLjQgNzM5Wk05NDAuOCA4MTJROTM3LjYgODEyIDkzNS42IDgxMFE5MzMuNSA4MDggOTMzLjUgODA1VjczOC43SDk0OC40VjgwNVE5NDguNCA4MDggOTQ2LjMgODEwUTk0NC4xIDgxMiA5NDAuOCA4MTJaTTkxNS42IDc0NS4xUTkxMi42IDc0NS4xIDkxMC42IDc0My4zUTkwOC42IDc0MS41IDkwOC42IDczOC41UTkwOC42IDczNS41IDkxMC42IDczMy44UTkxMi42IDczMiA5MTUuNiA3MzJIOTY2LjNROTY5LjMgNzMyIDk3MS4zIDczMy44UTk3My4zIDczNS43IDk3My4zIDczOC42UTk3My4zIDc0MS42IDk3MS4zIDc0My40UTk2OS4zIDc0NS4xIDk2Ni4zIDc0NS4xWk0xMDUwLjcgODEyUTEwNDcuNSA4MTIgMTA0NS40IDgxMFExMDQzLjQgODA4IDEwNDMuNCA4MDVWNzM4LjdIMTA1OC4yVjgwNVExMDU4LjIgODA4IDEwNTYuMSA4MTBRMTA1NCA4MTIgMTA1MC43IDgxMlpNMTAyNS40IDc0NS4xUTEwMjIuNSA3NDUuMSAxMDIwLjUgNzQzLjNRMTAxOC41IDc0MS41IDEwMTguNSA3MzguNVExMDE4LjUgNzM1LjUgMTAyMC41IDczMy44UTEwMjIuNSA3MzIgMTAyNS40IDczMkgxMDc2LjJRMTA3OS4yIDczMiAxMDgxLjIgNzMzLjhRMTA4My4yIDczNS43IDEwODMuMiA3MzguNlExMDgzLjIgNzQxLjYgMTA4MS4yIDc0My40UTEwNzkuMiA3NDUuMSAxMDc2LjIgNzQ1LjFaTTExMzUuMyA3MzJIMTE3My42UTExNzYuNiA3MzIgMTE3OC42IDczMy45UTExODAuNiA3MzUuOCAxMTgwLjYgNzM4LjdRMTE4MC42IDc0MS42IDExNzguNiA3NDMuNFExMTc2LjYgNzQ1LjEgMTE3My42IDc0NS4xSDExNDEuNkwxMTQyLjYgNzQzLjJWNzY1LjVMMTE0MS43IDc2NC42SDExNjguNVExMTcxLjQgNzY0LjYgMTE3My40IDc2Ni41UTExNzUuNCA3NjguMyAxMTc1LjQgNzcxLjNRMTE3NS40IDc3NC4yIDExNzMuNCA3NzUuOVExMTcxLjQgNzc3LjcgMTE2OC41IDc3Ny43SDExNDIuMUwxMTQyLjYgNzc2LjhWNzk5LjlMMTE0MS43IDc5OC45SDExNzMuNlExMTc2LjYgNzk4LjkgMTE3OC42IDgwMC45UTExODAuNiA4MDIuOSAxMTgwLjYgODA1LjVRMTE4MC42IDgwOC4zIDExNzguNiA4MTAuMlExMTc2LjYgODEyIDExNzMuNiA4MTJIMTEzNS4zUTExMzIuNCA4MTIgMTEzMC40IDgxMFExMTI4LjQgODA4IDExMjguNCA4MDVWNzM5UTExMjguNCA3MzYgMTEzMC40IDczNFExMTMyLjQgNzMyIDExMzUuMyA3MzJaTTEyMzIuNyA3MzJIMTI3MVExMjc0IDczMiAxMjc2IDczMy45UTEyNzggNzM1LjggMTI3OCA3MzguN1ExMjc4IDc0MS42IDEyNzYgNzQzLjRRMTI3NCA3NDUuMSAxMjcxIDc0NS4xSDEyMzlMMTI0MC4xIDc0My4yVjc2NS41TDEyMzkuMSA3NjQuNkgxMjY1LjlRMTI2OC45IDc2NC42IDEyNzAuOSA3NjYuNVExMjcyLjkgNzY4LjMgMTI3Mi45IDc3MS4zUTEyNzIuOSA3NzQuMiAxMjcwLjkgNzc1LjlRMTI2OC45IDc3Ny43IDEyNjUuOSA3NzcuN0gxMjM5LjVMMTI0MC4xIDc3Ni44Vjc5OS45TDEyMzkuMSA3OTguOUgxMjcxUTEyNzQgNzk4LjkgMTI3NiA4MDAuOVExMjc4IDgwMi45IDEyNzggODA1LjVRMTI3OCA4MDguMyAxMjc2IDgxMC4yUTEyNzQgODEyIDEyNzEgODEySDEyMzIuN1ExMjI5LjggODEyIDEyMjcuOCA4MTBRMTIyNS44IDgwOCAxMjI1LjggODA1VjczOVExMjI1LjggNzM2IDEyMjcuOCA3MzRRMTIyOS44IDczMiAxMjMyLjcgNzMyWiIvPjxwYXRoIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNNDEzLjkgOTIwLjJRNDEzLjkgOTIxLjggNDEyLjcgOTIyLjlRNDExLjUgOTI0IDQwOS45IDkyNFE0MDguMSA5MjQgNDA3LjEgOTIyLjlRNDA2IDkyMS44IDQwNiA5MjAuMlY4ODMuOFE0MDYgODgyLjIgNDA3LjEgODgxLjFRNDA4LjMgODgwIDQxMCA4ODBRNDExLjUgODgwIDQxMi43IDg4MS4xUTQxMy45IDg4Mi4yIDQxMy45IDg4My44Wk00NTcuOSA5MjAuMlE0NTcuOSA5MjEuOCA0NTYuNyA5MjIuOVE0NTUuNSA5MjQgNDUzLjkgOTI0UTQ1Mi4yIDkyNCA0NTEuMSA5MjIuOVE0NTAgOTIxLjggNDUwIDkyMC4yVjg4My44UTQ1MCA4ODIuMiA0NTEuMiA4ODEuMVE0NTIuMyA4ODAgNDU0LjEgODgwUTQ1NS42IDg4MCA0NTYuNyA4ODEuMVE0NTcuOSA4ODIuMiA0NTcuOSA4ODMuOFpNNDk4IDg3OS45UTQ5OC45IDg3OS45IDQ5OS45IDg4MC40UTUwMC44IDg4MC45IDUwMS40IDg4MS42TDUxNi42IDkwNS4xTDUxMy41IDkwNUw1MjkuMSA4ODEuNlE1MzAuMyA4NzkuOSA1MzIuMiA4NzkuOVE1MzMuNyA4NzkuOSA1MzQuOSA4ODFRNTM2LjEgODgyLjEgNTM2LjEgODgzLjhWOTIwLjJRNTM2LjEgOTIxLjggNTM1IDkyMi45UTUzNCA5MjQgNTMyLjIgOTI0UTUzMC41IDkyNCA1MjkuNCA5MjIuOVE1MjguMyA5MjEuOCA1MjguMyA5MjAuMlY4OTAuNkw1MzAuNyA4OTEuMUw1MTcuOSA5MTAuN1E1MTcuMyA5MTEuNCA1MTYuNSA5MTEuOVE1MTUuNiA5MTIuNCA1MTQuNyA5MTIuM1E1MTMuOSA5MTIuNCA1MTMuMSA5MTEuOVE1MTIuMiA5MTEuNCA1MTEuNyA5MTAuN0w0OTkuNyA4OTEuN0w1MDEuMyA4ODguNFY5MjAuMlE1MDEuMyA5MjEuOCA1MDAuMyA5MjIuOVE0OTkuMyA5MjQgNDk3LjYgOTI0UTQ5Ni4xIDkyNCA0OTUuMSA5MjIuOVE0OTQuMSA5MjEuOCA0OTQuMSA5MjAuMlY4ODMuOFE0OTQuMSA4ODIuMiA0OTUuMiA4ODEuMVE0OTYuNCA4NzkuOSA0OTggODc5LjlaTTYyMy44IDkyNFE2MjIuMSA5MjQgNjIwLjcgOTIyLjlRNjE5LjMgOTIxLjggNjE5LjMgOTIwLjJWODgzLjhRNjE5LjMgODgyLjIgNjIwLjQgODgxLjFRNjIxLjUgODgwIDYyMy4xIDg4MEg2NDEuMlE2NDQuNSA4ODAgNjQ3LjQgODgxLjdRNjUwLjIgODgzLjUgNjUyIDg4Ni41UTY1My44IDg4OS42IDY1My44IDg5My41UTY1My44IDg5NS45IDY1Mi44IDg5OC4yUTY1MS44IDkwMC40IDY1MC4xIDkwMi4zUTY0OC41IDkwNC4xIDY0Ni40IDkwNS4xTDY0Ni41IDkwMy42UTY0OC4yIDkwNC42IDY0OS40IDkwNS45UTY1MC42IDkwNy4yIDY1MS4yIDkwOC42UTY1MS45IDkxMC4xIDY1MiA5MTEuOFE2NTIuMiA5MTMuNCA2NTIuMyA5MTQuNlE2NTIuNCA5MTUuOCA2NTIuNyA5MTYuNlE2NTMgOTE3LjQgNjUzLjggOTE3LjhRNjU1LjIgOTE4LjcgNjU1LjUgOTIwLjJRNjU1LjkgOTIxLjcgNjU0LjggOTIyLjlRNjU0LjEgOTIzLjcgNjUzLjEgOTI0UTY1MiA5MjQuMiA2NTAuOSA5MjRRNjQ5LjkgOTIzLjcgNjQ5LjIgOTIzLjRRNjQ4LjEgOTIyLjcgNjQ3IDkyMS41UTY0NiA5MjAuMyA2NDUuMyA5MTguMlE2NDQuNiA5MTYuMSA2NDQuNiA5MTIuOVE2NDQuNiA5MTEuOCA2NDQuMyA5MTAuOVE2NDMuOSA5MTAgNjQzLjIgOTA5LjNRNjQyLjUgOTA4LjcgNjQxLjQgOTA4LjNRNjQwLjQgOTA4IDYzOC45IDkwOEg2MjYuMkw2MjcuMiA5MDYuNVY5MjAuMlE2MjcuMiA5MjEuOCA2MjYuMyA5MjIuOVE2MjUuNCA5MjQgNjIzLjggOTI0Wk02MjYuMyA5MDEuNUg2NDAuOVE2NDIuMSA5MDEuNSA2NDMuMSA5MDAuNVE2NDQuMiA4OTkuNCA2NDQuOSA4OTcuNlE2NDUuNiA4OTUuOCA2NDUuNiA4OTMuN1E2NDUuNiA4OTAuOSA2NDQuMSA4ODkuMVE2NDIuNiA4ODcuMiA2NDAuOSA4ODcuMkg2MjYuNEw2MjcuMiA4ODUuMlY5MDNaTTczNC41IDkwMlE3MzQuNSA5MDYuNyA3MzIuOSA5MTAuOFE3MzEuMyA5MTQuOSA3MjguNSA5MThRNzI1LjYgOTIxLjEgNzIxLjcgOTIyLjlRNzE3LjggOTI0LjYgNzEzLjEgOTI0LjZRNzA4LjUgOTI0LjYgNzA0LjYgOTIyLjlRNzAwLjcgOTIxLjEgNjk3LjggOTE4UTY5NC45IDkxNC45IDY5My40IDkxMC44UTY5MS44IDkwNi43IDY5MS44IDkwMlE2OTEuOCA4OTcuMyA2OTMuNCA4OTMuMlE2OTQuOSA4ODkuMSA2OTcuOCA4ODZRNzAwLjcgODgyLjkgNzA0LjYgODgxLjFRNzA4LjUgODc5LjQgNzEzLjEgODc5LjRRNzE3LjggODc5LjQgNzIxLjcgODgxLjFRNzI1LjYgODgyLjkgNzI4LjUgODg2UTczMS4zIDg4OS4xIDczMi45IDg5My4yUTczNC41IDg5Ny4zIDczNC41IDkwMlpNNzI2LjMgOTAyUTcyNi4zIDg5Ny44IDcyNC42IDg5NC40UTcyMi45IDg5MC45IDcyMCA4ODguOVE3MTcgODg2LjkgNzEzLjEgODg2LjlRNzA5LjIgODg2LjkgNzA2LjMgODg4LjlRNzAzLjMgODkwLjkgNzAxLjYgODk0LjNRNzAwIDg5Ny43IDcwMCA5MDJRNzAwIDkwNi4yIDcwMS42IDkwOS42UTcwMy4zIDkxMy4xIDcwNi4zIDkxNS4xUTcwOS4yIDkxNy4xIDcxMy4xIDkxNy4xUTcxNyA5MTcuMSA3MjAgOTE1LjFRNzIyLjkgOTEzLjEgNzI0LjYgOTA5LjZRNzI2LjMgOTA2LjIgNzI2LjMgOTAyWk03NzQuNyA4ODBRNzc2LjIgODgwIDc3Ny40IDg4MS4xUTc3OC41IDg4Mi4yIDc3OC41IDg4My44VjkyMC4yUTc3OC41IDkyMS44IDc3Ny4zIDkyMi45UTc3Ni4xIDkyNCA3NzQuNiA5MjRRNzcyLjggOTI0IDc3MS43IDkyMi45UTc3MC43IDkyMS44IDc3MC43IDkyMC4yVjg4My44UTc3MC43IDg4Mi4yIDc3MS44IDg4MS4xUTc3Mi45IDg4MCA3NzQuNyA4ODBaTTgwMi41IDg4MFE4MDQuMyA4ODAgODA1LjQgODgxLjFRODA2LjQgODgyLjIgODA2LjQgODgzLjhWOTIwLjJRODA2LjQgOTIxLjggODA1LjMgOTIyLjlRODA0LjIgOTI0IDgwMi40IDkyNFE4MDAuOSA5MjQgNzk5LjcgOTIyLjlRNzk4LjYgOTIxLjggNzk4LjYgOTIwLjJWODgzLjhRNzk4LjYgODgyLjIgNzk5LjggODgxLjFRODAxIDg4MCA4MDIuNSA4ODBaTTc3NC41IDg5OC4zSDgwMi41VjkwNS41SDc3NC41Wk04NjAuMyA5MjRRODU4LjYgOTI0IDg1Ny40IDkyMi45UTg1Ni4zIDkyMS44IDg1Ni4zIDkyMC4yVjg4My43SDg2NC41VjkyMC4yUTg2NC41IDkyMS44IDg2My4zIDkyMi45UTg2Mi4xIDkyNCA4NjAuMyA5MjRaTTg0Ni40IDg4Ny4yUTg0NC44IDg4Ny4yIDg0My43IDg4Ni4yUTg0Mi42IDg4NS4yIDg0Mi42IDg4My42UTg0Mi42IDg4MS45IDg0My43IDg4MVE4NDQuOCA4ODAgODQ2LjQgODgwSDg3NC4zUTg3NiA4ODAgODc3LjEgODgxUTg3OC4yIDg4MiA4NzguMiA4ODMuNlE4NzguMiA4ODUuMyA4NzcuMSA4ODYuM1E4NzYgODg3LjIgODc0LjMgODg3LjJaTTkzNC42IDg4OS45IDkyMSA5MjEuOFE5MjAuNiA5MjMgOTE5LjcgOTIzLjdROTE4LjcgOTI0LjMgOTE3LjcgOTI0LjNROTE2IDkyNC4zIDkxNS4yIDkyMy40UTkxNC4zIDkyMi40IDkxNC4zIDkyMVE5MTQuMyA5MjAuNSA5MTQuNSA5MTkuOUw5MzAuMiA4ODIuM1E5MzAuNyA4ODEgOTMxLjcgODgwLjNROTMyLjggODc5LjYgOTM0IDg3OS43UTkzNS4xIDg3OS43IDkzNi4xIDg4MC40UTkzNyA4ODEuMSA5MzcuNSA4ODIuM0w5NTIuOSA5MTkuMVE5NTMuMyA5MTkuOSA5NTMuMyA5MjAuNlE5NTMuMyA5MjIuMyA5NTIuMiA5MjMuM1E5NTEuMSA5MjQuMyA5NDkuNyA5MjQuM1E5NDguNiA5MjQuMyA5NDcuNyA5MjMuNlE5NDYuOCA5MjIuOSA5NDYuMyA5MjEuN0w5MzIuOCA4OTAuMlpNOTIzIDkxNC4xIDkyNi40IDkwNi45SDk0My40TDk0NC42IDkxNC4xWk0xMDE5LjcgOTI0UTEwMTggOTI0IDEwMTYuOSA5MjIuNkwxMDAyLjQgOTAzLjRMMTAwOC4xIDg5Ny42TDEwMjMuMSA5MTcuNVExMDI0IDkxOC43IDEwMjQgOTIwUTEwMjQgOTIxLjggMTAyMi43IDkyMi45UTEwMjEuNCA5MjQgMTAxOS43IDkyNFpNMTAyMC41IDg3OS43UTEwMjIgODc5LjcgMTAyMyA4ODAuOVExMDIzLjkgODgyLjEgMTAyMy45IDg4My40UTEwMjMuOSA4ODQuNyAxMDIyLjggODg1LjhMOTk2LjUgOTExLjFMOTk2LjIgOTAyLjFMMTAxNy40IDg4MS4xUTEwMTguOCA4NzkuNyAxMDIwLjUgODc5LjdaTTk5My4zIDkyNFE5OTEuNiA5MjQgOTkwLjUgOTIyLjlROTg5LjQgOTIxLjggOTg5LjQgOTIwLjJWODgzLjhROTg5LjQgODgyLjIgOTkwLjYgODgxLjFROTkxLjcgODgwIDk5My41IDg4MFE5OTUuMiA4ODAgOTk2LjIgODgxLjFROTk3LjMgODgyLjIgOTk3LjMgODgzLjhWOTIwLjJROTk3LjMgOTIxLjggOTk2LjIgOTIyLjlROTk1LjEgOTI0IDk5My4zIDkyNFoiLz48cGF0aCBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTE1MiA5MDJIMjk4TTExMjIgOTAySDEyNzAiLz48L3N2Zz4=" alt="IT Committee, IIM Rohtak">
     <h1 class="sr">Log in</h1>
-    <p>Claim back what you spent, and see what you owe the fund.</p>
+    <p>The official website of the IT Committee, IIM Rohtak.</p>
     <form id="f-email" novalidate>
       <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email" required></div>
       <p class="err" role="alert"></p>
@@ -191,8 +210,8 @@ dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;mar
 </div>
 
 <div id="app" hidden>
-  <div class="night">
-    <header><div class="wrap"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQzMiA3MiA2NDAgNjQwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTQ5NCAxOTYgVjU2Mk01NjQuNyAxNzcuMyBMNTM2IDIwNiBWNjEyIFE1MzYgNjI0IDU0OCA2MjQgSDU2Mk01OTkgMjEyIEw1NzggMjM0IFY2MDhNNjUyIDE2MCBIMTAwMk02NzIgMTk4IEg5NTYgTDk3NyAyMTcgSDk5NE05NDYgMjM0IEg2OTIgUTY4NCAyMzQgNjc4IDI0MCBMNjYyIDI1NiBRNjU0IDI3MCA2NzIgMjcwIEg3ODggUTgwMCAyNzAgODAwIDI4MiBWNjEyIFE4MDAgNjI0IDgxMiA2MjQgSDgzNE05NTYgMjcwIEg4NjEgUTg0OSAyNzAgODQ5IDI4MiBWNTYyTTc1MCAzMzQgVjYwOCIvPjxjaXJjbGUgY3g9IjQ5NCIgY3k9IjE4MCIgcj0iMTgiLz48Y2lyY2xlIGN4PSI0OTQiIGN5PSI1NzgiIHI9IjE4Ii8+PGNpcmNsZSBjeD0iNTc2IiBjeT0iMTY2IiByPSIxOCIvPjxjaXJjbGUgY3g9IjU3OCIgY3k9IjYyNCIgcj0iMTgiLz48Y2lyY2xlIGN4PSIxMDE4IiBjeT0iMTYwIiByPSIxOCIvPjxjaXJjbGUgY3g9IjEwMTAiIGN5PSIyMTciIHI9IjE4Ii8+PGNpcmNsZSBjeD0iOTcyIiBjeT0iMjcwIiByPSIxOCIvPjxjaXJjbGUgY3g9Ijg0OSIgY3k9IjU3OCIgcj0iMTgiLz48Y2lyY2xlIGN4PSI3NTAiIGN5PSIzMTgiIHI9IjE4Ii8+PGNpcmNsZSBjeD0iNzUwIiBjeT0iNjI0IiByPSIxOCIvPjwvZz48L3N2Zz4=" alt=""><b>IT Committee</b><nav id="nav" aria-label="Pages"></nav></div></header>
+  <div class="night" id="night">
+    <header><div class="wrap"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQzMiA3MiA2NDAgNjQwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTQ5NCAxOTYgVjU2Mk01NjQuNyAxNzcuMyBMNTM2IDIwNiBWNjEyIFE1MzYgNjI0IDU0OCA2MjQgSDU2Mk01OTkgMjEyIEw1NzggMjM0IFY2MDhNNjUyIDE2MCBIMTAwMk02NzIgMTk4IEg5NTYgTDk3NyAyMTcgSDk5NE05NDYgMjM0IEg2OTIgUTY4NCAyMzQgNjc4IDI0MCBMNjYyIDI1NiBRNjU0IDI3MCA2NzIgMjcwIEg3ODggUTgwMCAyNzAgODAwIDI4MiBWNjEyIFE4MDAgNjI0IDgxMiA2MjQgSDgzNE05NTYgMjcwIEg4NjEgUTg0OSAyNzAgODQ5IDI4MiBWNTYyTTc1MCAzMzQgVjYwOCIvPjxjaXJjbGUgY3g9IjQ5NCIgY3k9IjE4MCIgcj0iMTgiLz48Y2lyY2xlIGN4PSI0OTQiIGN5PSI1NzgiIHI9IjE4Ii8+PGNpcmNsZSBjeD0iNTc2IiBjeT0iMTY2IiByPSIxOCIvPjxjaXJjbGUgY3g9IjU3OCIgY3k9IjYyNCIgcj0iMTgiLz48Y2lyY2xlIGN4PSIxMDE4IiBjeT0iMTYwIiByPSIxOCIvPjxjaXJjbGUgY3g9IjEwMTAiIGN5PSIyMTciIHI9IjE4Ii8+PGNpcmNsZSBjeD0iOTcyIiBjeT0iMjcwIiByPSIxOCIvPjxjaXJjbGUgY3g9Ijg0OSIgY3k9IjU3OCIgcj0iMTgiLz48Y2lyY2xlIGN4PSI3NTAiIGN5PSIzMTgiIHI9IjE4Ii8+PGNpcmNsZSBjeD0iNzUwIiBjeT0iNjI0IiByPSIxOCIvPjwvZz48L3N2Zz4=" alt=""><b>IT Committee</b><nav id="nav" aria-label="Pages"></nav><button class="btn out" data-act="logout">Log out</button></div></header>
     <div class="ghost" id="word" aria-hidden="true"></div>
     <div class="wrap" id="top"></div>
   </div>
@@ -264,7 +283,7 @@ let loads = 0;
 async function load() {
   const n = ++loads, fresh = await call('boot');
   if (n !== loads || !token) return;              // a newer load has started, or they logged out meanwhile
-  S = fresh; books = null; draw(); show('app');
+  S = fresh; books = null; show('app'); draw();
 }
 
 /* ---------- pages ---------- */
@@ -290,25 +309,92 @@ function draw() {
   $('nav').innerHTML = Object.entries(PAGES).filter(([, p]) => p.tab && (!p.boss || boss())).map(([k, p]) =>
     `<button data-go="${k}"${k === (P.under || page) ? ' aria-current="page"' : ''}>${p.tab}${badge[k] ? ' (' + badge[k] + ')' : ''}</button>`).join('');
   $('word').textContent = P.word;
-  $('top').className = 'wrap ' + (page === 'home' ? 'hero' : 'band');
-  $('top').innerHTML = page === 'home' ? hero() : `<h1>${P.tab || P.title}</h1>${P.btn || ''}`;
+  const home = page === 'home';
+  $('night').classList.toggle('cubed', home); $('word').hidden = home;
+  $('top').className = 'wrap ' + (home ? 'track' : 'band');
+  $('top').innerHTML = home ? cube() : `<h1>${P.tab || P.title}</h1>${P.btn || ''}`;
   $('body').innerHTML = P.body();
+  if (home) readyCube();
   if (page === 'new') readyNew();
   if (page === 'call') readyCall();
   if (page === 'books') readyBooks();
   showQr(); showPics();
 }
-const go = p => { page = p; editing = ''; draw(); scrollTo(0, 0); $('nav').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' }); };
+const go = p => { page = p; editing = ''; rest = 0; draw(); scrollTo(0, 0); $('nav').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' }); };
 
 const owed = () => S.dues.filter(d => d.left > 0 && !d.sent).reduce((t, d) => t + d.left, 0);
-function hero() {
-  const n = boss() ? S.all.filter(c => c.status === 'pending').length : 0, k = boss() ? toConfirm() : 0, coming = S.mine.reduce((t, c) => t + c.left, 0);
-  const lines = [n ? plural(n, 'claim is', 'claims are') + ' waiting for your approval.' : '', k ? plural(k, 'payment needs', 'payments need') + ' confirming.' : '',
-    owed() ? 'You owe the fund ' + rs(owed()) + '.' : '', coming ? rs(coming) + ' is approved and coming to you.' : ''].filter(Boolean);
-  return `<div><h1>Hi ${esc(S.user.name.split(' ')[0])}</h1><p>${lines.join(' ') || 'You are all settled. Nothing to pay and nothing pending.'}</p>
-    <div class="acts">${n ? '<button class="btn go" data-go="review">Review claims</button>' : k ? '<button class="btn go" data-go="funds">Confirm payments</button>' : '<button class="btn go" data-go="new">New claim</button>'}${n || k ? '<button class="btn" data-go="new">New claim</button>' : ''}${owed() ? '<button class="btn" data-go="pay">Pay what I owe</button>' : ''}</div></div>
-    <div class="slab"><img src="${document.querySelector('#login img').src}" alt=""></div>`;
+const art = (d, dots, extra = '') => `<svg viewBox="0 0 240 150" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/>${extra}<g stroke="#1fb4ee">${dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join('')}</g></svg>`;
+const ART = {
+  review: art('M82 32h60M82 32v86h76V70M100 72l18 20 48-58M82 56H52V35M82 98H40M158 100h32v18', [[52, 30], [35, 98], [190, 123]]),
+  funds: art('M80 118V84h22v34zM109 118V56h22v62zM138 118V30h22v88zM60 118h120M91 84V55H60M160 48h34V70', [[55, 55], [194, 75]]),
+  books: art('M120 42c-14-12-34-14-56-12v80c22-2 42 0 56 12 14-12 34-14 56-12V30c-22-2-42 0-56 12zM120 42v80M80 52h22M80 70h22M138 52h22M138 70h22M64 88H40V68M176 52h24', [[40, 63], [205, 52]]),
+  people: art('M120 74c-17 0-29 12-29 32v14h58v-14c0-20-12-32-29-32zM76 104c0-14-7-22-20-22s-21 8-21 22v10h32M164 104c0-14 7-22 20-22s21 8 21 22v10h-32M120 28V12', [[120, 7]], '<circle cx="120" cy="50" r="17"/><circle cx="56" cy="64" r="12"/><circle cx="184" cy="64" r="12"/>'),
+  claims: art('M86 18h68v114l-11.3-10-11.3 10-11.4-10-11.3 10-11.4-10L86 132zM102 44h36M102 64h36M102 84h18M86 48H56V30M154 72h34v24M86 100H46', [[56, 25], [188, 101], [41, 100]]),
+  pay: art('M104 50h34M104 66h34M106 50c30-2 30 32 0 32h-2l28 28M74 78H44V58M166 60h30M120 124v18', [[44, 53], [201, 60]], '<circle cx="120" cy="78" r="46"/>'),
+  legacy: art('M92 22h56v34c0 20-12 32-28 32S92 76 92 56zM92 32H70c0 20 8 30 24 32M148 32h22c0 20-8 30-24 32M120 88v22M98 126h44l-6-16h-32zM70 126H44v-20M142 126h54V92', [[44, 101], [196, 87]]),
+  account: art('M88 116c4-20 16-28 32-28s28 8 32 28M66 72H38V50M174 90h30v20', [[38, 45], [204, 115]], '<circle cx="120" cy="76" r="54"/><circle cx="120" cy="62" r="17"/>')
+};
+function faces() {
+  const B = boss(), n = B ? S.all.filter(c => c.status === 'pending').length : 0, k = B ? toConfirm() : 0, coming = S.mine.reduce((t, c) => t + c.left, 0), owe = owed(), waiting = S.mine.filter(c => c.status === 'pending').length;
+  const lines = [n ? plural(n, 'claim is', 'claims are') + ' waiting for your approval.' : '', k ? plural(k, 'payment needs', 'payments need') + ' confirming.' : '', owe ? 'You owe the fund ' + rs(owe) + '.' : '', coming ? rs(coming) + ' is approved and coming to you.' : ''].filter(Boolean);
+  const live = B ? S.funds.filter(f => f.balance !== null) : [], noMail = B ? S.people.filter(p => !p.email).length : 0;
+  return [
+    { word: 'IT Com', art: `<img src="${document.querySelector('#login img').src}" alt="">`, t: 'Hi ' + S.user.name.split(' ')[0], p: lines.join(' ') || 'You are all settled. Nothing to pay and nothing pending.', b: [['New claim', 'new']] },
+    ...(B ? [
+      { word: 'Approve', art: ART.review, t: n ? plural(n, 'claim', 'claims') + ' to approve' : 'Nothing to approve', p: 'See the bill, pick the fund, then approve or reject.', b: [['Open approvals', 'review']] },
+      { word: 'Funds', art: ART.funds, t: live.length ? rs(live.reduce((t, f) => t + f.balance, 0)) + ' in ' + plural(live.length, 'fund', 'funds') : 'Funds', p: k ? plural(k, 'payment needs', 'payments need') + ' confirming.' : 'Collect money from everyone and see who has paid.', b: [['Open funds', 'funds']] },
+      { word: 'Books', art: ART.books, t: 'Every rupee, in and out', p: 'The full record of all your funds, ready to search or download.', b: [['Open books', 'books']] },
+      { word: 'People', art: ART.people, t: plural(S.people.length - noMail, 'person', 'people') + ' can log in', p: noMail ? plural(noMail, 'person still needs', 'people still need') + ' an email.' : 'Add someone, change an email or remove access.', b: [['Open people', 'people']] }] : []),
+    { word: 'Claims', art: ART.claims, t: waiting ? plural(waiting, 'claim', 'claims') + ' waiting' : 'Claim back what you spent', p: 'Send the bill and follow it until the money reaches you.', b: [['Open my claims', 'claims']] },
+    { word: 'Pay', art: ART.pay, t: owe ? rs(owe) + ' to pay' : 'Nothing to pay', p: owe ? 'Scan and pay, or even it out with your approved claims.' : 'When a fund is called, your share shows up here.', b: [['Open my payments', 'pay']] },
+    { word: 'Legacy', art: ART.legacy, t: 'What we have built', p: 'Tournaments, quizzes and knowledge sessions from the year gone by.', b: [['See our legacy', 'legacy']] },
+    { word: 'You', art: ART.account, t: S.user.upi ? 'Your account' : 'Add your UPI ID', p: S.user.upi ? 'Your UPI ID, mobile number and login.' : 'So your money knows where to go.', b: [['Open account', 'account']] }];
 }
+let F = [];
+function cube() {
+  F = faces();
+  return F.map((f, i) => `<div class="stop" style="top:${i * 80}svh"></div>`).join('') + `<div class="stage">${F.map(f => `<div class="ghost" aria-hidden="true">${f.word}</div>`).join('')}<div class="glow"></div>
+    <div class="box">${F.map((f, i) => `<section class="face" data-face="${i}"><div class="art">${f.art}</div><div class="say">${i ? '<h2>' : '<h1 class="h">'}${esc(f.t)}${i ? '</h2>' : '</h1>'}<p>${esc(f.p)}</p><div class="acts">${f.b.map(([t, g]) => `<button class="btn go" data-go="${g}">${t}</button>`).join('')}</div></div></section>`).join('')}</div>
+    <div class="dots" role="group" aria-label="Sections">${F.map((f, i) => `<button data-face-to="${i}" aria-label="${esc(f.t)}"><i></i></button>`).join('')}<button data-face-to="${F.length}" aria-label="Skip to my claims and payments"><svg viewBox="0 0 14 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6 6-6"/></svg></button></div></div>`;
+}
+/* One stop is 80% of a screen. Scroll position decides the angle, so the box follows the finger or wheel exactly. */
+const step = () => (document.querySelector('.stage')?.offsetHeight || innerHeight) * .8;
+const topOf = () => $('night').getBoundingClientRect().top + scrollY;
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+function readyCube() {
+  $('night').style.setProperty('--head', document.querySelector('header').offsetHeight + 'px');
+  $('top').style.height = `calc(${(F.length - 1) * 80}svh + 100svh)`;
+  roll();
+}
+function roll() {
+  const box = document.querySelector('.box'); if (!box) return;
+  const max = F.length - 1; let p = Math.min(max, Math.max(0, (scrollY - topOf()) / step()));
+  const near = Math.round(p); let off = p - near; if (Math.abs(off) < .02) off = 0;
+  // rest a little on each face, then turn. Faces turn one by one: a parent turned edge-on would swallow their clicks
+  p = still.matches || !off ? near : near + Math.sign(off) * Math.pow(Math.min(1, Math.abs(off) * 2), 1.7) / 2;
+  const h = box.offsetHeight / 2, turn = Math.abs(p - Math.round(p)) * 2;
+  document.querySelector('.glow').style.transform = `scale(${.86 - turn * .02}, ${.9 + turn * .05})`;
+  box.childNodes.forEach((f, i) => {
+    const d = Math.abs(p - i), on = d < 1;
+    f.style.visibility = on ? 'visible' : 'hidden';
+    if (on) { f.style.transform = p === i ? 'none' : `translateZ(${-h}px) rotateX(${(p - i) * 90}deg) translateZ(${h}px)`; f.style.setProperty('--dim', (d * .75).toFixed(3)); }
+    f.inert = i !== near;
+  });
+  document.querySelectorAll('.stage .ghost').forEach((g, i) => { const d = i - p, a = Math.max(0, 1 - Math.abs(d) * 1.6); g.style.opacity = a * .62; g.style.transform = `translateY(${d * 45}%)`; g.style.visibility = a ? 'visible' : 'hidden'; });
+  document.querySelectorAll('.dots button').forEach((b, i) => i === near ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+}
+let rolling = 0;
+const queueRoll = () => { rolling ||= requestAnimationFrame(() => { rolling = 0; roll(); }); };
+addEventListener('scroll', queueRoll, { passive: true });
+/* When scrolling stops mid-turn, finish the turn in the direction the person was going. (CSS scroll snap drags a mouse wheel back.) */
+let rest = 0;
+addEventListener('scrollend', () => {
+  if (!S || page !== 'home' || still.matches) return;
+  const max = F.length - 1, at = Math.min(max, Math.max(0, (scrollY - topOf()) / step())), near = Math.round(at), d = at - rest;
+  if (at === 0 || at === max || Math.abs(at - near) < .01) { rest = near; return; }
+  scrollTo({ top: topOf() + (Math.abs(d) < .06 ? rest : d > 0 ? Math.ceil(at) : Math.floor(at)) * step(), behavior: 'smooth' });
+});
+addEventListener('resize', () => { if (S && page === 'home') { readyCube(); } });
 const upiNudge = () => S.user.upi ? '' : `<p>Add your UPI ID so ${boss() ? 'members know where to send fund money' : esc(S.payTo.name) + ' knows where to send your money'}. <button class="link" data-go="account" style="padding:0">Add UPI ID</button></p>`;
 function pageHome() {
   const open = S.dues.filter(d => d.left > 0), recent = S.mine.slice(0, 3);
@@ -560,6 +646,7 @@ $('app').onclick = e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
   const d = b.dataset, act = (label, action, body, done) => busy(b, label, async () => { const r = await call(action, body); await load(); toast(done(r)); });
   if (d.id) openClaim(d.id);
+  else if (d.faceTo) scrollTo({ top: +d.faceTo < F.length ? topOf() + d.faceTo * step() : $('body').getBoundingClientRect().top + scrollY - 60, behavior: still.matches ? 'auto' : 'smooth' });
   else if (d.go) go(d.go);
   else if (d.poster) openPoster(d.poster);
   else if (d.filter) { filter = d.filter; draw(); }
