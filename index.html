@@ -463,23 +463,25 @@ const boss = () => S.user.role === 'approver';
 const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 const PAGES = {
   home: { tab: 'Home', word: 'IT Com', body: pageHome },
-  claims: { tab: 'My claims', word: 'Claims', body: pageClaims, btn: '<button class="btn go" data-go="new">New claim</button>' },
-  new: { title: 'New claim', word: 'Claim', body: pageNew, under: 'claims' },
-  pay: { tab: 'My payments', word: 'Pay', body: pagePay },
+  claims: { tab: 'My claims', word: 'Claims', body: pageClaims, own: 1, btn: '<button class="btn go" data-go="new">New claim</button>' },
+  new: { title: 'New claim', word: 'Claim', body: pageNew, own: 1, under: 'claims' },
+  pay: { tab: 'My payments', word: 'Pay', body: pagePay, own: 1 },
   review: { tab: 'Approvals', word: 'Approve', body: pageReview, boss: 1, btn: '<button class="btn" data-act="refresh">Refresh</button>' },
   funds: { tab: 'Funds', word: 'Funds', body: pageFunds, boss: 1, btn: '<button class="btn go" data-go="call">Collect money</button>' },
   call: { title: 'Collect money', word: 'Collect', body: pageCall, boss: 1, under: 'funds' },
   team: { tab: 'Team', word: 'Team', body: pageTeam },
   events: { tab: 'Events', word: 'Events', body: pageEvents, boss: 1 },
-  people: { tab: 'People', word: 'People', body: pagePeople, boss: 1 },
   legacy: { tab: 'Legacy', word: 'Legacy', body: pageLegacy },
-  account: { tab: 'Account', word: 'Account', body: pageAccount }
+  account: { tab: 'Account', word: 'Account', body: pageAccount },
+  people: { title: 'People', word: 'People', body: pagePeople, boss: 1, under: 'account', btn: '<button class="btn" data-go="account">Back to account</button>' }
 };
+/* The admin account only runs the site. Claims and dues belong to people, so those pages are not in it. */
+const mayOpen = p => boss() ? !p.own : !p.boss;
 const toConfirm = () => S.collections.flatMap(c => c.dues).filter(d => d.sent).length;
 function draw() {
-  if (!PAGES[page] || (PAGES[page].boss && !boss())) page = 'home';
+  if (!PAGES[page] || !mayOpen(PAGES[page])) page = 'home';
   const P = PAGES[page], badge = !boss() ? {} : { review: S.all.filter(c => c.status === 'pending').length, funds: toConfirm() };
-  $('nav').innerHTML = Object.entries(PAGES).filter(([, p]) => p.tab && (!p.boss || boss())).map(([k, p]) =>
+  $('nav').innerHTML = Object.entries(PAGES).filter(([, p]) => p.tab && mayOpen(p)).map(([k, p]) =>
     `<button data-go="${k}"${k === (P.under || page) ? ' aria-current="page"' : ''}>${p.tab}${badge[k] ? ' (' + badge[k] + ')' : ''}</button>`).join('') + '<button class="last" data-act="logout">Log out</button>';
   $('word').textContent = P.word;
   const home = page === 'home';
@@ -512,24 +514,24 @@ function faces() {
   const lines = [n ? plural(n, 'claim is', 'claims are') + ' waiting for your approval.' : '', k ? plural(k, 'payment needs', 'payments need') + ' confirming.' : '', owe ? 'You owe the fund ' + rs(owe) + '.' : '', coming ? rs(coming) + ' is approved and coming to you.' : ''].filter(Boolean);
   const live = B ? S.funds.filter(f => f.balance !== null) : [], noMail = B ? S.people.filter(p => !p.email).length : 0;
   return [
-    { word: 'IT Com', art: `<img src="${document.querySelector('#login img').src}" alt="">`, t: 'Hi ' + (S.nicks?.[S.user.name] || S.user.name.split(' ')[0]), p: lines.join(' ') || 'You are all settled. Nothing to pay and nothing pending.', b: [['New claim', 'new']] },
+    { word: 'IT Com', art: `<img src="${document.querySelector('#login img').src}" alt="">`, t: 'Hi ' + (S.nicks?.[S.user.name] || S.user.name.split(' ')[0]), p: lines.join(' ') || (B ? 'Nothing needs you right now.' : 'You are all settled. Nothing to pay and nothing pending.'), b: [B ? ['Open approvals', 'review'] : ['New claim', 'new']] },
     ...(B ? [
       { word: 'Approve', art: ART.review, t: n ? plural(n, 'claim', 'claims') + ' to approve' : 'Nothing to approve', p: 'See the bill, pick the fund, then approve or reject.', b: [['Open approvals', 'review']] },
       { word: 'Funds', art: ART.funds, t: live.length ? rs(live.reduce((t, f) => t + f.balance, 0)) + ' in ' + plural(live.length, 'fund', 'funds') : 'Funds', p: k ? plural(k, 'payment needs', 'payments need') + ' confirming.' : 'Collect money, see who has paid and check every rupee in and out.', b: [['Open funds', 'funds']] },
-      { word: 'Events', art: ART.events, t: 'What is coming up', p: 'Add an event and it shows on the public website.', b: [['Open events', 'events']] },
-      { word: 'People', art: ART.people, t: plural(S.people.length - noMail, 'person', 'people') + ' can log in', p: noMail ? plural(noMail, 'person still needs', 'people still need') + ' an email.' : 'Add someone, change an email or remove access.', b: [['Open people', 'people']] }] : []),
+      { word: 'Events', art: ART.events, t: 'What is coming up', p: 'Add an event and it shows on the public website.', b: [['Open events', 'events']] }] : [
     { word: 'Claims', art: ART.claims, t: waiting ? plural(waiting, 'claim', 'claims') + ' waiting' : 'Claim back what you spent', p: 'Send the bill and follow it until the money reaches you.', b: [['Open my claims', 'claims']] },
-    { word: 'Pay', art: ART.pay, t: owe ? rs(owe) + ' to pay' : 'Nothing to pay', p: owe ? 'Scan and pay, or even it out with your approved claims.' : 'When a fund is called, your share shows up here.', b: [['Open my payments', 'pay']] },
+    { word: 'Pay', art: ART.pay, t: owe ? rs(owe) + ' to pay' : 'Nothing to pay', p: owe ? 'Scan and pay, or even it out with your approved claims.' : 'When a fund is called, your share shows up here.', b: [['Open my payments', 'pay']] }]),
     { word: 'Team', art: ART.people, t: 'Reach anyone on the team', p: 'The number and email of every committee member.', b: [['Open team', 'team']] },
     { word: 'Legacy', art: ART.legacy, t: 'What we have built', p: 'Tournaments, quizzes and knowledge sessions from the year gone by.', b: [['See our legacy', 'legacy']] },
-    { word: 'You', art: ART.account, t: S.user.upi || S.user.qr ? 'Your account' : 'Add your UPI ID or QR code', p: S.user.upi || S.user.qr ? 'Your UPI ID, QR code, mobile number and login.' : 'So your money knows where to go.', b: [['Open account', 'account']] }];
+    B ? { word: 'You', art: ART.account, t: 'Account and people', p: plural(S.people.length - noMail, 'person', 'people') + ' can log in.' + (noMail ? ' ' + plural(noMail, 'person still needs', 'people still need') + ' an email.' : ''), b: [['Open account', 'account'], ['Open people', 'people']] }
+      : { word: 'You', art: ART.account, t: S.user.upi || S.user.qr ? 'Your account' : 'Add your UPI ID or QR code', p: S.user.upi || S.user.qr ? 'Your UPI ID, QR code, mobile number and login.' : 'So your money knows where to go.', b: [['Open account', 'account']] }];
 }
 let F = [];
 function cube() {
   F = faces();
   return F.map((f, i) => `<div class="stop" style="top:${i * 80}svh"></div>`).join('') + `<div class="stage">${F.map(f => `<div class="ghost" aria-hidden="true">${f.word}</div>`).join('')}<div class="glow"></div>
     <div class="box">${F.map((f, i) => `<section class="face" data-face="${i}"><div class="art">${f.art}</div><div class="say">${i ? '<h2>' : '<h1 class="h">'}${esc(f.t)}${i ? '</h2>' : '</h1>'}<p>${esc(f.p)}</p><div class="acts">${f.b.map(([t, g]) => `<button class="btn go" data-go="${g}">${t}</button>`).join('')}</div></div></section>`).join('')}</div>
-    <div class="dots" role="group" aria-label="Sections">${F.map((f, i) => `<button data-face-to="${i}" aria-label="${esc(f.t)}"><i></i></button>`).join('')}<button data-face-to="${F.length}" aria-label="Skip to my claims and payments"><svg viewBox="0 0 14 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6 6-6"/></svg></button></div></div>`;
+    <div class="dots" role="group" aria-label="Sections">${F.map((f, i) => `<button data-face-to="${i}" aria-label="${esc(f.t)}"><i></i></button>`).join('')}<button data-face-to="${F.length}" aria-label="${boss() ? 'Skip to what needs you' : 'Skip to my claims and payments'}"><svg viewBox="0 0 14 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6 6-6"/></svg></button></div></div>`;
 }
 /* One stop is 80% of a screen. Scroll position decides the angle, so the box follows the finger or wheel exactly. */
 const step = () => (document.querySelector('.stage')?.offsetHeight || innerHeight) * .8;
@@ -572,6 +574,12 @@ addEventListener('resize', () => { if (S && page === 'home') { readyCube(); } })
 const nick = n => S.nicks?.[n] || n;
 const upiNudge = () => S.user.upi || S.user.qr ? '' : `<p>Add your UPI ID or QR code so ${boss() ? 'members know where to send fund money' : esc(S.payTo.name) + ' knows where to send your money'}. <button class="link" data-go="account" style="padding:0">Add it now</button></p>`;
 function pageHome() {
+  if (boss()) {
+    const wait = S.all.filter(c => c.status === 'pending').reverse(), paid = S.collections.flatMap(c => c.dues.filter(d => d.sent).map(d => ({ ...d, title: c.title })));
+    return `${upiNudge()}<div class="cols"><section class="stack"><h2>To approve</h2>${wait.length ? list(wait.slice(0, 3), true) : '<div class="empty">No claims are waiting for you.</div>'}
+      ${wait.length > 3 ? '<button class="link" data-go="review">See all claims to approve</button>' : ''}</section>
+      <section class="stack"><h2>To confirm</h2>${paid.length ? `<ul class="rows">${paid.map(d => `<li><div><strong>${esc(nick(d.name))}</strong><br><span class="hint">${esc(d.title)}, says paid on ${day(d.sent.date)}</span></div><span class="num">${rs(d.left)}</span></li>`).join('')}</ul><div><button class="btn go" data-go="funds">Open funds</button></div>` : '<div class="empty">No payments are waiting to be confirmed.</div>'}</section></div>`;
+  }
   const open = S.dues.filter(d => d.left > 0), recent = S.mine.slice(0, 3);
   return `${upiNudge()}<div class="cols"><section class="stack"><h2>My claims</h2>${recent.length ? list(recent) : '<div class="empty">No claims yet. Keep the bill when you buy something for the committee, then send it here.</div>'}
     ${S.mine.length > 3 ? '<button class="link" data-go="claims">See all my claims</button>' : ''}</section>
@@ -616,7 +624,7 @@ function pagePay() {
   return (S.canOffset ? `<div class="offset"><p><strong>${rs(S.canOffset)} of your approved claims can cover this.</strong><br>Even it out and you only pay what is left.</p><button class="btn go" data-act="even">Even out ${rs(S.canOffset)}</button></div>` : '') +
     (S.payTo.qr || S.payTo.upi || open.length ? payTo() : '') +
     (open.length ? `<div class="stack">${open.map(d => `<section class="due"><div><h3>${esc(d.title)}</h3><p class="hint">${dueState(d)}</p></div><p class="big">${rs(d.left)}</p>${d.sent ? '' :
-      boss() ? '<p>Confirm your own payment under Funds.</p>' : `<div class="payrow"><div><label for="ref-${d.id}">UPI reference (optional)</label><input id="ref-${d.id}" maxlength="40" autocomplete="off"></div><button class="btn go" data-sent="${d.id}">I have paid ${rs(d.left)}</button></div>`}</section>`).join('')}</div>` : '<div class="empty">Nothing to pay right now.</div>') +
+      `<div class="payrow"><div><label for="ref-${d.id}">UPI reference (optional)</label><input id="ref-${d.id}" maxlength="40" autocomplete="off"></div><button class="btn go" data-sent="${d.id}">I have paid ${rs(d.left)}</button></div>`}</section>`).join('')}</div>` : '<div class="empty">Nothing to pay right now.</div>') +
     (open.length && waiting ? '<p class="hint">Claims still waiting for approval cannot be evened out yet.</p>' : '') +
     (done.length ? `<section class="stack"><h2>Settled</h2><ul class="rows">${done.map(d => `<li><div><strong>${esc(d.title)}</strong><br><span class="hint">${dueState(d)}</span></div><span class="num">${rs(d.amount)}</span></li>`).join('')}</ul></section>` : '');
 }
@@ -832,13 +840,15 @@ function pagePeople() {
   return `<div class="stack"><p>Only people listed here with an email can log in.${no ? ` <span class="flag">${no} still ${no === 1 ? 'needs' : 'need'} an email.</span>` : ''}</p>
     <ul class="rows">${S.people.map(p => p.id === editing
       ? `<li><form data-pid="${p.id}" novalidate><input name="name" value="${esc(p.name)}" aria-label="Name"><input name="email" type="email" value="${esc(p.email)}" aria-label="Email" placeholder="Email"><input name="phone" inputmode="tel" value="${esc(p.phone)}" aria-label="Mobile number" placeholder="Mobile number"><input name="post" maxlength="40" value="${esc(p.post)}" aria-label="Post in the committee" placeholder="Post, such as Head, Editorial"><button class="btn go">Save</button><button type="button" class="btn" data-edit="-">Cancel</button><p class="err" style="grid-column:1/-1" role="alert"></p></form></li>`
-      : `<li><div><strong>${esc(nick(p.name))}</strong>${p.role === 'approver' ? ' (approver)' : ''}<br><span class="${p.email ? 'hint' : 'flag'}">${esc(p.email || 'No email yet')}</span><br><span class="hint">${esc(p.phone || 'No mobile number')}</span><br><span class="hint">${esc(p.post || 'Not on the Team page')}</span></div><button class="link" data-edit="${p.id}" aria-label="Edit ${esc(p.name)}">${p.email ? 'Edit' : 'Add email'}</button>${p.role === 'approver' ? '' : `<button class="link" data-remove="${p.id}" data-ask="Tap again to remove" style="color:var(--bad)" aria-label="Remove ${esc(p.name)}">Remove</button>`}</li>`).join('')}</ul></div>
+      : `<li><div><strong>${esc(nick(p.name))}</strong><br><span class="${p.email ? 'hint' : 'flag'}">${esc(p.email || 'No email yet')}</span><br><span class="hint">${esc(p.phone || 'No mobile number')}</span><br><span class="hint">${esc(p.post || 'Not on the Team page')}</span></div><button class="link" data-edit="${p.id}" aria-label="Edit ${esc(p.name)}">${p.email ? 'Edit' : 'Add email'}</button><button class="link" data-remove="${p.id}" data-ask="Tap again to remove" style="color:var(--bad)" aria-label="Remove ${esc(p.name)}">Remove</button></li>`).join('')}</ul></div>
     <section class="stack"><h2>Add someone</h2><form data-pid="" class="fields" novalidate><div><label for="p-name">Name</label><input id="p-name" name="name"></div><div><label for="p-email">Email</label><input id="p-email" name="email" type="email"></div><div><label for="p-phone">Mobile number (optional)</label><input id="p-phone" name="phone" inputmode="tel"></div><div><label for="p-post">Post (optional)</label><input id="p-post" name="post" maxlength="40" placeholder="Head, Editorial"></div><p class="hint full">Anyone with a post is on the Team page, where every logged-in person can see their number and email.</p><p class="err full" role="alert"></p><div class="full"><button class="btn go">Add person</button></div></form></section>`;
 }
 
 function pageAccount() {
-  return `<dl><dt>Name</dt><dd>${esc(nick(S.user.name))}</dd><dt>Email</dt><dd>${esc(S.user.email)}</dd></dl>
-    <form id="f-upi" class="fields" novalidate><div class="full"><label for="upi">UPI ID for repayments</label><input id="upi" value="${esc(S.user.upi)}" placeholder="name@bank" autocomplete="off" autocapitalize="none"><p class="hint" style="margin-top:6px">${boss() ? 'Every member sees this under My payments, so they can pay you.' : 'Only ' + esc(S.payTo.name) + ' can see this.'}</p></div><div class="full"><label for="phone">Mobile number</label><input id="phone" value="${esc(S.user.phone)}" inputmode="tel" autocomplete="tel"><p class="hint" style="margin-top:6px">Everyone who can log in sees this and your email on the Team page.</p></div><p class="err full" role="alert"></p><div class="full acts"><button class="btn go">Save</button><button type="button" class="btn" data-act="logout">Log out</button></div></form>
+  const no = boss() ? S.people.filter(p => !p.email).length : 0;
+  return (boss() ? `<section class="offset"><p><strong>People</strong><br>${plural(S.people.length - no, 'person', 'people')} can log in.${no ? ` <span class="flag">${no} still ${no === 1 ? 'needs' : 'need'} an email.</span>` : ''} Only this admin account can open the list.</p><button class="btn go" data-go="people">Open people</button></section>` : '') +
+  `<dl><dt>Name</dt><dd>${esc(nick(S.user.name))}</dd><dt>Email</dt><dd>${esc(S.user.email)}</dd></dl>
+    <form id="f-upi" class="fields" novalidate><div class="full"><label for="upi">UPI ID for repayments</label><input id="upi" value="${esc(S.user.upi)}" placeholder="name@bank" autocomplete="off" autocapitalize="none"><p class="hint" style="margin-top:6px">${boss() ? 'Every member sees this under My payments, so they can pay you.' : 'Only ' + esc(S.payTo.name) + ' can see this.'}</p></div>${boss() ? '<p class="hint full">This admin account is not on the Team page, and members never see its email on the site.</p>' : `<div class="full"><label for="phone">Mobile number</label><input id="phone" value="${esc(S.user.phone)}" inputmode="tel" autocomplete="tel"><p class="hint" style="margin-top:6px">Everyone who can log in sees this and your email on the Team page.</p></div>`}<p class="err full" role="alert"></p><div class="full acts"><button class="btn go">Save</button><button type="button" class="btn" data-act="logout">Log out</button></div></form>
     <section class="stack" id="qr-box"><h2>Payment QR code</h2><p>${boss() ? 'Every member sees this under My payments, so they can scan it and pay you at any time.' : esc(S.payTo.name) + ' scans this to repay your claims. Nobody else can see it.'}</p>
     ${qrPic(S.user.id, S.user.qr, 'Your payment QR code')}<div class="drop" style="max-width:420px"><strong>${S.user.qr ? 'Replace the QR code' : 'Add your QR code'}</strong><br><span class="hint">A screenshot from your UPI app works<span class="mouse">, and you can paste it here</span></span><input type="file" id="qr-file" accept="image/*" aria-label="Choose your QR code image"></div><p class="err" id="qr-err" role="alert"></p>
     ${S.user.qr ? '<div><button class="link" style="color:var(--bad)" data-act="qrdel" data-ask="Tap again to remove it">Remove QR code</button></div>' : ''}</section>
@@ -910,7 +920,7 @@ document.addEventListener('visibilitychange', () => {
 });
 $('body').onsubmit = e => {
   const f = e.target;
-  if (f.id === 'f-upi') { e.preventDefault(); busy(e.submitter, 'Saving…', async () => { await call('saveUpi', { upi: $('upi').value, phone: $('phone').value }); await load(); toast('Saved.'); }, f.querySelector('.err')); }
+  if (f.id === 'f-upi') { e.preventDefault(); busy(e.submitter, 'Saving…', async () => { await call('saveUpi', { upi: $('upi').value, phone: $('phone')?.value || '' }); await load(); toast('Saved.'); }, f.querySelector('.err')); }
   if (f.id === 'f-ev') { e.preventDefault(); busy(e.submitter, 'Saving…', async () => {
     const event = { id: editing, live: $('e-live').checked };
     ['title', 'kind', 'date', 'time', 'venue', 'team', 'prize', 'about', 'link', 'closes'].forEach(k => event[k] = $('e-' + k).value);
@@ -942,7 +952,7 @@ function card(p) {
 function pageTeam() {
   if (!crew) return '<div class="empty" role="status">Opening the team…</div>';
   const lead = crew.filter(p => /^(president|vice president|general secretary)/i.test(p.post)), head = crew.filter(p => /^head\b/i.test(p.post)), rest = crew.filter(p => !lead.includes(p) && !head.includes(p));
-  return [['Office bearers', lead], ['Domain heads', head], ['Members', rest]].filter(g => g[1].length).map(([t, l]) => `<section class="stack"><h2>${t}</h2><ul class="cards">${l.map(card).join('')}</ul></section>`).join('') || `<div class="empty">Nobody is on this page yet.${boss() ? ' Give people a post under People and they show up here.' : ''}</div>`;
+  return [['Office bearers', lead], ['Domain heads', head], ['Members', rest]].filter(g => g[1].length).map(([t, l]) => `<section class="stack"><h2>${t}</h2><ul class="cards">${l.map(card).join('')}</ul></section>`).join('') || `<div class="empty">Nobody is on this page yet.${boss() ? ' Give people a post under Account, People and they show up here.' : ''}</div>`;
 }
 async function showTeam() {
   if (page !== 'team' || crew) return;
@@ -970,7 +980,7 @@ function openPoster(k) {
 
 /* ---------- one claim ---------- */
 function openClaim(id) {
-  const review = page === 'review', c = (review ? S.all : S.mine).find(x => x.id === id), dlg = $('dlg');
+  const review = boss(), c = (review ? S.all : S.mine).find(x => x.id === id), dlg = $('dlg');
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
   const toPay = review && c.status === 'approved', bills = `<div id="bills">${c.proofs.map((m, i) => `<div class="bill" data-i="${i}"><span class="hint">Loading bill…</span></div>`).join('')}</div>`;      // when repaying, the QR code comes before the bill
   const fund = c.fund && (S.funds?.find(f => f.name === c.fund)?.label || c.fund);
